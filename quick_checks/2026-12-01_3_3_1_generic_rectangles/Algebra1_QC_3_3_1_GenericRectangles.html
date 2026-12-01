@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra 1 - Personalized Quick Check - 3.3.1 and Generic Rectangles</title>
+<style>
+:root{--ink:#111;--muted:#505050;--line:#999;--shade:#e5e5e5;--font:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#eceff1;color:var(--ink);font-family:var(--font)}
+.teacher{max-width:1050px;margin:20px auto;background:#fff;border:1px solid #d1d9de;padding:24px 28px;border-radius:10px;box-shadow:0 1px 8px #0001}
+.teacher h1{font-size:23px;margin:0 0 4px}.teacher .subtitle{font-size:14px;color:#444;margin-bottom:16px}
+.teacher p,.teacher label,.teacher button,.teacher input,.teacher textarea{font-size:14px}
+.teacher label{font-weight:700;display:block;margin-bottom:5px}
+.teacher input,.teacher textarea{border:1px solid #a4afb8;border-radius:5px;padding:9px;width:100%;font-family:inherit}
+.teacher textarea{resize:vertical;min-height:92px;line-height:1.4}
+.teacher .inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.teacher .roster-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.teacher button{border:1px solid #234559;background:#254e65;color:#fff;padding:10px 16px;font-weight:700;border-radius:6px;cursor:pointer;margin:10px 8px 3px 0}
+.teacher button.secondary{background:#fff;color:#1b3b50;border-color:#728e9f}
+.teacher button:disabled{background:#a0adb5;cursor:not-allowed;border-color:#a0adb5}
+.teacher .message{font-size:13px;padding:9px 12px;background:#f3f6f8;border-left:3px solid #718b9c;margin-top:12px;min-height:38px;white-space:pre-line}
+.teacher .instructions{font-size:13px;line-height:1.55;margin-top:12px;color:#444}
+.teacher .status{font-size:14px;font-weight:700;margin-top:8px}
+#packets{margin:20px auto;max-width:8.5in}
+.sheet{width:8.5in;height:11in;min-height:11in;margin:0 auto 22px;padding:.44in .54in .38in;background:#fff;box-shadow:0 2px 13px #0002;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.sheet .headbar{height:.64in;border-bottom:2px solid #222;display:flex;align-items:center;justify-content:space-between;padding:0 .13in;margin:-.06in -.03in .11in}
+.sheet.front.shaded .headbar{background:var(--shade)}
+.sheet .course{font-weight:800;letter-spacing:.065em;font-size:11pt}
+.sheet .qc-title{font-weight:900;font-size:16pt;letter-spacing:.025em}
+.sheet .shortdate{font-size:10pt;font-weight:700}
+.sheet .identity{display:flex;gap:20px;align-items:flex-end;border-bottom:1px solid #aaa;padding:.10in .03in .17in;margin-bottom:.18in}
+.sheet .name{flex:1;font-size:24pt;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.sheet .period{font-size:12pt;font-weight:700;white-space:nowrap}
+.sheet .goal{border-left:4px solid #545454;padding:.08in .15in;margin:.1in 0 .32in}
+.sheet .goal .goalname{font-size:11pt;text-transform:uppercase;letter-spacing:.05em;font-weight:850}
+.sheet .goal .goaltext{font-size:15pt;font-weight:700;margin-top:5px;line-height:1.35}
+.sheet .problem{margin:0 .03in}
+.sheet .problem .instruction{font-size:16pt;font-weight:700;line-height:1.42;margin-bottom:.27in}
+.sheet .qnum{font-weight:900;margin-right:.12in}
+.math{font-family:"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif;letter-spacing:.01em}
+.sheet .equation{font-size:29pt;font-weight:500;text-align:center;line-height:1.5;margin:.4in 0 .23in}
+.sheet .note{font-size:12.5pt;margin:.22in .03in 0}
+.sheet .workspace{flex:1;min-height:3in}
+.sheet .footer{display:flex;justify-content:space-between;align-items:flex-end;font-size:8.5pt;color:#575757;border-top:1px solid #bbb;padding-top:.08in;margin-top:auto}
+.sheet .footer .pageid{font-family:Consolas,"Courier New",monospace;font-size:7.5pt;color:#333}
+.sheet.back{padding-top:.44in}
+.sheet .back-topic{font-size:11pt;font-weight:750;color:#444;letter-spacing:.03em;border-bottom:1px solid #aaa;padding-bottom:.1in;margin:0 0 .28in}
+.sheet.back .goal{margin:.06in 0 .33in;border-color:#545454}
+.sheet.back .problem .instruction{margin-bottom:.22in}
+.sheet .expression{font-size:25pt;text-align:center;margin:.19in 0 .43in}
+.sheet .generic-wrapper{margin:.13in auto .42in;width:6.45in;max-width:100%}
+.sheet .generic-top{display:grid;grid-template-columns:.78in repeat(3,1fr);height:.44in;text-align:center;align-items:center;font-size:17pt;font-weight:500}
+.sheet .generic-body{display:grid;grid-template-columns:.78in repeat(3,1fr);grid-template-rows:1.32in 1.32in}
+.sheet .generic-side{display:flex;align-items:center;justify-content:center;font-size:17pt}
+.sheet .generic-cell{border-left:1.8px solid #111;border-top:1.8px solid #111}
+.sheet .generic-cell.right{border-right:1.8px solid #111}
+.sheet .generic-cell.bottom{border-bottom:1.8px solid #111}
+.sheet .answer-line{font-size:16pt;line-height:1.6;margin:.22in .07in}
+.sheet .answer-space{height:.55in;border-bottom:1px solid #999;margin:.1in .14in 0;}
+.sheet .bottom-space{flex:1}
+.sheet .back-name{font-size:9pt;font-weight:700;letter-spacing:.01em}
+#teacherKey{max-width:1050px;margin:0 auto 24px;background:#fff;padding:22px 28px;display:none}
+#teacherKey h2{margin:0 0 7px;font-size:21px}
+#teacherKey p{margin:4px 0 11px;font-size:12px}
+#teacherKey table{width:100%;border-collapse:collapse;font-size:11px}
+#teacherKey th,#teacherKey td{padding:8px 7px;text-align:left;border:1px solid #bbb;vertical-align:top}
+#teacherKey th{background:#efefef}
+#teacherKey .item-equation{white-space:nowrap}
+#teacherKey .key-foot{font-size:12px;margin-top:18px;line-height:1.5}
+#packets .sheet:nth-child(n+3){display:none}
+@media(max-width:900px){.teacher{margin:10px}.teacher .inputs,.teacher .roster-grid{grid-template-columns:1fr}.sheet{transform-origin:top center;max-width:100%;height:auto;min-height:11in}.sheet .generic-wrapper{max-width:95%}}
+@page{size:letter;margin:0}
+@media print{
+ html,body{width:8.5in;min-width:8.5in;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .teacher{display:none!important}
+ #packets{max-width:none!important;margin:0!important;padding:0!important}
+ #packets .sheet{display:flex!important;transform:none!important;width:8.5in!important;min-width:8.5in!important;max-width:8.5in!important;height:11in!important;min-height:11in!important;max-height:11in!important;padding:.44in .54in .38in!important;margin:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page;page-break-after:always}
+ #packets .sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+ #teacherKey{display:none!important}
+ body.key-print #packets{display:none!important}
+ body.key-print #teacherKey{display:block!important;margin:0!important;padding:.55in .55in .5in!important;max-width:none!important}
+ body.key-print #teacherKey table{font-size:10pt}
+ body.key-print #teacherKey tr{page-break-inside:avoid}
+ body.key-print #teacherKey th,body.key-print #teacherKey td{padding:7px}
+}
+</style>
+</head>
+<body>
+<section class="teacher">
+ <h1>Algebra 1 · Personalized Quick Check</h1>
+ <div class="subtitle">December 1, 2026 · Lesson 3.3.1 &amp; Generic Rectangles · <b>5–8 minutes</b> · One task per learning goal · Two pages per student</div>
+ <div class="inputs">
+  <div><label for="sectionInput">Class / period</label><input id="sectionInput" value="3rd" placeholder="e.g. 3rd"></div>
+  <div><label for="dateInput">Date printed on packets</label><input id="dateInput" type="date" value="2026-12-01"></div>
+  <div><label for="tagInput">Packet label</label><input id="tagInput" value="QC 3.3.1 / 3.2" maxlength="40"></div>
+ </div>
+ <div class="roster-grid">
+  <div><label for="rosterInput">Student names — one student per line</label>
+  <textarea id="rosterInput" placeholder="Paste the names for ONE class here.\nFirst Last\nFirst Last"></textarea>
+  </div>
+  <div><label for="csvInput">Or load roster CSV / TXT</label><input type="file" id="csvInput" accept=".csv,.txt,text/csv,text/plain">
+   <p class="instructions">CSV accepts <b>Student Name</b> or separate <b>First Name / Last Name</b> columns. If it includes a Period column, only the chosen class is used. All names stay in this browser session; nothing is sent online.</p>
+  </div>
+ </div>
+ <button id="buildButton">Build / preview student packets</button>
+ <button class="secondary" id="printButton" disabled>Print student packets</button>
+ <button class="secondary" id="keyButton" disabled>Print teacher answer key</button>
+ <button class="secondary" id="showKeyButton" disabled>Show / hide answer key</button>
+ <div class="message" id="message" aria-live="polite">Paste a roster or choose a CSV to generate a different, matched-difficulty version for each student.</div>
+ <div class="instructions"><strong>Print settings:</strong> US Letter · two-sided / duplex · flip on <b>long edge</b> · scale 100% · disable browser headers and footers. Page 1 has the large student name and alternating gray/white header. Page 2 is the back of that student's sheet, without a repeated masthead. The preview below displays only the first student's two pages; printing includes every student.</div>
+ <p class="status" id="packetCount"></p>
+</section>
+<main id="packets" aria-label="Student Quick Check packets"></main>
+<section id="teacherKey" aria-label="Teacher answer key"></section>
+<script>
+'use strict';
+// Standalone Local Only: roster names are never persisted or transmitted.
+const VARIANTS = [
+  {
+    "code": "V01",
+    "abs": {
+      "k": 2,
+      "a": 2,
+      "b": -3,
+      "rhs": 14,
+      "solutions": [
+        -2,
+        5
+      ]
+    },
+    "rect": {
+      "t": 2,
+      "m": -3,
+      "n": 4,
+      "answer": "x**3 - x**2 - 2*x + 8",
+      "cells": [
+        [
+          "x**3",
+          "-3*x**2",
+          "4*x"
+        ],
+        [
+          "2*x**2",
+          "-6*x",
+          "8"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "V02",
+    "abs": {
+      "k": 3,
+      "a": 2,
+      "b": 1,
+      "rhs": 21,
+      "solutions": [
+        -4,
+        3
+      ]
+    },
+    "rect": {
+      "t": -3,
+      "m": 2,
+      "n": -5,
+      "answer": "x**3 - x**2 - 11*x + 15",
+      "cells": [
+        [
+          "x**3",
+          "2*x**2",
+          "-5*x"
+        ],
+        [
+          "-3*x**2",
+          "-6*x",
+          "15"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "V03",
+    "abs": {
+      "k": 4,
+      "a": 2,
+      "b": -3,
+      "rhs": 20,
+      "solutions": [
+        -1,
+        4
+      ]
+    },
+    "rect": {
+      "t": 4,
+      "m": -1,
+      "n": -2,
+      "answer": "x**3 + 3*x**2 - 6*x - 8",
+      "cells": [
+        [
+          "x**3",
+          "-x**2",
+          "-2*x"
+        ],
+        [
+          "4*x**2",
+          "-4*x",
+          "-8"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "V04",
+    "abs": {
+      "k": 5,
+      "a": 2,
+      "b": 3,
+      "rhs": 35,
+      "solutions": [
+        -5,
+        2
+      ]
+    },
+    "rect": {
+      "t": -2,
+      "m": 3,
+      "n": -4,
+      "answer": "x**3 + x**2 - 10*x + 8",
+      "cells": [
+        [
+          "x**3",
+          "3*x**2",
+          "-4*x"
+        ],
+        [
+          "-2*x**2",
+          "-6*x",
+          "8"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "V05",
+    "abs": {
+      "k": 3,
+      "a": 3,
+      "b": 3,
+      "rhs": 18,
+      "solutions": [
+        -3,
+        1
+      ]
+    },
+    "rect": {
+      "t": 3,
+      "m": -4,
+      "n": 2,
+      "answer": "x**3 - x**2 - 10*x + 6",
+      "cells": [
+        [
+          "x**3",
+          "-4*x**2",
+          "2*x"
+        ],
+        [
+          "3*x**2",
+          "-12*x",
+          "6"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "V06",
+    "abs": {
+      "k": 2,
+      "a": 3,
+      "b": -6,
+      "rhs": 24,
+      "solutions": [
+        -2,
+        6
+      ]
+    },
+    "rect": {
+      "t": -4,
+      "m": 2,
+      "n": 3,
+      "answer": "x**3 - 2*x**2 - 5*x - 12",
+      "cells": [
+        [
+          "x**3",
+          "2*x**2",
+          "3*x"
+        ],
+        [
+          "-4*x**2",
+          "-8*x",
+          "-12"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "V07",
+    "abs": {
+      "k": 2,
+      "a": 2,
+      "b": 5,
+      "rhs": 18,
+      "solutions": [
+        -7,
+        2
+      ]
+    },
+    "rect": {
+      "t": 5,
+      "m": -3,
+      "n": 1,
+      "answer": "x**3 + 2*x**2 - 14*x + 5",
+      "cells": [
+        [
+          "x**3",
+          "-3*x**2",
+          "x"
+        ],
+        [
+          "5*x**2",
+          "-15*x",
+          "5"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "V08",
+    "abs": {
+      "k": 3,
+      "a": 2,
+      "b": -3,
+      "rhs": 33,
+      "solutions": [
+        -4,
+        7
+      ]
+    },
+    "rect": {
+      "t": -5,
+      "m": 4,
+      "n": -2,
+      "answer": "x**3 - x**2 - 22*x + 10",
+      "cells": [
+        [
+          "x**3",
+          "4*x**2",
+          "-2*x"
+        ],
+        [
+          "-5*x**2",
+          "-20*x",
+          "10"
+        ]
+      ]
+    }
+  }
+];
+const BUILD_ID = 'ALG1-QC-20261201-331-32';
+const byId = (id) => document.getElementById(id);
+let rosterRows = [];
+let renderedPackets = [];
+const esc = (v) => String(v).replace(/[&<>"']/g, (c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nbsp = '\u00a0';
+function fmtNumber(n){return String(n).replace(/-/g,'−');}
+function fmtSigned(n,variable=''){
+ if(n===0) return '';
+ return (n<0?' − ':' + ')+ (Math.abs(n)===1&&variable?'':Math.abs(n))+variable;
+}
+function fmtAbsInner(v){return (v.a===1?'':v.a)+'x'+fmtSigned(v.b);}
+function fmtEquation(v){return `${v.k}|${fmtAbsInner(v)}| = ${v.rhs}`.replace(/-/g,'−');}
+function fmtBinomial(t){return `x${fmtSigned(t)}`;}
+function fmtTrinomial(v){return `x²${fmtSigned(v.m,'x')}${fmtSigned(v.n)}`;}
+function fmtPolynomial(p){
+ return p.replace(/\*\*/g,'^').replace(/\*/g,'').replace(/\^3/g,'³').replace(/\^2/g,'²').replace(/-/g,'−');
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619)}return h>>>0}
+function csvRows(text){
+ let lines=[],row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"') {if(quoted && text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
+  else if(c===','&&!quoted){row.push(cell);cell=''}
+  else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim())) lines.push(row);row=[];cell=''}
+  else cell+=c;
+ }
+ row.push(cell);if(row.some(x=>x.trim()))lines.push(row);
+ return lines;
+}
+function cleanName(s){
+ let t=String(s||'').replace(/\s+/g,' ').trim();
+ if(/^\S[^,]*,\s*[^,]+$/.test(t)){const p=t.split(',');t=p[1].trim()+' '+p[0].trim()}
+ return t;
+}
+function normalizePeriod(s){return String(s||'').toLowerCase().trim().replace(/(st|nd|rd|th)(?=\b)/g,'').replace(/[^a-z0-9]/g,'')}
+function extractCsv(raw,requestedPeriod){
+ const rows=csvRows(raw.replace(/^\uFEFF/,''));if(!rows.length)return [];
+ const headers=rows[0].map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,''));
+ const find=(patterns)=>headers.findIndex(x=>patterns.some(p=>p.test(x)));
+ const nameCol=find([/^studentname$/,/^fullname$/,/^name$/,/^student$/,/^studentfullname$/]);
+ const first=find([/^firstname$/,/^first$/,/^givenname$/]);
+ const last=find([/^lastname$/,/^last$/,/^surname$/,/^familyname$/]);
+ const periodCol=find([/^period$/,/^classperiod$/,/^section$/,/^class$/,/^courseperiod$/]);
+ const hasHeader=nameCol>=0||(first>=0&&last>=0);
+ const content=hasHeader?rows.slice(1):rows;
+ const out=[];
+ for(const row of content){
+  if(periodCol>=0&&hasHeader&&requestedPeriod&&normalizePeriod(requestedPeriod)!==normalizePeriod(row[periodCol]))continue;
+  const name=hasHeader?(nameCol>=0?cleanName(row[nameCol]):[row[first],row[last]].filter(Boolean).join(' ').trim()):cleanName(row.length===1?row[0]:row.join(', '));
+  if(name)out.push(name);
+ }
+ return out;
+}
+function report(s){byId('message').textContent=s}
+byId('csvInput').addEventListener('change',async(e)=>{
+ const file=e.target.files?.[0];if(!file)return;
+ const raw=await file.text();
+ const names=file.name.toLowerCase().endsWith('.txt')?raw.split(/\r?\n/).map(cleanName).filter(Boolean):extractCsv(raw,byId('sectionInput').value);
+ byId('rosterInput').value=names.join('\n');
+ report(`${names.length} student name${names.length===1?'':'s'} loaded from local file “${file.name}”. Review names and class before printing.`);
+});
+function studentNames(){
+ const seen=new Set(),out=[];
+ for(const raw of byId('rosterInput').value.split(/\r?\n/)){
+  const name=cleanName(raw);if(!name)continue;
+  const norm=name.toLowerCase();if(seen.has(norm))continue;
+  seen.add(norm);out.push(name);
+ }
+ return out;
+}
+function createId(period, i, index){const sec=String(period||'CLASS').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,7)||'CLASS';return `QC331-${sec}-S${String(i+1).padStart(3,'0')}-${VARIANTS[index].code}`}
+function genericGrid(v){
+ const columns=['x²', fmtSigned(v.m,'x').trim().replace(/^\+/,'+'),fmtSigned(v.n).trim().replace(/^\+/,'+')];
+ const side=['x',fmtSigned(v.t).trim()];
+ let result=`<div class="generic-wrapper" role="img" aria-label="Two-row, three-column generic rectangle with polynomial factor labels and six empty product cells"><div class="generic-top"><span></span>${columns.map(c=>`<span class="math">${esc(c)}</span>`).join('')}</div><div class="generic-body">`;
+ for(let row=0;row<2;row++){
+  result+=`<div class="generic-side math">${esc(side[row])}</div>`;
+  for(let col=0;col<3;col++)result+=`<div class="generic-cell ${col===2?'right':''} ${row===1?'bottom':''}"></div>`;
+ }
+ return result+'</div></div>';
+}
+function makePacket(name,period,date,label,index,rectIndex,ordinal){
+ const a=VARIANTS[index],r=VARIANTS[rectIndex],code=createId(period,ordinal,index),shade=ordinal%2===0?'shaded':'';
+ const dateLabel=new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ const front=`<article class="sheet front ${shade}" data-student-index="${ordinal+1}" data-side="front"><div class="headbar"><span class="course">ALGEBRA 1</span><span class="qc-title">QUICK CHECK</span><span class="shortdate">${esc(dateLabel)}</span></div><div class="identity"><div class="name">${esc(name)}</div><span class="period">${esc(period)} Period</span></div><div class="goal"><div class="goalname">Learning Goal 1 · Lesson 3.3.1</div><div class="goaltext">I can solve equations involving multiplication and absolute value.</div></div><div class="problem"><div class="instruction"><span class="qnum">1.</span>Solve the equation. Show every solution and check your answers.</div><div class="equation math">${esc(fmtEquation(a.abs))}</div></div><div class="workspace"></div><div class="footer"><span>${esc(label)} · Goal 1 of 2</span><span class="pageid">${esc(code)}-P1</span></div></article>`;
+ const back=`<article class="sheet back" data-student-index="${ordinal+1}" data-side="back"><div class="back-topic">ALGEBRA 1 · QUESTION 2 · GENERIC RECTANGLES</div><div class="goal"><div class="goalname">Learning Goal 2 · Section 3.2</div><div class="goaltext">I can multiply polynomials using a generic rectangle and write the product in standard form.</div></div><div class="problem"><div class="instruction"><span class="qnum">2.</span>Complete the generic rectangle for the product below. Then write the full product in standard form.</div><div class="expression math">(${esc(fmtBinomial(r.rect.t))})(${esc(fmtTrinomial(r.rect))})</div>${genericGrid(r.rect)}<div class="answer-line"><strong>Product in standard form:</strong></div><div class="answer-space"></div></div><div class="bottom-space"></div><div class="footer"><span class="back-name">${esc(name)}</span><span class="pageid">${esc(code)}-P2 · ${r.code}</span></div></article>`;
+ return {name,code,period,index,rectIndex,front,back};
+}
+function createKey(pack, date){
+ const rows=pack.map(o=>{
+  const abs=VARIANTS[o.index].abs,rect=VARIANTS[o.rectIndex].rect;
+  return `<tr><td>${esc(o.name)}</td><td>${esc(o.period)} / ${esc(o.code)}</td><td><span class="math item-equation">${esc(fmtEquation(abs))}</span><div><b>x = ${abs.solutions.map(fmtNumber).join(', ')}</b></div></td><td><span class="math">(${esc(fmtBinomial(rect.t))})(${esc(fmtTrinomial(rect))})</span><div><b>${esc(fmtPolynomial(rect.answer))}</b></div><div style="font-size:10px;color:#555;margin-top:3px">Cells: ${rect.cells.map(row=>row.map(c=>esc(fmtPolynomial(c))).join(', ')).join(' / ')}</div></td></tr>`;
+ }).join('');
+ const vRows=VARIANTS.map(v=>`<tr><td>${v.code}</td><td>${esc(fmtEquation(v.abs))} → ${v.abs.solutions.map(fmtNumber).join(', ')}</td><td>(${esc(fmtBinomial(v.rect.t))})(${esc(fmtTrinomial(v.rect))}) = ${esc(fmtPolynomial(v.rect.answer))}</td></tr>`).join('');
+ byId('teacherKey').innerHTML=`<h2>Teacher Key · Algebra 1 Personalized Quick Check</h2><p>Date: ${esc(date)} · Goal 1: Lesson 3.3.1 (absolute value) · Goal 2: Section 3.2 (generic rectangles). One complete task per goal.</p><h3>Student assignment & answers (${pack.length})</h3><table><thead><tr><th>Student</th><th>Period / Page ID</th><th>Goal 1: Equation / Solutions</th><th>Goal 2: Rectangle / Standard Form</th></tr></thead><tbody>${rows}</tbody></table><p class="key-foot"><b>Goal 1 evidence:</b> divide by the outside multiplier, write both positive and negative cases, solve, verify both in the original. <b>Goal 2 evidence:</b> fill all six partial-product cells, combine like terms, write polynomial in descending powers. Each goal is separate evidence; do not infer overall mastery from one short Quick Check. This teacher key is NEVER included in student print mode.</p><h3>Version bank reference (V01–V08)</h3><table><thead><tr><th>Version</th><th>Goal 1</th><th>Goal 2</th></tr></thead><tbody>${vRows}</tbody></table>`;
+}
+function build(){
+ const names=studentNames();if(!names.length){report('No roster found. Paste at least one student name before building packets.');return}
+ const period=byId('sectionInput').value.trim()||'Class';
+ const date=byId('dateInput').value||'2026-12-01';
+ const label=byId('tagInput').value.trim()||'Quick Check';
+ const seed=hash(BUILD_ID+'|'+period+'|'+date)%VARIANTS.length;
+ rosterRows=names;
+ renderedPackets=names.map((name,i)=>makePacket(name,period,date,label,(seed+i)%8,(seed+i*3+2)%8,i));
+ byId('packets').innerHTML=renderedPackets.map(o=>o.front+o.back).join('');
+ createKey(renderedPackets,date);
+ byId('printButton').disabled=false;byId('keyButton').disabled=false;byId('showKeyButton').disabled=false;
+ byId('packetCount').textContent=`${names.length} students · ${names.length*2} pages · ${names.length} duplex sheets · 8 matched-difficulty variants`;
+ report(`Ready: ${names.length} personalized packets for ${period}. Printed preview shows student 1 only; Print student packets includes all ${names.length}. Teacher keys stay separate.`);
+}
+byId('buildButton').addEventListener('click',build);
+function printer(mode){
+ if(!renderedPackets.length){report('Build packets first.');return}
+ document.body.classList.toggle('key-print',mode==='key');
+ window.print();
+}
+byId('printButton').addEventListener('click',()=>printer('student'));
+byId('keyButton').addEventListener('click',()=>printer('key'));
+byId('showKeyButton').addEventListener('click',()=>{
+ const el=byId('teacherKey');const showing=el.style.display==='block';el.style.display=showing?'none':'block';if(!showing)el.scrollIntoView({behavior:'smooth',block:'start'});
+});
+window.addEventListener('afterprint',()=>document.body.classList.remove('key-print'));
+</script>
+</body></html>
