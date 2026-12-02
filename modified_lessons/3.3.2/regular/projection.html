@@ -1,0 +1,1018 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Algebra 1 · Projection Set</title><style>/* PROTOTYPE CSS TOKENS. Tune these before the styles in other files. */
+:root {
+  --navy:#163d5e;
+  --heading:#19486a;
+  --ink:#20394d;
+  --muted:#5c7182;
+  --line:#cbdbe5;
+  --surface:#f3f7fa;
+  --soft:#eaf3f8;
+  --focus:#155f90;
+  --orange:#e8ae55;
+  --teacher:#eff7ed;
+  --warm:#fff9eb;
+  --white:#fff;
+  --body-font: 'Aptos','Segoe UI',Arial,Helvetica,sans-serif;
+  --body-size:17px;
+  --page-width:8.5in;
+  --page-min-height:10.95in;
+  --page-pad:0.57in;
+  --page-gap:26px;
+  --title-size:26px;
+  --section-title-size:20px;
+  --border-radius:9px;
+  --work-line:37px;
+  --card-padding:17px;
+}
+body.scale-large {--body-size:19px; --work-line:42px;}
+body.density-compact {--page-pad:.42in; --page-gap:17px; --card-padding:12px; --work-line:31px;}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0; background:#e9eff4; color:var(--ink); font-family:var(--body-font); font-size:var(--body-size); line-height:1.43;}
+button,select,input,textarea {font:inherit}
+button,select {cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {outline:3px solid var(--orange);outline-offset:2px}
+a {color:#195478}
+.toolbar {position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 3px 12px #19354c28}
+.toolbar-inner {max-width:1460px;margin:auto;padding:10px 22px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.brand {font-weight:800;letter-spacing:.01em;margin-right:auto;font-size:17px}
+.brand small {display:block;font-size:11px;font-weight:500;opacity:.84}
+.control {display:flex;align-items:center;gap:7px;font-size:12px;color:#deebf3}
+.control select {max-width:180px;padding:7px 9px;background:white;color:#204159;border:1px solid #bdd0dc;border-radius:6px;font-weight:650}
+.toolbtn {border:1px solid #84a9c0;border-radius:7px;color:#e9f5fc;background:#285a7b;padding:7px 11px;font-size:13px;font-weight:700}
+.toolbtn:hover {background:#337092}
+.layout {display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px;max-width:1470px;margin:0 auto;padding:26px 22px 80px;align-items:start}
+.sidebar {position:sticky;top:84px;background:#fff;border:1px solid #cbdbe5;border-radius:10px;padding:13px;box-shadow:0 2px 8px #152e4310;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar .s-title {font-size:11px;color:#66849b;text-transform:uppercase;letter-spacing:.09em;font-weight:800;padding:9px 10px}
+.sidebar a {text-decoration:none;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:650;color:#365b77}
+.sidebar a:hover,.sidebar a.active {background:#e9f3f9;color:#0f5178}
+.sidebar .num {border:1px solid #a8c7d8;border-radius:50%;width:21px;height:21px;display:flex;align-items:center;justify-content:center;font-size:10px;flex:none}
+.sidebar .note {font-size:11px;line-height:1.6;color:#657f91;margin:15px 7px 4px;border-top:1px solid #dbe6ed;padding-top:12px}
+.content {min-width:0;}
+.preview-intro {max-width:var(--page-width);margin:0 auto 18px;background:#fff;padding:17px 20px;border:1px solid #cadde8;border-radius:9px}
+.preview-intro strong {display:block;color:var(--heading);font-size:19px}
+.preview-intro p {margin:5px 0;color:var(--muted);font-size:13px}
+.paper {width:min(100%,var(--page-width));min-height:var(--page-min-height);background:var(--white);margin:0 auto var(--page-gap);padding:var(--page-pad);box-shadow:0 5px 21px #23435b23;border:1px solid #d5e2eb;position:relative;display:flex;flex-direction:column;scroll-margin-top:82px}
+.paper:before {content:attr(data-paper);position:absolute;top:10px;right:18px;color:#8a9dab;font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.paper-content {flex:1}
+.paper-footer {border-top:1px solid #dbe6eb;padding-top:9px;margin-top:20px;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#7891a3}
+.lesson-masthead {display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:3px solid var(--navy);padding-bottom:12px;margin-bottom:17px}
+.course-mark {font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.10em;color:#5a829c}
+.lesson-name {font-weight:850;color:var(--heading);font-size:var(--title-size);line-height:1.13;margin:4px 0}
+.page-tag {padding:6px 10px;border:1px solid #b9d5e4;border-radius:6px;background:#eaf4f9;color:#1e567a;font-size:11px;font-weight:800;text-align:right;white-space:nowrap}
+.student-info {display:grid;grid-template-columns:1.6fr .7fr;gap:17px;margin-bottom:12px}
+.blankline {border-bottom:1px solid #617f91;height:29px}
+.label {font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#668398}
+.page-title {font-size:var(--section-title-size);font-weight:850;color:var(--heading);border-left:5px solid #397fa8;padding-left:10px;margin:14px 0 12px;line-height:1.22}
+.subheading {color:#295f83;font-size:16px;font-weight:800;margin:11px 0 8px}
+.instructions {font-size:13px;color:#4b687b;margin:0 0 13px}
+.notice {background:#edf6fb;border-left:4px solid #4388ae;padding:11px 14px;border-radius:3px;font-size:13px;margin:12px 0}
+.inline-chip {font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:1px solid #d2e3ec;border-radius:50px;padding:3px 8px;color:#55778d;white-space:nowrap}
+.optional-chip {background:#fff7e7;color:#825716;border-color:#ead8ae}
+.question-tile {border:1px solid #c1d5e2;border-radius:8px;padding:var(--card-padding);background:#fff;min-width:0;page-break-inside:avoid}
+.qnumber {font-size:14px;font-weight:850;color:#2a6082}
+.qhead {display:flex;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.qtext {font-size:16px;color:#173b56;line-height:1.5}
+.math-large {font-size:22px;line-height:1.6;margin:10px 0}
+.math-medium {font-size:19px;line-height:1.55;margin:7px 0}
+.math-small {font-size:15px}
+.two-col {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.three-col {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.choice-label {font-size:12px;font-weight:850;color:#2f6789;letter-spacing:.02em;margin:1px 0 8px}
+.choice-divider {height:100%;border-left:2px solid #5a7d96}
+.muted {color:var(--muted)}
+.workspace {margin-top:14px;min-height:80px;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--work-line) - 1px),#d9e5eb calc(var(--work-line) - 1px),#d9e5eb var(--work-line));border-top:0}
+.workspace.sm {min-height:80px}.workspace.md {min-height:145px}.workspace.lg {min-height:245px}.workspace.xl {min-height:315px}
+.choice-pair {border:1px solid #aec8d9;border-radius:9px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.choice-pair>div {padding:14px}
+.choice-pair>div+div {border-left:2px solid #6f98ad}
+.choice-pair .workspace {min-height:225px}
+.small-number {font-size:12px;color:#68869c;font-weight:700}
+.qgrid {display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.qgrid .question-tile {min-height:265px}
+.spiral-q {padding:12px 13px;min-height:215px}
+.spiral-q .workspace {min-height:110px}
+.optional-q {background:#fffdf7;border-color:#e7d9b6}
+.qa-title {font-size:14px;font-weight:850;color:#245a7c;margin:7px 0}
+.answer-trigger {font-size:11px;color:#235c83;border:1px solid #aac9dc;border-radius:5px;background:#edf6fb;font-weight:800;padding:5px 8px;white-space:nowrap}
+.answer-trigger:hover {background:#d9eef9}
+.definition-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.definition {border:1px solid #d1e0e9;border-radius:8px;padding:11px 13px;background:#f8fbfd;font-size:14px}
+.definition strong {display:block;color:#255f82;margin-bottom:3px}
+.learning-focus {background:#edf5f9;border-left:6px solid #2d739d;border-radius:5px;padding:14px 17px;margin:12px 0}
+.learning-focus strong {color:#184c70}
+.note-panel {border:1px solid #bed4e1;border-radius:8px;padding:14px 16px;background:#fff}
+.note-panel h4 {font-size:15px;margin:0 0 8px;color:#215f85}
+.note-panel p {font-size:14px;margin:7px 0}
+.step-ribbon {display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 13px}
+.step-ribbon span {border-radius:6px;background:#e9f3f8;padding:7px 9px;font-size:12px;font-weight:700;color:#235778}
+.generic-wrap {display:flex;align-items:center;justify-content:center;gap:18px;margin:14px auto}
+.rect-model {width:300px;max-width:100%;height:auto;display:block}
+.rect-small {width:185px;height:auto}
+.model-caption {font-size:12px;color:#4f6d7d;margin-top:5px;text-align:center}
+.example-pair {display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #bcd0dc;border-radius:9px;overflow:hidden}
+.example-pair>div {padding:14px 16px}
+.example-pair>div:first-child {background:#eff6fa;border-right:2px solid #b3cedd}
+.example-pair h3 {font-size:18px;color:#225e83;margin:0 0 8px}
+.example-pair .workspace {min-height:180px}
+.example-pair .note {font-size:12px;margin:8px 0;color:#547185}
+.methods-steps {margin:10px 0;padding-left:23px;font-size:14px}
+.methods-steps li {margin:5px 0}
+.launch-card {border:1px solid #b9d1e0;border-radius:9px;padding:15px;background:#f8fbfd;margin-bottom:12px}
+.launch-options {display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.launch-options button {border:1px solid #99bccf;background:#fff;border-radius:6px;padding:8px 10px;font-weight:800;font-size:12px;color:#2a6385}
+.launch-options button.active {background:#205c81;color:#fff}
+.launch-option[hidden] {display:none}
+.launch-duration {font-size:11px;color:#5c7e92;font-weight:800}
+.checklist {display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.checklist div {font-size:13px;padding:7px 10px;background:#fff;border:1px solid #cbdfe9;border-radius:6px}
+.task-part {margin:15px 0;border-left:3px solid #b4d3e5;padding-left:13px;font-size:15px}
+.task-part b {color:#226187}
+.practice-top {display:flex;justify-content:space-between;gap:16px;align-items:center}
+.practice-summary {font-size:12px;color:#5f7b8d;margin:6px 0 14px}
+.practice-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.practice-cell {border:1px solid #cadee8;border-radius:7px;padding:12px;min-height:130px;break-inside:avoid}
+.practice-cell .workspace {min-height:50px;margin-top:9px}
+.practice-cell .qtext {font-size:14px}
+.practice-cell.spiral {background:#f7fbfd}.practice-cell.review {background:#fffaf1;border-color:#e4d5b4}
+.group-title {background:#e9f3f8;color:#20587c;padding:9px 12px;font-weight:850;border-radius:6px;margin:14px 0 9px;font-size:14px}
+.group-title.review {background:#fff3dd;color:#795218}
+.station-block {border:2px solid #b2ccdc;padding:14px;border-radius:9px;margin:14px 0;break-inside:avoid}
+.station-block h3 {color:#225f82;margin:0 0 8px;font-size:17px}
+.station-block .practice-grid {grid-template-columns:1fr 1fr 1fr}
+.fsw-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fsw-tile {border:1px solid #adc9d9;border-radius:5px;padding:10px;min-height:160px;display:flex;flex-direction:column;gap:8px;break-inside:avoid}
+.fsw-tile .qtext {font-size:13px}
+.fsw-tile .sig {margin-top:auto;font-size:11px;color:#5e7889;border-top:1px solid #8ba9ba;padding-top:6px}
+.taskcard-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.taskcard {border:2px solid #b9d3e2;border-radius:8px;padding:14px;min-height:195px;break-inside:avoid;display:flex;flex-direction:column}
+.taskcard .qtext {font-size:15px}
+.taskcard .num {color:#1b5c85;font-weight:900;font-size:22px;margin-bottom:8px}
+.taskcard .space-note {font-size:11px;color:#8599a9;margin-top:auto;border-top:1px dashed #c3d5df;padding-top:8px}
+.whiteboard-card {border:2px solid #a3c4d7;border-radius:9px;padding:14px;margin:12px 0;break-inside:avoid}
+.whiteboard-card .workspace {min-height:155px}
+.reflection-items {display:grid;gap:12px}
+.scale-row {display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:13px 0}
+.scale-row>div {text-align:center;padding:12px 4px;border:1px solid #b8d1df;border-radius:7px;font-weight:850;color:#285f80;font-size:19px}
+.scale-row span {display:block;font-size:11px;color:#698293;font-weight:600}
+.teacher-only {display:none}
+.teacher-view .teacher-only {display:block}
+.teacher-note {background:#eef7ed;border:1px solid #b7d8b6;border-left:5px solid #639c70;border-radius:6px;padding:11px 13px;font-size:13px;margin:13px 0}
+.teacher-note b {color:#256242}
+.solutions-dialog {border:1px solid #a8c5d6;border-radius:13px;box-shadow:0 22px 90px #0a24375c;padding:20px;max-width:min(690px,92vw);width:100%;color:var(--ink)}
+.solutions-dialog::backdrop {background:#1b344c99}
+.dialog-head {display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid #d3e3ec;padding-bottom:10px;margin-bottom:12px}
+.dialog-head h2 {font-size:19px;color:#205c81;margin:0}
+.dialog-head button {background:#ecf4f8;color:#285e80;border:1px solid #a7c9dd;border-radius:7px;padding:5px 10px;font-weight:800}
+.worked-line {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr);gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid #edf2f5}
+.worked-line .hint {color:#1459ab;font-weight:650;font-size:14px}
+.worked-line .math {font-size:18px}
+.dialog-intro {color:#567689;font-size:13px;margin-bottom:11px}
+.no-wrap {white-space:nowrap}
+.day-monday,.day-sub {display:none}
+body[data-day='monday'] .day-regular {display:none}
+body[data-day='monday'] .day-monday {display:block}
+body[data-day='sub'] .day-regular {display:none}
+body[data-day='sub'] .day-sub {display:block}
+.preview-switch-text {font-size:12px;font-weight:600;color:#5d788b}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;flex-wrap:wrap;max-height:none;gap:1px}.sidebar .s-title,.sidebar .note{display:none}.sidebar a{font-size:12px}.sidebar .num{display:none}}
+@media(max-width:850px){.layout{padding:14px}.paper{padding:24px;min-height:auto}.three-col,.fsw-grid{grid-template-columns:1fr 1fr}.station-block .practice-grid{grid-template-columns:1fr 1fr}.toolbar-inner{padding:10px}.brand{flex-basis:100%}}
+@media(max-width:570px){.paper{padding:17px}.two-col,.qgrid,.choice-pair,.example-pair,.practice-grid,.taskcard-grid,.three-col,.fsw-grid,.station-block .practice-grid,.definition-grid{grid-template-columns:1fr}.choice-pair>div+div{border-left:0;border-top:2px solid #6f98ad}.example-pair>div:first-child{border-right:0;border-bottom:2px solid #b3cedd}.lesson-name{font-size:22px}.student-info{grid-template-columns:1fr}.paper:before{display:none}}
+/* Only one choice is attempted. Give each pair one shared writing area. */
+.choice-workspace {grid-column:1/-1!important;border-left:0!important;border-top:1px solid #bed4e1;padding:10px 14px!important;background:#fcfeff}
+.choice-workspace .workspace{min-height:145px;margin-top:0}
+#warmup-one .choice-pair>div:not(.choice-workspace){padding:12px 14px}
+#warmup-one .page-title {margin:12px 0 8px}
+#notes .definition {padding:8px 11px;font-size:13px}
+#notes .definition-grid {gap:8px;margin:9px 0}
+#notes .learning-focus {padding:11px 14px;margin:8px 0}
+#notes .note-panel {padding:10px 13px}
+#notes .rect-model{width:240px}
+#notes .generic-wrap{margin:4px auto}
+#notes .note-panel p{margin:4px 0;font-size:13px}
+#notes .workspace {min-height:75px}
+@media(max-width:570px){.choice-workspace{grid-column:1!important}}
+
+/* 2026-11-21 CLEAN STUDENT PACKET PASS. Student pages contain no assembler UI. */
+body.student-packet{background:#e7e9eb;color:#111;font-size:15px;line-height:1.35}
+.student-document{padding:18px 12px 44px}
+.student-packet .paper{width:8.5in;min-height:11in;padding:.36in .45in .32in;margin:0 auto 22px;background:#fff;border:1px solid #d0d0d0;box-shadow:0 2px 9px #0001}
+.student-packet .paper::before{display:none}
+.student-packet .paper-content{display:flex;flex-direction:column;min-height:0;flex:1}
+.student-packet .lesson-masthead{border-bottom:2px solid #1261a0;padding:0 0 4px;margin:0 0 8px;display:block}
+.student-packet .lesson-name{margin:0;font-weight:750;font-size:19px;line-height:1.3;color:#101010}
+.student-packet .paper-footer{font-size:9px;color:#888;border:0;margin-top:8px;padding:0}
+.student-packet .student-info{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:2px 0 8px;font-size:12px}
+.student-packet .student-info>span:first-child{flex:1.5}.student-packet .student-info>span:last-child{flex:1}
+.student-packet .student-info>span{display:flex!important;align-items:baseline;gap:5px;white-space:nowrap}.name-space,.date-space{display:inline-block;flex:1;min-width:60px;border-bottom:1px solid #888;vertical-align:bottom;height:18px}
+.student-packet .warmup-page1{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr}
+.student-packet .warmup-set{min-height:0;display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid #1261a0}
+.student-packet .warmup-set:last-child{border-bottom:0}
+.student-packet .warmup-choice{position:relative;min-width:0;display:flex;flex-direction:column;padding:8px 12px 3px 5px}
+.student-packet .warmup-choice+div{border-left:2px solid #1261a0;padding-left:8px}
+.student-packet .q-caption{color:#111;font-size:14px;font-weight:750;margin:0 24px 4px 0}
+.student-packet .qtext{color:#131313;font-size:16px;line-height:1.42}
+.student-packet .math-medium{font-size:19px;line-height:1.42;margin:4px 0}
+.student-packet .diamond-model svg{width:153px;height:140px;display:block;margin:6px 0 0 16px}
+.student-packet .answer-trigger{position:static;right:6px;top:5px;display:grid;place-items:center;width:24px;height:24px;padding:2px;border:0;border-radius:50%;background:#243b52;color:#fff;font-size:0}
+.student-packet .warmup-choice .answer-trigger,.student-packet .stacked-question .answer-trigger{position:absolute;right:6px;top:5px}
+.student-packet .answer-trigger svg{width:16px;height:16px;display:block}
+.student-packet .work-area{flex:1;min-height:0;background:transparent!important;border:0!important}
+.student-packet .warmup-stack{flex:1;min-height:0;display:flex;flex-direction:column}
+.student-packet .stacked-question{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:7px 8px 0 5px;border-bottom:2px solid #1261a0}
+.student-packet .stacked-question:last-child{border-bottom:0}
+.student-packet .stacked-question-top{display:flex;justify-content:space-between;align-items:center}
+.student-packet .stacked-question .ican{font-size:12px;margin:0 0 4px;color:#111}
+.student-packet .stacked-question .qtext{margin:1px 0}
+.student-packet .optional-label{font-weight:500;font-size:12px}
+.student-packet .regular-only[hidden],.student-packet [hidden]{display:none!important}
+.student-packet .page-title{font-size:16px;border:0;padding:0;margin:12px 0 8px;color:#123e5a}
+.student-packet .subheading{font-size:15px;color:#143e59;margin:9px 0 6px}
+.student-packet .instructions{font-size:13px;margin:4px 0 8px;color:#222}
+.student-packet .workspace{background:none!important;border:0!important;min-height:65px;margin:7px 0!important}
+.student-packet .workspace.sm{min-height:60px}.student-packet .workspace.md{min-height:105px}.student-packet .workspace.lg{min-height:165px}.student-packet .workspace.xl{min-height:235px}
+.student-packet .learning-focus{background:none;border:0;padding:2px 0;margin:6px 0 8px;border-radius:0}
+.student-packet .learning-focus strong{color:#111}
+.student-packet .learning-focus .label{font-size:12px;color:#25455d}
+.student-packet .definition-grid{gap:5px 18px;margin:5px 0 10px}
+.student-packet .definition{border:0;background:none;padding:2px 0;border-radius:0;font-size:13px}
+.student-packet .definition strong{color:#1b4e6f;margin:0}
+.student-packet .note-panel{border:0;background:none;border-radius:0;padding:4px 0}
+.student-packet .note-panel h4{margin:0 0 5px}
+.student-packet .example-pair{border:0;border-radius:0;gap:16px;overflow:visible}
+.student-packet .example-pair>div{padding:4px 8px}
+.student-packet .example-pair>div:first-child{background:none;border-right:1px solid #aab8c2}
+.student-packet .example-pair h3{font-size:17px}
+.student-packet .example-pair .answer-trigger{position:relative;left:auto;top:auto;right:auto;margin:4px 0}
+.student-packet .example-pair .workspace{min-height:120px}
+.student-packet .launch-card{border:0;background:none;padding:2px 0;margin:0}
+.student-packet .task-part{border:0;padding:0;margin:10px 0;color:#111}
+.student-packet .task-part b{color:#184d70}
+.student-packet .question-tile{border:0;background:none;border-radius:0;padding:6px 4px}
+.student-packet .qgrid .question-tile{min-height:155px}
+.student-packet .practice-cell{border:0;border-radius:0;background:none!important;padding:6px;min-height:100px}
+.student-packet .group-title{background:none;border:0;border-bottom:1px solid #bacbd8;border-radius:0;padding:3px 0 5px;margin:10px 0 6px;color:#20587c}
+.student-packet .whiteboard-card{border:0;border-radius:0;border-bottom:1px solid #d5e0e9;padding:7px 0;margin:5px 0}
+.student-packet .whiteboard-card .workspace{min-height:75px}
+.student-packet .station-block{border:1px solid #abc3d3;border-radius:4px;padding:8px;margin:9px 0}
+.student-packet .station-block .practice-cell{min-height:75px}
+.student-packet .fsw-tile{border:1px solid #b7c7d0;border-radius:2px;padding:8px;min-height:128px;gap:6px}
+.student-packet .taskcard{border:1px solid #b5c7d1;border-radius:2px;padding:9px;min-height:150px}
+.student-packet .scale-row>div{padding:8px 2px;border:0;border-bottom:1px solid #b5cbd8;border-radius:0}
+.student-packet .practice-summary{font-size:13px;color:#333}
+.student-packet .page-continuation{font-size:12px;color:#506c80;font-weight:650;align-self:flex-end;margin:-26px 0 10px}
+.student-packet .dialog-head h2{font-size:19px}
+.student-packet .solutions-dialog{font-size:15px}
+@media(max-width:850px){.student-document{padding:8px 0 25px}.student-packet .paper{max-width:100%;min-height:11in;padding:18px}}
+
+/* NOV 21 - NOTABILITY STUDENT PDF VISUAL PASS */
+.student-packet .paper {padding:.33in .42in .27in;}
+.student-packet .lesson-masthead {border-bottom:2px solid #256b98;padding-bottom:5px;margin-bottom:12px;}
+.student-packet .lesson-name {font-size:20px;font-weight:760;color:#151b21;}
+.student-packet .paper-footer {font-size:8px;color:#8595a0;margin-top:3px;}
+.student-packet .learning-focus {
+ background:#eaf4fa;border:0;border-left:6px solid #397f9f;border-radius:3px;
+ padding:11px 14px;margin:8px 0 12px;color:#173e55;
+}
+.student-packet .learning-focus .label {font-size:11px;color:#2b6486;}
+.student-packet .learning-focus p {margin:6px 0 1px;line-height:1.4;font-size:15px;}
+.student-packet .learning-focus strong {color:#183e56;}
+.student-packet .subheading {border-left:4px solid #518caf;padding:6px 0 6px 10px;background:#f0f7fa;margin:11px 0 8px;font-size:15px;color:#194663;}
+.student-packet .definition-grid {grid-template-columns:1fr 1fr;gap:8px 9px;margin:8px 0 13px;}
+.student-packet .definition {border:1px solid #d2e3ec;border-radius:4px;background:#f8fbfd;padding:8px 11px;min-height:56px;font-size:12.5px;line-height:1.32;}
+.student-packet .definition strong {display:block;color:#205f84;margin-bottom:3px;font-size:13px;}
+.student-packet .note-panel {border:1px solid #d1e2eb;border-left:5px solid #397f9f;background:#fafcfe;border-radius:3px;padding:10px 13px;}
+.student-packet .note-panel h4 {margin:0 0 4px;color:#205b81;font-size:15px;}
+.student-packet .note-panel p {font-size:13px;margin:3px 0 5px;line-height:1.35;}
+#notes .generic-wrap {margin:0 auto 1px;}
+#notes .rect-model {width:230px;}
+#notes .math-medium {font-size:17px;margin:2px 0;}
+#notes .notes-open-area {flex:1;min-height:110px;}
+/* Two generous stacked areas: original worked EX then guided YTI. */
+.student-packet .example-pair.vertical-example {display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;border:0;overflow:visible;border-radius:0;flex:1;}
+.student-packet .vertical-example > div {min-height:0;padding:8px 9px 5px 13px;position:relative;border-left:5px solid #478aab;background:#eff6fa;}
+.student-packet .vertical-example > div:first-child {border-right:0;border-bottom:1px solid #cadfe9;}
+.student-packet .vertical-example > div:last-child {margin-top:12px;background:#f8fcfe;border-left-color:#245f83;display:flex;flex-direction:column;}
+.student-packet .vertical-example h3 {font-size:17px;margin:0 0 5px;color:#1d5a7b;}
+.student-packet .vertical-example .math-medium {font-size:20px;line-height:1.3;margin:3px 0;}
+.student-packet .vertical-example .note {margin:4px 0;font-size:13px;color:#405e75;}
+.student-packet .vertical-example .rect-model {width:245px;max-height:177px;}
+.student-packet .vertical-example .workspace {flex:1;min-height:55px!important;}
+.student-packet .vertical-example .answer-trigger {display:none!important;}
+/* Launch / challenge sections retain typography and open Notability annotation space. */
+.student-packet .launch-card {border:0;border-left:5px solid #4787a6;padding:9px 12px;background:#eaf4f9;margin:5px 0 9px;border-radius:2px;}
+.student-packet .launch-card > h3 {margin-top:2px;color:#1e5b7e;}
+.student-packet .task-part {border:0;padding:0;margin:12px 0;color:#171717;}
+.student-packet .task-part b {color:#1d5b7e;}
+.student-packet #smartypants .page-title {border-left:5px solid #4787a6;background:#eaf4f9;padding:8px 11px;font-size:17px;margin:7px 0 12px;}
+.student-packet #smartypants .workspace {min-height:80px;}
+/* Two questions per print page; no writing boxes or printed lines. */
+.student-packet .projection-page .paper-content {display:flex;flex-direction:column;}
+.student-packet .projection-problem {display:flex;flex:1;flex-direction:column;padding:9px 4px 4px 4px;min-height:0;}
+.student-packet .projection-problem:first-of-type {border-bottom:1px solid #c7dce7;}
+.student-packet .projection-problem .projection-prompt {border:0;background:none!important;padding:0;min-height:0;}
+.student-packet .projection-problem .qhead {margin:5px 0;}
+.student-packet .projection-problem .qnumber {font-size:18px;color:#164e76;}
+.student-packet .projection-problem .qtext {font-size:19px;line-height:1.45;color:#121923;}
+.student-packet .projection-category {font-size:12px;font-weight:750;color:#316884;border-left:4px solid #4d8cae;background:#eff7fa;padding:5px 9px;margin:0 0 8px;}
+.student-packet .projection-free-space {flex:1;min-height:100px;}
+.student-packet .page-continuation {display:none!important;}
+@media print {
+ .student-packet .paper {padding:.33in .42in .27in!important;}
+ .student-packet .projection-problem{break-inside:avoid;page-break-inside:avoid;}
+ .student-packet .vertical-example .workspace {min-height:0!important;}
+}
+
+/* Visual review: preserve highlight accents without tinting annotation workspace. */
+.student-packet .vertical-example > div:last-child {background:#fff;}
+.student-packet .launch-card {border:0;background:none;padding:0;margin:6px 0 10px;}
+.student-packet .launch-card > h3 {background:#eaf4f9;border-left:5px solid #4787a6;padding:8px 12px;color:#1e5b7e;border-radius:2px;}
+.student-packet #notes .note-panel .rect-model {width:252px;}
+.student-packet #notes .definition {font-size:13px;}
+.student-packet .projection-rectangle {width:270px;max-width:100%;margin:16px 0 0 15px;}
+/* Keep the YTI workspace open: emphasize its heading, not the full writing area. */
+.student-packet .vertical-example > div:last-child {border-left:0;padding-left:0;padding-right:0;}
+.student-packet .vertical-example > div:last-child h3 {border-left:5px solid #245f83;background:#eaf4f9;padding:7px 11px;margin:0 0 7px;color:#205b7e;}
+.student-packet .vertical-example > div:last-child .math-medium,
+.student-packet .vertical-example > div:last-child .note,
+.student-packet .vertical-example > div:last-child .rect-model {margin-left:11px;}
+
+/* 2026-11-21 FONT, ICAN, SOLUTION ICON, AND EXIT TICKET REVIEW */
+.student-packet .math-medium,
+.student-packet .math-large,
+.student-packet .vertical-example .math-medium,
+.student-packet #notes .math-medium {font-size:16px!important;line-height:1.4;margin:3px 0;}
+.student-packet .qtext,
+.student-packet .projection-problem .qtext {font-size:16px!important;line-height:1.42;}
+.student-packet mjx-container[jax="SVG"] {font-size:100%;}
+.student-packet .ican-warmup {font-size:11.8px;line-height:1.35;color:#295e7e;margin:2px 0 7px;padding:0;}
+.student-packet .warmup-choice .q-caption{font-weight:750;margin-bottom:2px;}
+.student-packet .stacked-question .ican {font-size:12px;color:#295e7e;margin:2px 28px 7px 0;}
+.student-packet .stacked-question .q-caption {margin:0 29px 2px 0;}
+.student-packet .answer-trigger {background:#263c50;color:#fff;width:25px;height:25px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;border:1px solid #e0ebf2;}
+.student-packet .answer-trigger svg {width:16px;height:16px;}
+.student-packet .projection-ican {border-left:5px solid #458aaf;padding:7px 12px;background:#eaf4f9;font-size:13px;font-weight:700;margin-bottom:10px;color:#1f5778;}
+.student-packet .projection-problem {padding:10px 7px 5px;}
+.student-packet .projection-line {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;min-height:30px;}
+.student-packet .projection-questionline {display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;flex-wrap:nowrap;}
+.student-packet .projection-questionline .qnumber {display:inline-block;white-space:nowrap;flex:0 0 auto;font-size:16px;line-height:1.45;color:#1b557e;}
+.student-packet .projection-questionline .qtext {display:inline!important;font-size:16px!important;line-height:1.45;flex:1;margin:0;color:#151b21;}
+.student-packet .projection-line .answer-trigger{position:static!important;display:grid!important;margin:0 0 0 auto;}
+.student-packet .projection-free-space {flex:1;}
+.student-packet .example-prompt {font-size:16px;line-height:1.48;margin:1px 0 3px;color:#161d23;}
+.student-packet .vertical-example .note {font-size:13px;line-height:1.4;color:#466b83;}
+.student-packet .vertical-example .rect-model {width:243px;}
+.student-packet .vertical-example .yti-answer {display:grid!important;position:absolute!important;right:9px;top:7px;}
+.student-packet .vertical-example .math-medium {font-size:16px!important;}
+.student-packet #reflection .exit-banner {background:#e8f4fa;border-left:7px solid #397f9f;padding:11px 14px;margin:9px 0 16px;font-size:19px;font-weight:800;color:#1c5476;}
+.student-packet #reflection .exit-grid {flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;}
+.student-packet #reflection .exit-box {border:1.5px solid #86a9be;border-radius:6px;background:#fff;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.student-packet #reflection .exit-box-head {border-left:5px solid #397f9f;background:#eff7fb;color:#245b7d;padding:9px 12px 10px;min-height:70px;}
+.student-packet #reflection .exit-box-head strong {display:block;font-size:15px;line-height:1.25;}
+.student-packet #reflection .exit-box-head span {display:block;font-size:11px;font-weight:400;line-height:1.3;margin-top:4px;color:#4c6980;}
+@media print {
+  .student-packet .answer-trigger {display:grid!important;}
+  .student-packet #reflection .exit-grid {display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr!important;flex:1!important;}
+  .student-packet #reflection .exit-box {break-inside:avoid;}
+}
+/* Extra exit-ticket writing space, minimal prompt wording. */
+.student-packet #reflection .exit-box-head{min-height:51px;padding:8px 12px 7px;}
+.student-packet #notes .math-medium{font-size:13.5px!important;}
+
+/* V4: exact warm-up I-can order and one clickable popup per Q1/Q2 alternative. */
+.student-packet .warmup-choice .choice-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px;min-height:26px;}
+.student-packet .warmup-choice .choice-head .q-caption{margin:0;font-size:14px;}
+.student-packet .warmup-choice .answer-trigger{position:static!important;margin:0 1px 0 auto;flex:0 0 auto;}
+.student-packet .warmup-choice .ican-warmup{margin:0 0 7px;font-size:12px;color:#2a6788;}
+.student-packet .stacked-question>.ican{margin:1px 30px 8px 0;font-size:12px;color:#2a6788;}
+.student-packet .stacked-question .stacked-question-top{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:26px;margin-bottom:7px;}
+.student-packet .stacked-question .stacked-question-top .answer-trigger {position:static!important;margin:0 1px 0 auto;flex:0 0 auto;}
+.student-packet .stacked-question .stacked-question-top .q-caption{margin:0;font-size:14px;}
+
+/* Four self-contained mini exit tickets on one letter-size page. */
+.student-packet #reflection .paper-content {display:flex;flex-direction:column;min-height:0;}
+.student-packet #reflection .lesson-masthead{margin-bottom:7px;flex:0 0 auto;}
+.student-packet #reflection .ticket-sheet{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px 13px;flex:1;min-height:0;}
+.student-packet #reflection .mini-ticket{background:#fff;display:flex;flex-direction:column;border:1.5px solid #86a9be;border-radius:5px;min-height:0;min-width:0;overflow:hidden;break-inside:avoid;}
+.student-packet #reflection .ticket-banner{border-left:7px solid #458dad;background:#eaf5fb;color:#205779;font-size:11px;font-weight:800;padding:8px 8px 7px 10px;line-height:1.25;flex:0 0 auto;}
+.student-packet #reflection .ticket-rating{padding:7px 9px 5px;display:flex;flex-direction:column;gap:5px;background:#fff;flex:0 0 auto;border-bottom:1px solid #d7e5ed;}
+.student-packet #reflection .ticket-rating-title{font-size:10px;font-weight:750;color:#244d69;line-height:1.2;}
+.student-packet #reflection .rating-options{display:flex;justify-content:space-between;align-items:center;gap:2px;}
+.student-packet #reflection .rating-option{display:flex;align-items:center;gap:3px;white-space:nowrap;color:#2f4758;}
+.student-packet #reflection .rating-circle{height:14px;width:14px;border-radius:50%;border:1px solid #618ca6;color:#225b79;text-align:center;line-height:12px;font-weight:800;font-size:9px;display:inline-block;}
+.student-packet #reflection .rating-label{font-size:8px;line-height:1;}
+.student-packet #reflection .ticket-four{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:7px;min-height:0;flex:1;}
+.student-packet #reflection .ticket-box{display:flex;flex-direction:column;border:1px solid #90afc2;border-radius:3px;overflow:hidden;min-height:0;min-width:0;background:white;}
+.student-packet #reflection .ticket-box-title{border-left:4px solid #4489ab;background:#f1f7fb;color:#194c6b;padding:5px 5px 5px 6px;line-height:1.25;min-height:47px;}
+.student-packet #reflection .ticket-box-title strong{display:block;font-size:10.5px;line-height:1.2;}
+.student-packet #reflection .ticket-box-title span{display:block;font-size:8.5px;color:#4e7187;line-height:1.22;margin-top:2px;}
+@media print{
+ .student-packet #reflection .ticket-sheet{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr!important;gap:13px!important;flex:1!important;}
+ .student-packet #reflection .mini-ticket{break-inside:avoid!important;}
+}
+
+/* V5 PRINT EXIT TICKET - clean black and white 2-per-page slips. */
+.student-packet #reflection .paper-content {display:flex;flex-direction:column;min-height:0;}
+.student-packet #reflection .ticket-sheet.ticket-sheet-print {display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:15px;flex:1;min-height:0;}
+.student-packet #reflection .print-ticket {display:flex;flex-direction:column;min-height:0;border:1px solid #222;border-radius:0;box-shadow:none;background:#fff;color:#141414;}
+.student-packet #reflection .print-ticket .ticket-banner {border:0;border-bottom:1px solid #444;background:#fff;color:#161616;font-size:12px;font-weight:700;padding:7px 10px 5px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.25;min-height:0;}
+.student-packet #reflection .print-ticket .ticket-name {white-space:nowrap;font-size:11px;font-weight:400;color:#111;}
+.student-packet #reflection .print-ticket .ticket-rating {display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid #444;background:#fff;padding:5px 8px;min-height:0;}
+.student-packet #reflection .print-ticket .ticket-rating-title{font-size:10.5px;color:#111;font-weight:600;flex:0 1 auto;white-space:nowrap;}
+.student-packet #reflection .print-ticket .rating-options {gap:9px;display:flex;justify-content:flex-end;flex-wrap:nowrap;}
+.student-packet #reflection .print-ticket .rating-option {gap:3px;color:#111;font-size:10px;}
+.student-packet #reflection .print-ticket .rating-circle {height:13px;width:13px;border:1px solid #222;border-radius:50%;line-height:11px;font-size:9px;color:#111;}
+.student-packet #reflection .print-ticket .rating-label {font-size:9px;color:#111;}
+.student-packet #reflection .print-ticket .ticket-four {display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0;padding:0;flex:1;min-height:0;}
+.student-packet #reflection .print-ticket .ticket-box {display:block;border:0;border-radius:0;min-height:0;background:#fff;}
+.student-packet #reflection .print-ticket .ticket-box:nth-child(odd) {border-right:1px solid #333;}
+.student-packet #reflection .print-ticket .ticket-box:nth-child(-n+2){border-bottom:1px solid #333;}
+.student-packet #reflection .print-ticket .ticket-box-title {display:block;border:0;background:#fff;color:#111;font-size:11px;font-weight:400;padding:6px 8px;min-height:0;line-height:1.3;}
+@media print {
+ .student-packet #reflection .ticket-sheet.ticket-sheet-print {display:grid!important;grid-template-columns:1fr!important;grid-template-rows:1fr 1fr!important;gap:15px!important;flex:1!important;}
+ .student-packet #reflection .print-ticket {background:#fff!important;break-inside:avoid;page-break-inside:avoid;}
+}
+/* Printed slips already identify the lesson; avoid duplicate page furniture. */
+.student-packet #reflection .lesson-masthead,
+.student-packet #reflection .paper-footer {display:none!important;}
+
+/* V6 precise final critiques. Warm-up I-can styling retained for later non-choice questions. */
+.student-packet #reflection .print-ticket {border:0!important; border-radius:0!important; overflow:visible!important;}
+.student-packet #reflection .print-ticket .ticket-banner {border:0!important; padding:5px 0 6px 0!important;}
+.student-packet #reflection .print-ticket .ticket-rating {padding:5px 0 5px!important; border-bottom:0!important;}
+.student-packet #reflection .print-ticket .ticket-instruction {font-size:9.5px; line-height:1.25; color:#161616; padding:0 0 7px 0; font-weight:600;}
+.student-packet #reflection .print-ticket .ticket-four {border:1px solid #333;}
+.student-packet #reflection .print-ticket .ticket-box-title {padding:7px 9px; font-size:11px; line-height:1.25;}
+@media print {
+ .student-packet #reflection .print-ticket {border:0!important;}
+ .student-packet #reflection .print-ticket .ticket-banner {border:0!important;}
+ .student-packet #reflection .print-ticket .ticket-four {border:1px solid #333!important;}
+}
+
+/* V7 – put one answer checker within each blue teaching label. */
+.student-packet .projection-category.projection-ican {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:5px 10px 5px 12px;min-height:33px;
+}
+.student-packet .projection-ican .projection-ican-text {flex:1;min-width:0;}
+.student-packet .projection-ican .answer-trigger,
+.student-packet #smartypants .page-title .answer-trigger {
+  position:static!important;display:grid!important;place-items:center;
+  margin:0 0 0 auto!important;flex:0 0 25px;
+}
+.student-packet #smartypants .page-title {
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  padding:6px 10px 6px 11px;
+}
+.student-packet #smartypants .smarty-title-text{flex:1;min-width:0;}
+.student-packet .projection-line {justify-content:flex-start;}
+
+/* Approved warm-up diamond: render bank-provided Graph Tool PNG, not hand-drawn SVG. */
+.student-packet .diamond-model img.canonical-diamond-figure {
+  width:153px; height:auto; display:block; margin:6px 0 0 16px;
+  object-fit:contain; background:white;
+}
+
+/* Shared component-bank shell for EX/YTI, Launch, and Smarty Pants.
+   Approved Algebra 1 V7 tokens and lesson stylesheet load first. */
+:root { color-scheme: light; }
+.component-nav {display:flex;gap:10px;flex-wrap:wrap}
+.component-nav a {color:#eff8ff;text-decoration:none;padding:6px 10px;border:1px solid #81a7be;border-radius:6px;font-size:13px;font-weight:700}
+.component-nav a:hover {background:#2e6384}
+.component-shell {max-width:1180px;margin:0 auto;padding:20px 18px 55px}
+.component-shell h1 {font-size:27px;color:var(--heading);margin:0 0 13px;line-height:1.18}
+.component-selectors {display:grid;grid-template-columns:minmax(220px, 0.9fr) minmax(320px, 1.8fr);gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 16px;align-items:end}
+.component-selectors label {font-size:13px;font-weight:800;color:#37627d;display:block;margin-bottom:5px}
+.component-selectors select {border:1px solid #a9c5d7;color:#1e4058;border-radius:6px;padding:8px 10px;min-height:40px;width:100%;background:white;font-size:15px}
+.component-focus {margin:15px 0 8px}
+.lesson-heading {font-size:18px;font-weight:800;color:#173d59}
+.component-focus .learning-focus {padding:10px 15px;margin:9px 0 5px}
+.component-focus .learning-focus strong {display:block;text-transform:uppercase;letter-spacing:.07em;font-size:11px;margin-bottom:3px}
+.component-focus #ican {font-size:17px;font-weight:700;line-height:1.35}
+.component-actions {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0 11px}
+.component-count,.component-status {font-size:12px;color:#647e90}
+.component-status:empty {display:none}
+.component-print {border:1px solid #7da9c4;background:#255f84;color:#fff;font-size:13px;font-weight:750;border-radius:6px;padding:7px 11px}
+.component-print:disabled {color:#7c94a4;background:#e5edf2;border-color:#c0d1dc;cursor:not-allowed}
+.component-options {display:grid;gap:13px}
+.component-card {border:1px solid #bfcfdc;border-left:6px solid #397fa8;border-radius:9px;background:white;padding:13px 16px 15px;break-inside:avoid;min-width:0}
+.component-card.is-selected {border-left-color:#b57b20;background:#fffdfa}
+.component-option-head {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.component-option-head h2 {font-size:18px;color:#1c5274;margin:0;line-height:1.2}
+.component-option-head button {font-size:12px;font-weight:800;background:#eef7fc;color:#205c7f;border:1px solid #a8c9da;padding:6px 10px;border-radius:6px}
+.component-card.is-selected .component-option-head button {background:#2a668b;color:#fff}
+.component-pair {display:grid;grid-template-columns:1.15fr 0.85fr;gap:0;border:1px solid #bad0de;border-radius:7px;overflow:hidden}
+.component-example,.component-yti {padding:13px 16px;min-width:0}
+.component-example {background:#f0f7fb;border-right:2px solid #b3cedd}
+.component-yti {background:white}
+.component-pair h3 {font-size:18px;color:#245e81;margin:0 0 6px;line-height:1.2}
+.component-pair .problem-label {font-size:12px;color:#627e91;margin:0 0 3px}
+.component-prompt {font-size:21px;line-height:1.5;margin:8px 0 10px;overflow-x:auto}
+.component-steps {margin:8px 0 0;padding-left:21px;font-size:14px;line-height:1.43}
+.component-steps li {margin:7px 0}
+.component-steps .step-math {font-size:17px;color:#163e5b;display:block;overflow-x:auto}
+.component-steps .reason {font-size:12px;color:#536f82;display:block;margin-top:2px}
+.component-yti .no-work-lines {min-height:43px}
+.component-key {border-top:1px solid #d7e5ed;padding-top:8px;margin-top:8px;font-size:13px;color:#245f84}
+.component-key summary {font-weight:800;cursor:pointer}
+.component-key .teacher-answer {font-size:16px;padding:7px 0 1px}
+.component-key ol {font-size:13px;padding-left:23px}
+.component-model {border-collapse:collapse;table-layout:auto;max-width:100%;margin:10px auto 5px;font-size:14px;color:#1d4b6b}
+.component-model th,.component-model td {border:1px solid #88aec4;min-width:55px;padding:7px 11px;text-align:center;white-space:nowrap}
+.component-model th {background:#d9edf6}
+.component-model td {background:#fff}
+.component-model .corner {background:#b9d9eb}
+.component-model-caption {font-size:11px;text-align:center;color:#54758a;margin:0}
+.component-note {font-size:12px;color:#567489;margin:9px 0 0}
+@media(max-width:1000px){.component-pair{grid-template-columns:1fr}.component-example{border-right:0;border-bottom:2px solid #b3cedd}.component-yti .no-work-lines{min-height:20px}}
+@media(max-width:650px){.component-shell{padding:14px 10px 30px}.component-selectors{grid-template-columns:1fr}.component-card{padding:12px 10px}.component-example,.component-yti{padding:11px}.component-prompt{font-size:19px}}
+@page {size:letter;margin:.55in}
+@media print {
+ body{background:white!important} .toolbar,.component-selectors,.component-actions,.component-status,.component-option-head button,.component-key{display:none!important}
+ .component-shell{padding:0;max-width:none}.component-shell h1{font-size:20px;margin:0 0 8px}
+ .component-focus{margin:6px 0}.learning-focus{padding:8px!important}
+ body.has-selected .component-card:not(.is-selected){display:none!important}
+ .component-options{gap:10px}.component-card{border:0;border-left:0;padding:0;break-inside:avoid}
+ .component-pair{border:1px solid #777}.component-example{background:white;border-color:#888}
+ .component-example,.component-yti{padding:10px}.component-pair h3{font-size:16px}
+ .component-model th{background:#eee!important}.component-model td{background:white!important}
+ .component-prompt{font-size:19px}.component-steps{font-size:13px}.component-steps li{margin:5px 0}
+}
+
+/* Multipart EX steps carry a, b, c labels in their MathJax source.
+   Suppress the redundant ordered-list numerals only for those cards. */
+.component-multipart .component-steps {list-style:none;padding-left:1px}
+@media print {
+  /* A selected multipart EX/YTI pair should remain beside its matched YTI.
+     The narrower print viewport otherwise stacks them and can cause a
+     header-only page before the example card. */
+  .component-pair {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}
+  .component-example {border-right:1px solid #999!important;border-bottom:0!important}
+  .component-prompt {font-size:17px!important}
+  .component-steps .step-math {font-size:15px!important}
+  .component-steps li {margin:4px 0!important}
+  .component-card {break-inside:avoid;page-break-inside:avoid}
+}
+
+/* V3: compact signed algebra-tile mats for Lesson 3.2.1 EX.  Keep the
+   approved V7 EX/YTI card and printer layout unchanged. */
+.component-tile-mat-wrap {margin:7px 0 5px;max-width:100%;}
+.component-tile-mat {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+.component-tile-lane {border:1px solid #9fbfd2;background:#fff;border-radius:5px;padding:6px 7px;min-width:0;}
+.component-tile-label {font-size:11px;font-weight:800;color:#335f7c;margin:0 0 4px;}
+.component-tile-groups {display:flex;align-content:flex-start;align-items:center;flex-wrap:wrap;gap:3px;min-height:29px;}
+.component-tile {border:1px solid #467f9d;background:#d8effa;color:#153d54;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:750;min-height:20px;}
+.component-tile-x {min-width:31px;height:24px;}
+.component-tile-unit {min-width:21px;height:21px;}
+.component-tile-negative {background:#ffe4df;border-color:#b47a6d;color:#6a2d22;}
+@media print {
+ .component-tile-positive {background:#f4f4f4!important;border-color:#444!important;color:#111!important;}
+ .component-tile-negative {background:#e2e2e2!important;border:2px dashed #222!important;color:#111!important;}
+ .component-tile-mat {gap:4px;}
+ .component-tile-lane {padding:4px 6px;}
+ .component-tile {font-size:9px;min-height:18px;}
+ .component-tile-x {height:21px;min-width:28px;}
+ .component-tile-unit {height:18px;min-width:19px;}
+}
+
+/* Verbatim styles/declarations scoped from CPM_Tools/banks/component.html; bank source is authoritative. */
+.bank-notes .learning-focus{background:#edf5f9;border-left:6px solid #2d739d;border-radius:3px;padding:12px 14px;margin:0 0 14px}
+.bank-notes .learning-focus strong{display:block;color:#184c70;font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.bank-notes .focus-text{font-size:17px;font-weight:650;line-height:1.35;color:#173d59}
+.bank-notes .page-title{color:#235b7d;font-size:15px;font-weight:800;margin:12px 0 8px;border-left:5px solid #397fa8;padding-left:10px}
+.bank-notes .idea{font-size:15px;line-height:1.5;margin:0 0 13px}
+.bank-notes .definition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 15px}
+.bank-notes .definition{border:1px solid #d1e0e9;border-radius:6px;padding:10px 12px;background:#f8fbfd;font-size:13.5px;line-height:1.4}
+.bank-notes .definition b{display:block;color:#255f82;margin-bottom:3px}
+.bank-notes .note-panel{border:1px solid #bed4e1;border-radius:7px;padding:12px 15px;background:#fff;margin:7px 0 15px;font-size:14px}
+.bank-notes .method-list{padding-left:21px;margin:4px 0 0}
+.bank-notes .method-list li{margin:6px 0}
+.bank-notes .illustration{border-left:5px solid #397fa8;background:#edf5f9;border-radius:4px;padding:11px 15px;margin:12px 0 0;font-size:14.5px;line-height:1.5}
+.bank-notes .illustration p{margin:5px 0}
+.bank-notes .math mjx-container{font-size:100%!important}
+.bank-notes .formula{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bank-notes .formula>span{margin-right:11px}
+.bank-notes .data-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;max-width:680px}
+.bank-notes .rectangle{margin:10px auto;border-collapse:collapse;font-size:16px;width:100%;max-width:500px;table-layout:fixed}
+.bank-notes .rectangle th,.bank-notes .rectangle td{border:1.5px solid #669ab9;text-align:center;padding:11px 8px;font-weight:700}
+.bank-notes .rectangle th{background:#e2f1f9;color:#184b6b}
+.bank-notes .rectangle td{background:#fbfdff;color:#1f455e}
+.bank-notes .rectangle .corner{background:#cadfee;color:#315a73}
+.bank-notes .result-line{text-align:center;margin:8px 0;font-size:15px}
+.bank-notes .model-equation{text-align:center;margin:4px 0 11px;font-size:16px}
+.bank-notes .extra-meaning{border-left:3px solid #9dc4db;padding-left:10px;margin:12px 0;font-size:13.5px}
+@media  (max-width:680px){.bank-notes .definition-grid{grid-template-columns:1fr}
+.bank-notes .rectangle th,.bank-notes .rectangle td{padding:8px 4px;font-size:13px}}
+@media  print{.bank-notes .definition,.bank-notes .note-panel,.bank-notes .illustration,.bank-notes .learning-focus,.bank-notes .rectangle{break-inside:avoid;page-break-inside:avoid}}
+.bank-notes .rate{color:#1a6a96;font-weight:750;background:#e3f3fc;border-radius:2px;padding:0 2px}
+.bank-notes .start{color:#8b5511;font-weight:750;background:#fff0d4;border-radius:2px;padding:0 2px}
+.bank-notes .reason{color:#176b60;font-weight:750;background:#e2f5ef;border-radius:2px;padding:0 2px}
+.bank-notes .rep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:9px 0 14px;align-items:start}
+.bank-notes .rep-stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bank-notes .rep-grid .rep-panel{background:#fff;border:1px solid #bbd7e7;border-radius:7px;padding:11px 12px;min-width:0;break-inside:avoid;page-break-inside:avoid}
+.bank-notes .rep-label{font-size:12px;letter-spacing:.055em;text-transform:uppercase;font-weight:850;color:#205c80;background:#eaf4fa;border-left:4px solid #3781a9;margin:-11px -12px 10px;padding:7px 11px}
+.bank-notes .rep-panel p{font-size:13.5px;margin:7px 0;line-height:1.45}
+.bank-notes .rep-panel .micro{font-size:12px}
+.bank-notes .rep-panel mjx-container{max-width:100%}
+.bank-notes .formula-big{text-align:center;font-size:17px;font-weight:650;margin:11px 0!important;overflow-wrap:anywhere}
+.bank-notes .cartesian{width:100%;height:auto;max-height:245px;display:block;overflow:visible;margin:auto}
+.bank-notes .note-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.35;margin:6px 0;table-layout:auto}
+.bank-notes .note-table th,.bank-notes .note-table td{border-bottom:1px solid #d5e4ed;padding:6px 7px;text-align:left;vertical-align:top}
+.bank-notes .note-table th{background:#f0f7fa;color:#235e80;font-size:12px}
+.bank-notes .note-table tr:last-child td{border-bottom:0}
+.bank-notes .note-table .formula-big{margin:1px 0!important;font-size:13px;text-align:left}
+.bank-notes .note-table .formula-big mjx-container{font-size:100%!important}
+.bank-notes .rectangle{font-size:14px;max-width:100%;margin:4px auto 9px}
+.bank-notes .rectangle th,.bank-notes .rectangle td{padding:8px 5px}
+.bank-notes .rectangle td.likea{background:#e1f1fb;color:#1b5c83}
+.bank-notes .rectangle td.likeb{background:#e2f4ed;color:#176a5c}
+.bank-notes .rectangle td.likec{background:#fff0d7;color:#8f5b14}
+.bank-notes .rectangle td.degree2{background:#dcebf9;color:#204c6b}
+.bank-notes .rectangle td.constant{background:#fff3df;color:#79541b}
+.bank-notes .illustration{background:transparent;border:0;border-radius:0;padding:0;margin:7px 0 2px}
+.bank-notes .extra-meaning{border-left:4px solid #397f9f;background:#eef7fc;padding:10px 13px;font-size:13.5px;border-radius:3px;margin:12px 0;break-inside:avoid}
+.bank-notes .watch-note{background:#fff9ee;border-left:4px solid #d1983e;padding:10px 13px;font-size:13px;margin:9px 0;border-radius:3px;break-inside:avoid}
+.bank-notes .growth-bars{display:grid;gap:8px;margin:10px 0}
+.bank-notes .growth-bars div{font-size:25px;color:#1a6a96;font-weight:bold;letter-spacing:3px}
+.bank-notes .growth-bars span{color:#365368;font-weight:600;font-size:12px;letter-spacing:0}
+.bank-notes .machine{display:flex;gap:5px;align-items:center;justify-content:center;font-size:13px;margin:12px 0;flex-wrap:wrap}
+.bank-notes .machine span{border:1px solid #8eb9d0;background:#f0f8fc;border-radius:6px;padding:7px;text-align:center}
+.bank-notes .machine .machine-rule{background:#e4f4f0;border-color:#83b8b0;color:#145b56}
+.bank-notes .machine strong{font-size:19px;color:#1a6a96}
+.bank-notes .factor-row{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:#1f5c81;font-size:15px}
+.bank-notes .factor-row span{background:#e3f3fc;padding:8px 11px;border-radius:5px}
+.bank-notes .balance{display:flex;align-items:center;gap:8px}
+.bank-notes .balance>div:not(.balance-equal){flex:1;min-width:0}
+.bank-notes .tiles{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;min-height:62px}
+.bank-notes .tile-x{min-width:38px;height:32px;border:1px solid #3d7ea3;background:#dceef7;color:#255977;text-align:center;padding-top:5px}
+.bank-notes .tile-u{height:17px;width:17px;border:1px solid #ce9655;background:#ffefd6;display:inline-block}
+.bank-notes .balance-equal{font-weight:800;font-size:25px}
+.bank-notes .balance small{font-size:11px;color:#4a677a}
+@media (max-width:730px){.bank-notes .rep-grid{grid-template-columns:1fr}
+.bank-notes .rep-panel{padding:10px}
+.bank-notes .cartesian{max-height:230px}}
+@media  print{.bank-notes .learning-focus{break-inside:avoid}
+.bank-notes .rep-grid{grid-template-columns:repeat(2,minmax(0,1fr));break-inside:auto}
+.bank-notes .rep-grid .rep-panel,.bank-notes .cartesian,.bank-notes .note-table,.bank-notes .rectangle,.bank-notes .note-panel,.bank-notes .definition{break-inside:avoid;page-break-inside:avoid}
+.bank-notes .page-title{margin:9px 0 6px!important}
+.bank-notes .definition-grid{margin:5px 0 9px!important;gap:6px!important}
+.bank-notes .definition{padding:8px 10px!important}
+.bank-notes .note-panel{padding:9px 12px!important;margin:5px 0 10px!important}
+.bank-notes .method-list li{margin:4px 0!important}
+.bank-notes .extra-meaning,.bank-notes .watch-note{margin:7px 0!important;padding:8px 11px!important}
+.bank-notes .rate,.bank-notes .start,.bank-notes .reason{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.bank-notes .connected-squares,.bank-notes .mapping-model,.bank-notes .abs-number-line{display:block;width:100%;height:auto;margin:7px auto 4px}
+.bank-notes .connected-squares{max-width:400px}
+.bank-notes .mapping-model{max-width:265px}
+.bank-notes .abs-number-line{max-width:310px}
+.bank-notes .rep-panel .micro{font-size:12px;line-height:1.43}
+.bank-notes .tile-after{border-top:1px solid #cadce7;margin-top:8px;padding-top:6px}
+.bank-notes .after-row{display:flex;align-items:center;justify-content:center;gap:9px;margin:5px 0 3px}
+.bank-notes .after-two{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;align-items:center;min-width:0}
+.bank-notes .after-row .equals{font-size:18px;color:#225b80}
+.bank-notes .unit-run{display:flex;flex-wrap:wrap;gap:2px;max-width:92px}
+@media  print{.bank-notes .connected-squares,.bank-notes .mapping-model,.bank-notes .abs-number-line,.bank-notes .tile-after{break-inside:avoid;page-break-inside:avoid}
+.bank-notes .rep-panel .micro{font-size:11.5px}}
+.bank-notes .note-flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.bank-notes .note-flow .flow-cell{border:1px solid #8db7cf;background:#eef7fb;border-radius:5px;padding:7px 9px;font-size:13px}
+.bank-notes .note-flow .flow-arrow{font-weight:800;color:#286887}
+.bank-notes .graph-legend{margin:1px 0 3px!important;line-height:1.3;text-align:center;font-size:11px!important}
+.bank-notes .notes-four-way{gap:7px!important}
+.bank-notes .notes-four-way .rep-panel{padding:7px 9px!important}
+.bank-notes .notes-four-way .rep-label{margin:-7px -9px 6px!important;padding:5px 9px!important}
+.bank-notes .notes-four-way .cartesian{max-height:165px}
+.bank-notes .rep-panel .note-table td{overflow-wrap:break-word}
+@media  print{.bank-notes .rep-grid .rep-panel{break-inside:avoid;page-break-inside:avoid}
+.bank-notes .cartesian{break-inside:avoid;page-break-inside:avoid}
+.bank-notes .graph-legend{font-size:10.5px!important}}
+
+@page{size:letter;margin:0}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.student-packet{font-size:15px}
+ .student-document{display:block!important;padding:0!important;margin:0!important}
+ .student-packet .paper{display:flex!important;width:8.5in!important;height:11in!important;min-height:11in!important;max-height:11in!important;padding:.36in .45in .30in!important;margin:0!important;box-sizing:border-box!important;border:0!important;box-shadow:none!important;break-after:page;page-break-after:always;overflow:hidden}
+ .student-packet .paper:last-of-type{break-after:auto;page-break-after:auto}
+ .student-packet [hidden]{display:none!important}
+ .student-packet .answer-trigger,.solutions-dialog{display:none!important}
+ .student-packet .teacher-only{display:none!important}
+ .student-packet .teacher-view .teacher-only{display:block!important}
+ .student-packet .paper-content{min-height:0;flex:1}
+ .student-packet .warmup-stack,.student-packet .warmup-page1{min-height:0}
+ .student-packet .qgrid .question-tile{min-height:110px}
+ .student-packet .question-tile,.practice-cell,.station-block,.taskcard,.fsw-tile,.launch-card,.note-panel{break-inside:avoid;page-break-inside:avoid}
+}
+/* PDF style preview retains the solution-marker icons seen in the interactive HTML. */
+@media print {
+  .student-packet .answer-trigger {display:grid!important;}
+  .student-packet .vertical-example .yti-answer {display:grid!important;}
+}
+
+
+/* Teacher guide only; student Notes, EX/YTI, and Practice CSS are reused from their banks. */
+.teacher-guide{padding:20px;max-width:960px;margin:auto;background:#fff;font-size:16px}
+.teacher-guide main{max-width:850px;margin:auto}.teacher-guide h1{font-size:25px}
+.teacher-guide section{padding:12px 0;border-bottom:1px solid #dee9f1}
+.teacher-guide a{color:#195d83}.answer-line{display:flex;gap:16px;padding:6px 0}.answer-line b{min-width:32px}
+/* Reflection has no V4 practice counterpart; retain the approved full Letter page. */
+.practice-inspection .reflection-sheet .reflection-intro{font-size:13px;margin-bottom:16px}
+.practice-inspection .reflection-sheet .reflection-intro p{margin:8px 0}
+.practice-inspection .reflection-sheet .reflection-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:13px;min-height:0;flex:1}
+.practice-inspection .reflection-sheet .reflection-box{border:1px solid #b9ccdc;border-radius:4px;padding:13px 15px;color:#245a79;font-size:14px}
+
+
+/* Practice format pilot. Additive scope over the approved V7 style reference.
+   Same blue-gray tokens, compact headings, soft learning focus bands,
+   no artificial ruled writing areas, exact physical Letter page shells. */
+:root { --practice-blue:#245f85; --practice-tint:#eaf4f9; --practice-rule:#397f9f; --practice-gray:#b9cedb; --practice-text:#1b3345; }
+*,*::before,*::after {box-sizing:border-box}
+html,body {margin:0}
+body.practice-inspection {display:block!important;background:#e8edf1!important;color:var(--practice-text);font:14px/1.38 'Aptos','Segoe UI',Arial,sans-serif!important;min-height:0!important}
+.practice-inspection .screen-toolbar {position:sticky;top:0;z-index:100;background:#163d5e;color:#fff;display:flex;align-items:center;justify-content:center;gap:13px;padding:9px 15px;flex-wrap:wrap;box-shadow:0 2px 9px #172b3c2e}
+.practice-inspection .tool-heading {min-width:180px;margin-right:auto}
+.practice-inspection .tool-heading strong {font-size:13px;display:block}
+.practice-inspection .tool-heading span {font-size:11px;color:#c4dae7}
+.practice-inspection .format-nav {display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.practice-inspection .format-nav a {text-decoration:none;color:#e8f3f9;font-size:11px;font-weight:700;border:1px solid #6389a3;border-radius:4px;padding:6px 7px}
+.practice-inspection .format-nav a.active {background:#f3f9fc;color:#1e5476}
+.practice-inspection .printbtn {background:#dcecf5;border:0;color:#194c6f;border-radius:4px;font-weight:800;padding:7px 11px;font-size:12px}
+.practice-inspection .qa-notice:empty{display:none}
+.practice-inspection .qa-notice.is-warning{background:#fff1dd;border-bottom:1px solid #c28935;padding:8px 16px;font-weight:700;color:#714513}
+.practice-inspection .sheets {padding:25px 10px 42px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.practice-inspection .sheet {width:8.5in;height:11in;min-height:11in;max-height:11in;flex:none;padding:.35in .43in .29in;background:white;box-shadow:0 6px 18px #2c445627;border:1px solid #d2dce2;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.practice-inspection .sheet-head{display:flex;flex:none;align-items:flex-end;justify-content:space-between;gap:10px;border-bottom:2px solid #397f9f;padding:0 0 7px;margin-bottom:10px;color:#1b4e70;min-height:30px}
+.practice-inspection .head-line{display:flex;align-items:baseline;gap:12px}
+.practice-inspection .head-lesson{font-size:18px;font-weight:900}
+.practice-inspection .head-title{font-size:17px;font-weight:750}
+.practice-inspection .page-mark{color:#58768a;font-size:11px;font-weight:800}
+.practice-inspection .sheet-content{min-height:0;flex:1;display:flex;flex-direction:column;overflow:visible}
+.practice-inspection .sheet-footer{min-height:18px;flex:none;font-size:9px;line-height:1.3;color:#748c9d;display:flex;justify-content:space-between;gap:18px;border-top:1px solid #e1e9ee;padding-top:5px;margin-top:6px}
+.practice-inspection .sheet-footer span{text-align:right}
+.practice-inspection .question{min-width:0;display:flex;flex-direction:column;overflow:visible}
+.practice-inspection .question-header{display:flex;align-items:baseline;gap:7px;line-height:1.35;margin:0 0 5px}
+.practice-inspection .qno{font-size:16px;font-weight:850;color:#245f85;white-space:nowrap}
+.practice-inspection .type-caption{color:#50758a;font-size:11px;font-weight:700}
+.practice-inspection .q-prompt{min-width:0;overflow-wrap:break-word;line-height:1.44}
+.practice-inspection .q-prompt >p{margin:0 0 8px}
+.practice-inspection .q-prompt >p:last-child{margin-bottom:0}
+.practice-inspection .q-prompt p.bk-math{font-size:17px;margin:9px 0}
+.practice-inspection .q-prompt ol.bk-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;list-style-type:lower-alpha;padding-left:20px;margin:7px 0 2px}
+.practice-inspection .q-prompt ol.bk-parts li{break-inside:avoid}
+.practice-inspection .q-prompt img,.practice-inspection .q-prompt svg{max-width:100%;height:auto}
+.practice-inspection .q-prompt .rp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 9px;margin:3px 0}
+.practice-inspection .q-prompt .ch3-rp-parts{margin:0;padding:0}
+.practice-inspection .q-prompt .ch3-rp-part{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:4px;margin:2px 0;align-items:start}
+.practice-inspection .q-prompt .ch3-rp-part-letter{white-space:nowrap}
+.practice-inspection .q-prompt .ch3-rp-part-content{min-width:0}
+.practice-inspection .q-prompt .ch3-rp-part-content >p:first-child{display:inline;margin:0}
+.practice-inspection .q-prompt figure.ch3-area-figure{margin:0}
+.practice-inspection .q-prompt table{border-collapse:collapse;max-width:100%;margin:4px 0 8px;font-size:13px}
+.practice-inspection .q-prompt th,.practice-inspection .q-prompt td{border:1px solid #a2bccc;text-align:center;padding:5px 8px;white-space:nowrap}
+.practice-inspection .q-prompt th{background:#edf5f9}
+.practice-inspection .q-prompt mjx-container {max-width:100%!important}
+.practice-inspection .open-work {flex:1;min-height:10px}
+/* Projection format: two genuinely half-page questions, answer trigger in focus band. */
+.practice-inspection .projection-pair{flex:1;display:grid;grid-template-rows:1fr 1fr;min-height:0}
+.practice-inspection .projection-problem{display:flex;min-height:0;flex-direction:column;padding:8px 6px 6px}
+.practice-inspection .projection-problem:first-child{border-bottom:1px solid #c6dae6}
+.practice-inspection .projection-ican{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border-left:6px solid #397f9f;background:#eaf4f9;color:#164968;margin:0 0 10px;font-size:12px;min-height:46px}
+.practice-inspection .projection-ican >span{display:flex;flex-direction:column;gap:3px}
+.practice-inspection .projection-ican b{font-size:12px}
+.practice-inspection .projection-ican .focus-text{font-size:12px;font-weight:500;color:#2c5d7b}
+.practice-inspection .answer-toggle{background:white;color:#165e86;font-weight:800;border:1px solid #a1bfce;border-radius:4px;padding:6px 9px;white-space:nowrap;font-size:11px}
+.practice-inspection .projection-prompt{display:flex;gap:13px;align-items:flex-start;font-size:17px;padding:6px 2px}
+.practice-inspection .projection-prompt .qno{font-size:20px}
+.practice-inspection .projection-prompt .q-prompt{font-size:17px}
+.practice-inspection .projection-prompt .q-prompt p.bk-math{font-size:20px}
+.practice-inspection .projection-open-space{flex:1;min-height:8px}
+.practice-inspection .answer-popup{background:#f1f7fb;border:1px solid #b9d1df;border-radius:4px;color:#163e58;padding:9px 12px;font-size:13px;margin:3px 0 0 35px}
+.practice-inspection .answer-popup[hidden]{display:none!important}
+.practice-inspection .answer-popup strong{display:block;margin:0 0 4px}
+.practice-inspection .answer-state{font-size:11px;color:#8a5818}
+/* Cut-apart task cards */
+.practice-inspection .tiny-instruction{font-size:11px;color:#59758a;margin:0 0 9px;flex:none}
+.practice-inspection .cut-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0}
+.practice-inspection .cut-card{border:1.5px dashed #89a6b9;padding:13px 14px;display:flex;flex-direction:column;min-width:0;min-height:0}
+.practice-inspection .card-head{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;justify-content:space-between;border-left:4px solid #397f9f;background:#ecf5fa;padding:6px 8px;margin:0 0 12px;color:#1f597a}
+.practice-inspection .card-head b{font-size:15px}
+.practice-inspection .card-head span{font-size:10px}
+.practice-inspection .cut-card .q-prompt{font-size:14px}
+.practice-inspection .cut-card .q-prompt p.bk-math{font-size:17px}
+.practice-inspection .cut-card .q-prompt table{font-size:12px}
+.practice-inspection .cut-card .q-prompt th,.practice-inspection .cut-card .q-prompt td{padding:3px 5px}
+/* Stations: one poster per station, with 3 complete question families */
+.practice-inspection .station-banner{border-left:6px solid #397f9f;background:#eaf4f9;padding:11px 13px;display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:10px}
+.practice-inspection .station-banner span{color:#1b5579;font-weight:850;font-size:20px}
+.practice-inspection .station-banner small{font-size:11px;color:#4a6e82;max-width:58%;text-align:right}
+.practice-inspection .station-questions{flex:1;min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+.practice-inspection .station-q{padding:10px 9px 6px;border-bottom:1px solid #d4e2ea}
+.practice-inspection .station-q:last-child{border-bottom:0}
+.practice-inspection .station-q .q-prompt{font-size:15px}
+/* Rounds: four questions across front/back, exactly two per side. */
+.practice-inspection .round-title{display:flex;gap:11px;align-items:baseline;background:#eaf4f9;border-left:6px solid #397f9f;padding:8px 12px;margin-bottom:9px}
+.practice-inspection .round-title b{font-size:19px;color:#1b5579}
+.practice-inspection .round-title span{font-size:13px;font-weight:700;color:#2e6581}
+.practice-inspection .round-title em{font-style:normal;font-size:11px;color:#647f91;margin-left:auto}
+.practice-inspection .round-questions{flex:1;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));min-height:0}
+.practice-inspection .round-q{padding:12px 10px;border-bottom:1px solid #c6dbe5}
+.practice-inspection .round-q:last-child{border-bottom:0}
+.practice-inspection .round-q .q-prompt{font-size:17px}
+/* Two-sided worksheet: page count is a strict invariant; no lines or writing boxes. */
+.practice-inspection .worksheet-intro{min-height:74px;flex:none}
+.practice-inspection .name-date{display:flex;justify-content:space-between;gap:17px;margin:0 0 10px;line-height:18px;font-weight:650}
+.practice-inspection .name-date >span{display:flex;gap:8px;align-items:baseline;flex:1}
+.practice-inspection .name-date >span:last-child{flex:0 0 31%}
+.practice-inspection .write-line{display:inline-block;border-bottom:1px solid #869dab;height:16px;flex:1;min-width:30px}
+.practice-inspection .write-line.short{max-width:150px}
+.practice-inspection .worksheet-focus{font-size:12px;color:#245b7d;background:#edf5fa;border-left:5px solid #397f9f;padding:5px 9px}
+.practice-inspection .worksheet-intro p{margin:6px 0 9px;font-size:10px;color:#577589}
+.practice-inspection .worksheet-intro.secondary{min-height:28px;display:flex;gap:10px;align-items:baseline;font-weight:650}
+.practice-inspection .worksheet-intro.secondary >span:first-child{display:flex;gap:10px;align-items:baseline;min-width:200px;width:45%}
+.practice-inspection .front-back-label{margin-left:auto;color:#668499;font-weight:700;font-size:12px}
+.practice-inspection .worksheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:0 10px;flex:1;min-height:0}
+.practice-inspection .worksheet-q{padding:7px 7px 4px 4px;border-bottom:1px solid #dfebf0}
+.practice-inspection .worksheet-q:nth-last-child(-n+2){border-bottom:0}
+.practice-inspection .worksheet-q .question-header{margin-bottom:4px}
+.practice-inspection .worksheet-q .qno{font-size:14px}
+.practice-inspection .worksheet-q .type-caption{font-size:10px}
+.practice-inspection .worksheet-q .q-prompt{font-size:13px;line-height:1.4}
+.practice-inspection .worksheet-q .q-prompt p{margin:0 0 5px}
+.practice-inspection .worksheet-q .q-prompt p.bk-math{font-size:14px;margin:5px 0}
+.practice-inspection .worksheet-q .q-prompt .rp-grid{gap:1px 5px;margin:0 0 3px}
+.practice-inspection .worksheet-q .q-prompt .ch3-rp-part{gap:1px;margin:0}
+.practice-inspection .worksheet-q .q-prompt ol.bk-parts{gap:3px 6px;padding-left:18px;margin:4px 0}
+.practice-inspection .worksheet-q .q-prompt table{font-size:11px;line-height:1.15;margin:2px 0 5px}
+.practice-inspection .worksheet-q .q-prompt th,.practice-inspection .worksheet-q .q-prompt td{padding:3px 5px;min-width:19px}
+/* Teacher reference, separate from student-facing print. */
+.practice-inspection .key-list{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:3px}
+.practice-inspection .key-entry{min-height:0;overflow:visible;padding:5px 8px;border-bottom:1px solid #d6e4ec;display:flex;flex-direction:column;gap:4px}
+.practice-inspection .key-head{display:flex;justify-content:space-between;gap:9px;align-items:baseline;color:#245f85}
+.practice-inspection .key-head b{font-size:12px}
+.practice-inspection .key-head span{font-size:8px;color:#738a9d}
+.practice-inspection .key-question{font-size:11px;line-height:1.2;min-width:0}
+.practice-inspection .key-question .q-prompt >p{margin:0 0 2px}
+.practice-inspection .key-question .q-prompt table{font-size:10px;margin:2px 0}
+.practice-inspection .key-question .q-prompt th,.practice-inspection .key-question .q-prompt td{padding:2px 4px}
+.practice-inspection .key-answer,.practice-inspection .key-prelim{font-size:11px;line-height:1.28}
+.practice-inspection .key-answer strong,.practice-inspection .key-prelim strong{color:#1d587b;margin-right:7px}
+.practice-inspection .key-prelim{color:#8a551c}
+.practice-inspection .key-status{font-size:8px;color:#7891a0;margin-top:auto}
+/* Home index design */
+body.practice-home{display:block!important;min-height:0!important;background:#edf3f7!important;font:15px/1.5 'Aptos','Segoe UI',Arial,sans-serif!important;color:#1e3d53}
+.practice-home .home-wrap{max-width:960px;margin:32px auto 70px;padding:0 20px}
+.practice-home .home-eyebrow{font-size:12px;color:#4c7590;font-weight:850;text-transform:uppercase;letter-spacing:.06em}
+.practice-home h1{font-size:30px;line-height:1.2;margin:8px 0 10px;color:#1b4e70}
+.practice-home .home-focus{font-size:16px;margin:0 0 19px}
+.practice-home .summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1px solid #cadce7;border-left:6px solid #397f9f;border-radius:6px;padding:13px;margin-bottom:14px}
+.practice-home .summary-strip div{display:flex;flex-direction:column;align-items:center;text-align:center;border-right:1px solid #d8e5eb;padding:3px 10px}
+.practice-home .summary-strip div:last-child{border:0}
+.practice-home .summary-strip b{font-size:26px;color:#1b5e86;line-height:1.1}
+.practice-home .summary-strip small{font-size:12px;color:#57788d}
+.practice-home .home-note{font-size:13px;color:#5d7484;margin:8px 0 20px}
+.practice-home .format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.practice-home .format-card{padding:18px 20px;background:#fff;border:1px solid #c9dbe5;border-left:5px solid #3a82a4;border-radius:6px;display:flex;flex-direction:column;gap:9px;min-height:147px;text-decoration:none;color:#315d79;box-shadow:0 3px 9px #244e6610}
+.practice-home .format-card:hover{border-color:#79afcc;box-shadow:0 5px 14px #244e661b}
+.practice-home .format-card.featured{border-left-color:#235a80}
+.practice-home .format-name{font-size:19px;font-weight:850;color:#1b4f72}
+.practice-home .format-card p{margin:0;font-size:13px;color:#466980;flex:1}
+.practice-home .format-meta{font-size:11px;font-weight:800;color:#20678e}
+.practice-home .home-bottom{background:#fff;border:1px solid #cedfea;border-radius:6px;padding:16px 20px;margin-top:20px;font-size:13px}
+.practice-home .home-bottom h2{font-size:16px;margin:0 0 6px;color:#1d5578}
+.practice-home .home-bottom p{margin:7px 0}
+@media(max-width:790px){.practice-inspection .sheet{transform-origin:top center;max-width:100%;width:8.5in}.practice-inspection .screen-toolbar{position:static}.practice-home .format-grid{grid-template-columns:1fr}}
+@page{size:letter;margin:0}
+@media print{
+ html,body.practice-inspection{margin:0!important;padding:0!important;background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .practice-inspection .screen-toolbar,.practice-inspection .screen-only,.practice-inspection .qa-notice{display:none!important}
+ .practice-inspection .sheets{display:block!important;padding:0!important;margin:0!important;gap:0!important}
+ .practice-inspection .sheet{display:flex!important;width:8.5in!important;height:11in!important;min-height:11in!important;max-height:11in!important;box-shadow:none!important;border:0!important;margin:0!important;break-after:page!important;page-break-after:always!important;overflow:hidden!important}
+ .practice-inspection .sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+ .practice-inspection .cut-card,.practice-inspection .question,.practice-inspection .projection-problem{break-inside:avoid;page-break-inside:avoid}
+ .practice-inspection .sheet-head,.practice-inspection .projection-ican,.practice-inspection .card-head,.practice-inspection .station-banner,.practice-inspection .round-title,.practice-inspection .worksheet-focus {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+/* Final print QA: keep compact title on one line and remove write-on dividers. */
+.practice-inspection .sheet-head .head-line {display:block;white-space:nowrap;min-width:0}
+.practice-inspection .sheet-head .head-lesson {display:inline-block;margin-right:10px;vertical-align:baseline}
+.practice-inspection .sheet-head .head-title {display:inline-block;white-space:nowrap;vertical-align:baseline}
+.practice-inspection .sheet-head .page-mark {flex:none;white-space:nowrap}
+.practice-inspection .worksheet-q {border-bottom:0!important}
+.practice-inspection .write-line {flex:none;width:210px;min-width:100px;height:18px;border-bottom:1px solid #7892a3}
+.practice-inspection .write-line.short {width:125px}
+
+/* V2 inspection changes: approved V7 25px checker inside each I-can band. */
+.practice-inspection .projection-ican{min-height:33px;padding:5px 10px 5px 12px;gap:10px}
+.practice-inspection .projection-ican>span{flex:1;min-width:0;gap:2px}
+.practice-inspection .projection-ican .solution-control,.practice-inspection .sheet-head .solution-control{
+ position:static!important;display:grid!important;place-items:center!important;flex:0 0 25px;
+ width:25px;height:25px;min-height:25px;margin:0!important;padding:3px!important;
+ color:#fff;background:#263c50;border:1px solid #c2d8e6;border-radius:50%;cursor:pointer}
+.practice-inspection .solution-control svg{height:15px;width:15px;display:block}
+.practice-inspection .projection-prompt .qno{font-size:16px;flex:none}
+.practice-inspection .projection-prompt .q-prompt{font-size:16px;flex:1}
+.practice-inspection .projection-prompt .q-prompt p.bk-math{font-size:16px}
+.practice-inspection .projection-prompt{display:flex;gap:9px;align-items:baseline;padding:2px 0}
+.practice-inspection .projection-ican .focus-text{font-size:12px}
+/* A single dialog over the page, not a new writing block on the paper. */
+.practice-inspection .teacher-solutions{border:1px solid #aac7d8;border-radius:10px;max-width:min(660px,92vw);width:100%;max-height:82vh;overflow:auto;padding:16px 21px;box-shadow:0 18px 60px #112a3d77;font-size:15px;color:#1c3c51}
+.practice-inspection .teacher-solutions::backdrop{background:#142f42a8}
+.practice-inspection .dialog-top{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #d3e4ed;padding-bottom:8px;margin-bottom:9px}
+.practice-inspection .dialog-top strong{color:#1e587c;font-size:17px}
+.practice-inspection .close-solutions{border:1px solid #c0d5e2;background:#eff6fa;color:#245a7d;border-radius:5px;padding:6px 10px;font-weight:750;cursor:pointer}
+.practice-inspection .dialog-solution{padding:9px 0;border-bottom:1px solid #e5eef4;font-size:14px}
+.practice-inspection .dialog-solution b{display:block;margin-bottom:5px;color:#205577}
+.practice-inspection .answer-warning{font-size:12px;color:#854d17;margin:3px 0 8px}
+/* Task Card reverse: absolutely no question, heading, logo, footer or teacher key. */
+.practice-inspection .blank-duplex-back{background:white!important;box-shadow:0 6px 18px #2c445627}
+.practice-inspection .blank-anchor{color:white!important;font-size:1px}
+/* Station questions use the front; teacher solutions are the reverse, not student workspace. */
+.practice-inspection .station-sheet .station-questions{grid-template-rows:repeat(3,minmax(0,1fr))}
+.practice-inspection .station-solutions-page .station-solutions{flex:1;display:flex;flex-direction:column;gap:15px}
+.practice-inspection .station-solution{border-left:4px solid #9cbfd1;padding:8px 14px;background:#f7fbfd;min-height:0}
+.practice-inspection .station-solution h2{font-size:15px;color:#215a7c;margin:0 0 8px}
+.practice-inspection .station-solution>div{font-size:15px;line-height:1.5}
+.practice-inspection .extra-station-content{flex:1;display:flex;flex-direction:column;gap:18px}
+.practice-inspection .extra-station-q{padding:10px 6px 20px;border-bottom:1px solid #cbdde7}
+.practice-inspection .extra-station-q h2{font-size:16px;margin:0 0 10px;color:#225979}
+.practice-inspection .extra-station-q .q-prompt{font-size:16px}
+.practice-inspection .smarty-q{font-size:16px;line-height:1.5}
+.practice-inspection .smarty-tasks{padding-left:28px}
+.practice-inspection .smarty-tasks li{padding:8px 0}
+/* Rounds: show only 1)–4), no source label or two-digit ID on the student page. */
+.practice-inspection .round-q{display:flex;align-items:flex-start;gap:10px;flex-direction:row;padding:10px 5px}
+.practice-inspection .round-q .question-header{min-width:24px;margin:0;flex:none}
+.practice-inspection .round-q .q-prompt{font-size:17px;flex:1}
+.practice-inspection .round-q .q-prompt>p:first-child{display:inline;margin:0}
+.practice-inspection .round-q .q-prompt>p:first-child+p{margin-top:10px}
+.practice-inspection .round-q .open-work{display:none!important}
+/* Worksheet: no duplicate name/date/learning-focus/instruction band. Restore readable font. */
+.practice-inspection .worksheet-q .q-prompt{font-size:15px;line-height:1.42}
+.practice-inspection .worksheet-q .q-prompt p.bk-math{font-size:16px}
+.practice-inspection .worksheet-q .q-prompt table{font-size:13px;line-height:1.25}
+.practice-inspection .worksheet-q .q-prompt th,.practice-inspection .worksheet-q .q-prompt td{padding:4px 6px}
+.practice-inspection .worksheet-q .qno{font-size:15px}
+.practice-inspection .worksheet-q .type-caption{font-size:10px}
+.practice-inspection .sheet-head .page-mark{display:flex;align-items:center;gap:9px;flex:none}
+.practice-inspection .name-field{font-size:13px;color:#245473;font-weight:700;display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.practice-inspection .name-line{width:160px;display:inline-block;border-bottom:1px solid #7e9eaf;height:16px}
+.practice-inspection .worksheet-grid{margin-top:0}
+.practice-inspection .worksheet-q{padding:5px 6px 2px 3px}
+.practice-inspection .worksheet-q .open-work{min-height:0!important}
+@media print{
+ .practice-inspection .teacher-solutions,.practice-inspection .solution-control{display:none!important}
+ .practice-inspection .blank-duplex-back{background:#fff!important;box-shadow:none!important}
+ .practice-inspection .blank-anchor{color:white!important}
+}
+
+/* Final print preflight: solution checkers do not print, and name remains inline. */
+.practice-inspection .name-field{white-space:nowrap;display:inline!important;line-height:1.15;min-height:0;font-size:13px}
+.practice-inspection .round-q .q-prompt .ch03-rp-source > p:first-child{margin-top:0!important;display:inline!important}
+.practice-inspection .round-q .q-prompt .ch03-rp-source{margin-top:0!important}
+@media print{
+ .practice-inspection .projection-ican .solution-control,
+ .practice-inspection .sheet-head .solution-control,
+ .practice-inspection .teacher-solutions{display:none!important}
+}
+
+/* V3 compact stations: three question prompts with printed solutions on reverse. */
+.practice-inspection .station-sheet .station-questions{
+ display:flex!important; flex-direction:column!important;
+ flex:0 0 auto!important; min-height:0!important; gap:10px!important;
+ grid-template-rows:none!important;
+}
+.practice-inspection .station-sheet .station-q{
+ flex:0 0 auto!important; display:block!important;
+ padding:7px 8px 11px!important; border-bottom:1px solid #d9e7ed;
+ min-height:0!important;
+}
+.practice-inspection .station-sheet .station-q:last-child{border-bottom:0!important}
+.practice-inspection .station-sheet .station-q .question-header{
+ display:flex; align-items:center; gap:9px; margin:0 0 4px;
+}
+.practice-inspection .station-sheet .station-q .qno{font-size:16px;line-height:1.3}
+.practice-inspection .station-sheet .station-q .q-prompt {font-size:16px}
+.practice-inspection .station-sheet .station-q .q-prompt p.bk-math{font-size:17px}
+.practice-inspection .station-sheet .station-q .type-caption{display:none!important}
+@media print{
+ .practice-inspection .station-sheet .station-q .solution-control,
+ .practice-inspection .station-answer-dialog{display:none!important}
+}
+
+/* V4: the twelve worksheet question-level solution controls replace the
+   old side-level checker. No station screen controls; print remains unchanged. */
+.practice-inspection .worksheet-q .question-header{
+ display:flex;align-items:center;gap:8px;margin:0 0 4px;
+}
+.practice-inspection .worksheet-q .worksheet-check{
+ position:static!important;display:grid!important;place-items:center!important;
+ flex:0 0 25px;width:25px;height:25px;min-height:25px;
+ margin:0!important;padding:3px!important;color:#fff;background:#263c50;
+ border:1px solid #c2d8e6;border-radius:50%;cursor:pointer;
+}
+.practice-inspection .worksheet-q .worksheet-check:hover,
+.practice-inspection .worksheet-q .worksheet-check:focus-visible{background:#145e89}
+@media print{
+ .practice-inspection .worksheet-q .worksheet-check,
+ .practice-inspection .worksheet-answer-dialog{display:none!important}
+}
+</style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],processEscapes:true},svg:{fontCache:"local"}};</script><script defer src="../../assets/tex-mml-svg.js"></script></head><body class="practice-inspection format-projection"><main class="sheets" data-expected-pages="6"><section class="sheet projection-sheet" data-page="1 / 6"><header class="sheet-head"><div class="head-line"><span class="head-lesson">3.3.2</span><span class="head-title">Projection Set</span></div><div class="page-mark">1 / 6</div></header><div class="sheet-content"><div class="projection-pair"><section class="projection-problem" data-question="1"><div class="projection-ican"><span><b>Current</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span><section class="projection-problem" data-question="2"><div class="projection-ican"><span><b>Current</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span></div></div><footer class="sheet-footer"><span>Algebra 1 · 3.3.2</span><span></span></footer></section><section class="sheet projection-sheet" data-page="2 / 6"><header class="sheet-head"><div class="head-line"><span class="head-lesson">3.3.2</span><span class="head-title">Projection Set</span></div><div class="page-mark">2 / 6</div></header><div class="sheet-content"><div class="projection-pair"><section class="projection-problem" data-question="3"><div class="projection-ican"><span><b>Current</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span><section class="projection-problem" data-question="4"><div class="projection-ican"><span><b>Current</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span></div></div><footer class="sheet-footer"><span>Algebra 1 · 3.3.2</span><span></span></footer></section><section class="sheet projection-sheet" data-page="3 / 6"><header class="sheet-head"><div class="head-line"><span class="head-lesson">3.3.2</span><span class="head-title">Projection Set</span></div><div class="page-mark">3 / 6</div></header><div class="sheet-content"><div class="projection-pair"><section class="projection-problem" data-question="5"><div class="projection-ican"><span><b>Spiral</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span><section class="projection-problem" data-question="6"><div class="projection-ican"><span><b>Spiral</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span></div></div><footer class="sheet-footer"><span>Algebra 1 · 3.3.2</span><span></span></footer></section><section class="sheet projection-sheet" data-page="4 / 6"><header class="sheet-head"><div class="head-line"><span class="head-lesson">3.3.2</span><span class="head-title">Projection Set</span></div><div class="page-mark">4 / 6</div></header><div class="sheet-content"><div class="projection-pair"><section class="projection-problem" data-question="7"><div class="projection-ican"><span><b>Spiral</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span><section class="projection-problem" data-question="8"><div class="projection-ican"><span><b>Spiral</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span></div></div><footer class="sheet-footer"><span>Algebra 1 · 3.3.2</span><span></span></footer></section><section class="sheet projection-sheet" data-page="5 / 6"><header class="sheet-head"><div class="head-line"><span class="head-lesson">3.3.2</span><span class="head-title">Projection Set</span></div><div class="page-mark">5 / 6</div></header><div class="sheet-content"><div class="projection-pair"><section class="projection-problem" data-question="9"><div class="projection-ican"><span><b>Textbook</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span><section class="projection-problem" data-question="10"><div class="projection-ican"><span><b>Textbook</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span></div></div><footer class="sheet-footer"><span>Algebra 1 · 3.3.2</span><span></span></footer></section><section class="sheet projection-sheet" data-page="6 / 6"><header class="sheet-head"><div class="head-line"><span class="head-lesson">3.3.2</span><span class="head-title">Projection Set</span></div><div class="page-mark">6 / 6</div></header><div class="sheet-content"><div class="projection-pair"><section class="projection-problem" data-question="11"><div class="projection-ican"><span><b>Textbook</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span><section class="projection-problem" data-question="12"><div class="projection-ican"><span><b>Textbook</b><span class="focus-text">I can rearrange formulas to isolate a specified variable.</span></span></div></div><footer class="sheet-footer"><span>Algebra 1 · 3.3.2</span><span></span></footer></section></main><script>document.addEventListener('click',function(e){var b=e.target.closest('[data-dialog]');if(b){var d=document.getElementById(b.dataset.dialog);if(d)typeof d.showModal==='function'?d.showModal():d.setAttribute('open','');return}if(e.target.closest('.close-solutions')){var d=e.target.closest('dialog');if(d)d.close()}});</script></body></html>
