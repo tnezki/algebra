@@ -7,45 +7,121 @@
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','style','textarea','pre']}};</script>
 <script defer src="./tex-mml-svg.js"></script>
 </head><body class="fw-practice-body">
-<header class="fw-top no-print"><div class="fw-top-inner"><div class="fw-kicker">ALGEBRA 1 · FOUR-WEEK</div><h1>Personal Practice Builder</h1><p>Choose a lesson. Every question and new version comes directly from our Four-Week Practice Bank.</p></div></header>
+<header class="fw-top no-print"><div class="fw-top-inner"><div class="fw-kicker">ALGEBRA 1 · FOUR-WEEK</div><h1>Personal Practice Builder</h1><p>Choose a learning goal and supporting skills. Build your own practice from our Four-Week Practice Bank.</p></div></header>
 <main class="fw-main">
-<section class="fw-card no-print"><div class="fw-selects"><label>Chapter<select id="chapter"><option value="3">Chapter 3 · Simplifying &amp; Solving</option><option value="4a">Chapter 4a · Linear Relationships</option><option value="5a">Chapter 5a · Functions</option></select></label><label>Questions per lesson<select id="count"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label></div><div class="fw-group-head"><h2>Choose lessons</h2><span id="lessonSelectionCount" class="fw-muted" aria-live="polite">0 selected</span><button type="button" class="fw-text-button" id="clear">Clear</button></div><div id="goalTabs" class="fw-goal-tabs"></div><div id="lessons" class="fw-lessons" role="group" aria-label="Available lessons"></div><div class="fw-actions"><button type="button" class="fw-primary" id="create" disabled>Create Practice</button><button type="button" id="print" disabled>Print / Save PDF</button><button type="button" id="share" disabled>Save for Notability</button></div><p id="status" role="status" class="fw-muted">Loading Four-Week practice banks…</p></section>
+<section class="fw-card no-print"><div class="fw-selects"><label>Chapter<select id="chapter"><option value="3">Chapter 3 · Simplifying &amp; Solving</option><option value="4a">Chapter 4a · Linear Relationships</option><option value="5a">Chapter 5a · Functions</option></select></label><label>Questions per skill<select id="count"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label></div><div class="fw-group-head"><h2>Choose supporting skills</h2><span id="skillSelectionCount" class="fw-muted" aria-live="polite">0 selected</span><button type="button" class="fw-text-button" id="clear">Clear</button></div><div id="goalTabs" class="fw-goal-tabs"></div><div id="skills" class="fw-lessons" role="group" aria-label="Available supporting skills"></div><div class="fw-actions"><button type="button" class="fw-primary" id="create" disabled>Create Practice</button><button type="button" id="print" disabled>Print / Save PDF</button><button type="button" id="share" disabled>Save for Notability</button></div><p id="status" role="status" class="fw-muted">Loading Four-Week practice banks…</p></section>
 <div id="worksheet" class="fw-worksheet" hidden><div class="fw-sheet-head"><div class="fw-kicker">ALGEBRA 1 · PERSONAL PRACTICE</div><h2 id="sheet-title">Four-Week Practice</h2><div class="fw-sheet-note">Show your reasoning. Use additional paper or Notability if needed.</div></div><div id="questions"></div><div class="fw-sheet-footer">Practice does not change your assessment grade.</div></div>
 </main>
 <script>
 (()=>{'use strict';
  const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
  const chapterMap={'3':'question_pool_ch3_fourweek.json','4a':'question_pool_ch4a_fourweek.json','5a':'question_pool_ch5a_fourweek.json'};
- const state={data:null,selected:new Set(),chapter:'3',goal:'all',items:[],serial:0};
+ const state={data:null,skills:null,selected:new Set(),chapter:'3',goal:'all',items:[],serial:0,familyMap:new Map()};
  const status=text=>{$('status').textContent=text};
  const shuffle=xs=>{const arr=[...xs];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
  const math=nodes=>{if(window.MathJax?.typesetPromise){window.MathJax.typesetPromise(nodes).catch(()=>{})}};
- async function load(chapter){if(!Object.hasOwn(chapterMap,chapter))throw Error('Unrecognized Four-Week chapter');state.chapter=chapter;state.selected.clear();state.goal='all';state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;$('create').disabled=true;
-  const res=await fetch('./'+chapterMap[chapter],{cache:'no-store'});if(!res.ok)throw Error('The current Four-Week bank export is missing. No substitute questions will be created.');
-  const obj=await res.json();if(obj.schema!=='algebra1-fourweek-public-practice/1'||String(obj.chapter)!==chapter||!obj.source_sha256||!obj.lessons?.length)throw Error('Bank verification failed');
-  if(obj.lessons.some(x=>!x.id||!x.goal_id||!x.families?.length||x.families.some(f=>!f.family_id||!f.variants?.length||f.variants.some(v=>!v.variant_id||!v.prompt||!v.solution))))throw Error('Incomplete bank question/answer records.');
-  state.data=obj;renderOptions();status('Choose a lesson and Create Practice. No questions are invented or generated.');
+ const label=gid=>gid.replace('ALG1-S','LG ');
+ let skillsRequest=null,loadSerial=0;
+ async function catalog(){
+   if(!skillsRequest){skillsRequest=fetch('./skill_catalog_fourweek.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('The Supporting Skills catalog is unavailable.');return r.json()}).catch(e=>{skillsRequest=null;throw e});}
+   return skillsRequest;
  }
- function renderOptions(){const data=state.data;if(!data)return;const goals=[...new Map(data.lessons.map(x=>[x.goal_id,x.goal_id])).keys()];$('goalTabs').innerHTML='<button type="button" data-goal="all" aria-pressed="'+(state.goal==='all')+'">All goals</button>'+goals.map(g=>'<button type="button" data-goal="'+esc(g)+'" aria-pressed="'+(state.goal===g)+'">'+esc(g.replace('ALG1-S','LG '))+'</button>').join('');
-  $('goalTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.goal=b.dataset.goal;renderOptions()});
-  const visible=data.lessons.filter(x=>state.goal==='all'||x.goal_id===state.goal);
-  $('lessons').innerHTML=visible.map(x=>'<label class="fw-lesson"><input type="checkbox" value="'+esc(x.id)+'" '+(state.selected.has(x.id)?'checked':'')+'><span><strong>Lesson '+esc(x.id)+' · '+esc(x.title)+'</strong><small>'+esc(x.i_can)+' · '+x.families.length+' question families</small></span></label>').join('');
-  $('lessons').querySelectorAll('input').forEach(inp=>inp.onchange=e=>{
-    if(e.target.checked)state.selected.add(inp.value);else state.selected.delete(inp.value);
-    $('create').disabled=!state.selected.size;
-    $('lessonSelectionCount').textContent=state.selected.size+' selected';
-    status(state.selected.size+' lesson(s) selected across all learning-goal tabs.');
-  });
-  $('create').disabled=!state.selected.size;
-  $('lessonSelectionCount').textContent=state.selected.size+' selected';
+ async function load(chapter){
+   if(!Object.hasOwn(chapterMap,chapter))throw Error('Unrecognized Four-Week chapter');
+   const serial=++loadSerial;state.chapter=chapter;state.selected.clear();state.goal='all';state.items=[];
+   $('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;$('create').disabled=true;
+   $('skills').replaceChildren();$('goalTabs').replaceChildren();status('Loading Four-Week practice banks...');
+   const [response,skillCatalog]=await Promise.all([fetch('./'+chapterMap[chapter],{cache:'no-store'}),catalog()]);
+   if(!response.ok)throw Error('The current Four-Week bank export is missing. No substitute questions will be created.');
+   const pool=await response.json();
+   if(serial!==loadSerial)return;
+   if(pool.schema!=='algebra1-fourweek-public-practice/1'||String(pool.chapter)!==chapter||!pool.source_sha256||!pool.lessons?.length)throw Error('Bank verification failed.');
+   if(pool.lessons.some(x=>!x.id||!x.goal_id||!x.families?.length||x.families.some(f=>!f.family_id||!f.variants?.length||f.variants.some(v=>!v.variant_id||!v.prompt||!v.answer||!v.solution))))throw Error('Incomplete bank question/answer records.');
+   if(skillCatalog.schema!=='algebra1-fourweek-practice-skills/1'||!skillCatalog.chapters?.[chapter]?.goals?.length)throw Error('Supporting Skills catalog verification failed.');
+   const skills=skillCatalog.chapters[chapter];
+   const familyMap=new Map();
+   for(const lesson of pool.lessons)for(const family of lesson.families){if(familyMap.has(family.family_id))throw Error('Repeated bank family identity.');familyMap.set(family.family_id,{family,lesson});}
+   const knownGoals=new Set(pool.goals.map(g=>g.id)),knownSkills=new Set(),covered=new Set();
+   for(const goal of skills.goals){
+     if(!knownGoals.has(goal.id)||!Array.isArray(goal.skills)||!goal.skills.length)throw Error('Learning-goal skills are not in the published bank.');
+     for(const skill of goal.skills){
+       if(!skill.id||!skill.id.startsWith(goal.id+'-SK')||!skill.text||!Array.isArray(skill.family_ids)||knownSkills.has(skill.id))throw Error('Invalid supporting-skill record.');
+       knownSkills.add(skill.id);
+       for(const fid of skill.family_ids){if(!familyMap.has(fid))throw Error('A supporting skill references a missing bank question.');covered.add(fid);}
+     }
+   }
+   if(covered.size!==familyMap.size)throw Error('The Supporting Skills catalog and question pool are out of sync.');
+   state.data=pool;state.skills=skills;state.familyMap=familyMap;
+   renderOptions();status('Choose supporting skills and Create Practice. All questions come from our teacher bank.');
  }
- function makeQuestion(item){const v=item.family.variants[item.cursor];return '<section class="fw-question" data-q="'+item.id+'"><div class="fw-q-head"><div><strong class="fw-q-number">'+item.number+'.</strong> <span>Lesson '+esc(item.lesson)+' · '+esc(item.family.title)+'</span></div><div class="fw-q-buttons no-print"><button type="button" data-new="'+item.id+'" '+(item.family.variants.length<2?'disabled':'')+'>New Version</button><button type="button" data-answer="'+item.id+'">Solution</button></div></div><div class="fw-problem">'+v.prompt+'</div><div class="fw-workspace" aria-hidden="true"></div><div class="fw-solution no-print" data-solution="'+item.id+'" hidden><strong>Answer</strong><p>'+esc(v.answer)+'</p><strong>Worked solution</strong><p>'+esc(v.solution).replace(/\n/g,'<br>')+'</p></div></section>'}
- function wire(){for(const b of $('questions').querySelectorAll('[data-new]'))b.onclick=()=>{const item=state.items.find(x=>x.id===Number(b.dataset.new));if(!item)return;item.cursor=(item.cursor+1)%item.family.variants.length;const el=b.closest('.fw-question');el.outerHTML=makeQuestion(item);wire();math([$('questions')])};
-  for(const b of $('questions').querySelectorAll('[data-answer]'))b.onclick=()=>{const x=$('questions').querySelector('[data-solution="'+b.dataset.answer+'"]');if(!x)return;x.hidden=!x.hidden;b.textContent=x.hidden?'Solution':'Hide Solution';if(!x.hidden)math([x])};}
- function create(){if(!state.data||!state.selected.size)return;const count=Math.max(1,Math.min(4,Number($('count').value)||2));let number=0;state.items=[];for(const lesson of state.data.lessons.filter(l=>state.selected.has(l.id))){for(const family of shuffle(lesson.families).slice(0,count)){const variants=family.variants;if(!variants.length)continue;state.items.push({id:++state.serial,number:++number,lesson:lesson.id,family,cursor:Math.floor(Math.random()*variants.length)})}};
-  if(!state.items.length){status('No usable questions in the selected bank lessons.');return;}$('sheet-title').textContent='Chapter '+state.chapter+' · Four-Week Practice';$('questions').innerHTML=state.items.map(makeQuestion).join('');$('worksheet').hidden=false;$('print').disabled=false;$('share').disabled=false;wire();math([$('questions')]);status(number+' complete bank-family question(s) selected; use New Version for stored parallel variants.');$('worksheet').scrollIntoView({behavior:'smooth',block:'start'});
+ function renderOptions(){
+   if(!state.skills)return;
+   const goals=state.skills.goals;
+   $('goalTabs').innerHTML='<button type="button" data-goal="all" aria-pressed="'+(state.goal==='all')+'">All goals</button>'+goals.map(g=>'<button type="button" data-goal="'+esc(g.id)+'" aria-pressed="'+(state.goal===g.id)+'">'+esc(label(g.id))+'</button>').join('');
+   $('goalTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.goal=b.dataset.goal;renderOptions()});
+   const visible=goals.filter(g=>state.goal==='all'||g.id===state.goal);
+   $('skills').innerHTML=visible.flatMap(g=>g.skills.map(s=>{
+     const count=s.family_ids.length;
+     return '<label class="fw-lesson"><input type="checkbox" value="'+esc(s.id)+'" '+(state.selected.has(s.id)?'checked':'')+(count?'':' disabled')+'><span><strong>'+esc(s.text)+'</strong><small>'+esc(label(g.id))+' · '+count+' question '+(count===1?'family':'families')+(count?'':' · Not yet available in our practice bank')+'</small></span></label>';
+   })).join('');
+   $('skills').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{
+     if(inp.checked)state.selected.add(inp.value);else state.selected.delete(inp.value);
+     updateCount();status(state.selected.size+' supporting skill(s) selected across learning goals.');
+   });
+   updateCount();
  }
- $('create').onclick=create;$('clear').onclick=()=>{state.selected.clear();renderOptions()};$('chapter').onchange=()=>load($('chapter').value).catch(e=>status('Unavailable: '+e.message));
+ function updateCount(){
+   $('create').disabled=!state.selected.size;
+   $('skillSelectionCount').textContent=state.selected.size+' selected';
+ }
+ function makeQuestion(item){
+   const v=item.family.variants[item.cursor];
+   return '<section class="fw-question" data-q="'+item.id+'"><div class="fw-q-head"><div><strong class="fw-q-number">'+item.number+'.</strong> <span>'+esc(label(item.goal_id))+' · '+esc(item.skill.text)+' · '+esc(item.family.title)+'</span></div><div class="fw-q-buttons no-print"><button type="button" data-new="'+item.id+'" '+(item.family.variants.length<2?'disabled':'')+'>New Version</button><button type="button" data-answer="'+item.id+'">Solution</button></div></div><div class="fw-problem">'+v.prompt+'</div><div class="fw-workspace" aria-hidden="true"></div><div class="fw-solution no-print" data-solution="'+item.id+'" hidden><strong>Answer</strong><p>'+esc(v.answer)+'</p><strong>Worked solution</strong><p>'+esc(v.solution).replace(/\n/g,'<br>')+'</p></div></section>';
+ }
+ function nextVersion(item){
+   const n=item.family.variants.length;
+   const occupied=new Set(state.items.filter(other=>other!==item&&other.family.family_id===item.family.family_id).map(other=>other.cursor));
+   for(let step=1;step<=n;step++){const next=(item.cursor+step)%n;if(!occupied.has(next)){item.cursor=next;return;}}
+   item.cursor=(item.cursor+1)%n;
+ }
+ function wire(){
+   for(const b of $('questions').querySelectorAll('[data-new]'))b.onclick=()=>{const item=state.items.find(x=>x.id===Number(b.dataset.new));if(!item)return;nextVersion(item);b.closest('.fw-question').outerHTML=makeQuestion(item);wire();math([$('questions')])};
+   for(const b of $('questions').querySelectorAll('[data-answer]'))b.onclick=()=>{const x=$('questions').querySelector('[data-solution="'+b.dataset.answer+'"]');if(!x)return;x.hidden=!x.hidden;b.textContent=x.hidden?'Solution':'Hide Solution';if(!x.hidden)math([x])};
+ }
+ function create(){
+   if(!state.data||!state.selected.size)return;
+   const count=Math.max(1,Math.min(6,Number($('count').value)||2));
+   const selected=state.skills.goals.flatMap(g=>g.skills.filter(s=>state.selected.has(s.id)).map(skill=>({skill,goal_id:g.id})));
+   const usedPairs=new Set(),usedFamilies=new Set();state.items=[];
+   function add(familyEntry,goal_id,skill){
+     const family=familyEntry.family;
+     const options=shuffle(family.variants.map((_,i)=>i)).filter(i=>!usedPairs.has(family.family_id+'|'+family.variants[i].variant_id));
+     if(!options.length)return false;
+     const cursor=options[0];usedPairs.add(family.family_id+'|'+family.variants[cursor].variant_id);usedFamilies.add(family.family_id);
+     const number=state.items.length+1;
+     state.items.push({id:++state.serial,number,goal_id,skill,lesson:familyEntry.lesson.id,family,cursor});return true;
+   }
+   for(const {skill,goal_id} of selected){
+     let added=0;const entries=shuffle(skill.family_ids.map(id=>state.familyMap.get(id)).filter(Boolean));
+     for(const entry of entries){if(added>=count)break;if(!usedFamilies.has(entry.family.family_id)&&add(entry,goal_id,skill))added++;}
+     while(added<count){
+       const options=shuffle(entries).filter(entry=>entry.family.variants.some(v=>!usedPairs.has(entry.family.family_id+'|'+v.variant_id)));
+       if(!options.length)break;
+       options.sort((a,b)=>state.items.filter(q=>q.family.family_id===a.family.family_id).length-state.items.filter(q=>q.family.family_id===b.family.family_id).length);
+       if(add(options[0],goal_id,skill))added++;else break;
+     }
+   }
+   if(!state.items.length){status('No usable approved bank questions for these skills.');return;}
+   $('sheet-title').textContent='Chapter '+state.chapter+' · Four-Week Practice';
+   $('questions').innerHTML=state.items.map(makeQuestion).join('');$('worksheet').hidden=false;
+   $('print').disabled=false;$('share').disabled=false;wire();math([$('questions')]);
+   const wanted=count*selected.length;
+   status(state.items.length+' complete bank-family question(s) selected'+(wanted>state.items.length?' (some skills have fewer unique versions available)':'')+'; use New Version for stored parallel variants.');
+   $('worksheet').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ $('create').onclick=create;
+ $('clear').onclick=()=>{state.selected.clear();renderOptions();};
+ $('chapter').onchange=()=>load($('chapter').value).catch(e=>status('Unavailable: '+e.message));
  $('print').onclick=async()=>{try{if(window.MathJax?.typesetPromise)await MathJax.typesetPromise([$('worksheet')])}catch(_){}window.print()};
  $('share').onclick=async()=>{if(!navigator.share){status('Choose Print / Save PDF, then share the PDF to Notability.');return window.print()}status('Use your browser Print / Save PDF screen, then share the saved PDF to Notability.');window.print()};
  const requested=new URL(location.href).searchParams.get('chapter');if(Object.hasOwn(chapterMap,requested))$('chapter').value=requested;
