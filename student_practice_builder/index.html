@@ -30,7 +30,28 @@
 .fw-print-page .fw-sheet-head{display:flex;align-items:end;justify-content:space-between;gap:14px;padding-bottom:7px}
 .fw-sheet-head h2{font-size:17pt;margin:2px 0}
 .fw-student-name{font:12px Arial;color:#45657a;white-space:nowrap;margin-bottom:3px}
-.fw-page-questions{display:grid;grid-template-rows:1fr 1fr;flex:1;min-height:0}
+ .fw-page-questions{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:0}
+.fw-page-single .fw-page-questions{grid-template-rows:minmax(0,1fr)}
+/* Offscreen measurement uses the exact US Letter content width and print typography.
+   It stays in normal layout calculation (visibility:hidden), never display:none. */
+.fw-print-measure{position:absolute;left:-20000px;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;width:8.5in;height:11in;padding:.35in .47in .32in;background:#fff;display:flex;flex-direction:column;color:#202020}
+.fw-print-measure .fw-sheet-head{display:flex;align-items:end;justify-content:space-between;gap:14px;padding-bottom:7px;border-bottom:2px solid #173a60}
+.fw-print-measure .fw-sheet-head h2{font-size:17pt;margin:2px 0}
+.fw-print-measure .fw-question{height:auto!important;min-height:0;padding:9px 0 8px;overflow:visible!important;break-inside:auto}
+.fw-print-measure .fw-q-head{margin:0 0 7px}
+.fw-print-measure .fw-problem{font-size:12.5pt;line-height:1.35}
+.fw-print-measure .fw-problem p{margin:4px 0}
+.fw-print-measure .fw-problem img,.fw-print-measure .fw-problem svg{max-width:300px;max-height:260px;margin:5px auto}
+.fw-print-measure .fw-problem .fw-standard-blank-grid img{width:285px;max-height:285px}
+.fw-print-measure .fw-problem :is(table,.bk-math-table,.bk-generic-rectangle,.bk-grid){margin:6px auto!important;font-size:12pt}
+.fw-print-measure .fw-problem table :is(th,td){padding:5px 9px!important}
+.fw-print-measure .fw-problem ol{margin:5px 0 5px 22px}
+.fw-print-measure .fw-problem li{padding:2px 0}
+.fw-print-measure .fw-workspace{min-height:66px}
+.fw-print-measure .fw-question:has(.fw-standard-blank-grid) .fw-workspace{min-height:22px}
+.fw-print-measure .fw-print-foot{margin-top:5px}
+.fw-print-measure .no-print{display:none!important}
+
 .fw-question{min-width:0;min-height:0;padding:12px 0;border-bottom:1px solid #dce5eb}
 .fw-question:last-child{border-bottom:0}
 .fw-q-head{display:block;font:14px/1.45 Arial;color:#244862;margin:0 0 8px}
@@ -57,6 +78,8 @@
  .fw-print-page{box-sizing:border-box!important;width:8.5in;height:11in;min-height:11in;max-height:11in;padding:.35in .47in .32in;margin:0;box-shadow:none;border:0;border-radius:0;overflow:hidden;display:flex;break-after:page;page-break-after:always}
  .fw-print-page:last-child{break-after:auto;page-break-after:auto}
  .fw-page-questions{display:grid!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+ .fw-page-single .fw-page-questions{grid-template-rows:minmax(0,1fr)}
+ .fw-print-measure{display:none!important}
  .fw-question{height:100%;min-height:0;overflow:hidden;padding:9px 0 8px;page-break-inside:avoid;break-inside:avoid}
  .fw-q-head{margin:0 0 7px}.fw-problem{font-size:12.5pt;line-height:1.35}
  .fw-problem p{margin:5px 0}.fw-problem img,.fw-problem svg{max-width:300px;max-height:260px;margin:5px auto}
@@ -116,14 +139,14 @@
  }
  function renderSelection(){
   const count=state.selected.length;
-  $('selection-count').textContent=count+' selection'+(count===1?'':'s')+' · '+count*4+' questions · '+count*2+' pages';
+  $('selection-count').textContent=count+' selection'+(count===1?'':'s')+' · '+count*4+' questions · at least '+count*2+' pages';
   $('clear-all').disabled=!count;
   $('chosen').innerHTML=count?state.selected.map(item=>`<div class="fw-selected-row"><span><strong>${escape(label(item.goalId))} · ${escape(levelLabel(item.level))}</strong> <small>· 4 questions</small></span><button type="button" data-remove="${escape(item.key)}" aria-label="Remove ${escape(label(item.goalId))} ${escape(levelLabel(item.level))}">Remove</button></div>`).join(''):'<p class="fw-empty-selection">Click a level above to begin.</p>';
   const ready=count>0&&state.selected.every(x=>state.pools.has(x.chapter)&&available(x.chapter,x.goalId,x.level));
   $('create').disabled=!ready;
   if(!count)status('');
   else if(!ready)status('One selected learning goal/level is unavailable. Remove it before building.');
-  else status('Ready: '+count*4+' questions, two per printed page.');
+  else status('Ready: '+count*4+' questions. Larger questions get their own printed page.');
  }
  function invalidateWorksheet(){state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;}
  function addSelection(goalId,level){
@@ -162,9 +185,9 @@
     items.push(makeItem(shuffle(practice)[0],'practice',items.length+1,selection));
     for(const family of shuffle(assessment).slice(0,3))items.push(makeItem(family,'assessment',items.length+1,selection));
    }
-   state.items=items;
-   await renderQuestions();$('worksheet').hidden=false;$('print').disabled=false;$('share').disabled=false;
-   status('Created '+items.length+' questions: four per selection, each 1 Practice + 3 Assessment-family reserves.');
+   state.items=items;$('worksheet').hidden=false;
+   await renderQuestions();$('print').disabled=false;$('share').disabled=false;
+   status('Created '+items.length+' questions on '+$('questions').querySelectorAll('.fw-print-page').length+' pages. Larger questions print alone; all Assessment versions are Practice reserves.');
    $('worksheet').scrollIntoView({behavior:'smooth',block:'start'});
   }
  }
@@ -192,15 +215,68 @@
    img.alt='Blank coordinate grid, 10 units in every direction';img.width=320;img.height=320;img.decoding='sync';node.replaceChildren(img);
   }
  }
+ // Build the page shell from its first question, without retypesetting MathJax.
+ function printPage(first,p,total){
+  const title='Chapter '+first.chapter+' · '+label(first.goalId)+' · '+levelLabel(first.level);
+  const page=document.createElement('div');
+  page.className='fw-print-page';
+  page.dataset.page=String(p);
+  page.innerHTML=`<div class="fw-sheet-head"><div><div class="fw-kicker">ALGEBRA 1 · PERSONAL PRACTICE</div><h2>${escape(title)}</h2><div class="fw-sheet-note">Show your reasoning. Practice is not graded evidence.</div></div><div class="fw-student-name">Name: _________________________</div></div><div class="fw-page-questions"></div><div class="fw-print-foot"><span>Practice does not change your assessment grade.</span><span>Page ${p} of ${total}</span></div>`;
+  return page;
+ }
+ async function awaitQuestionImages(root){
+  const images=[...root.querySelectorAll('img')];
+  await Promise.all(images.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{
+   const finish=()=>{img.removeEventListener('load',finish);img.removeEventListener('error',finish);resolve();};
+   img.addEventListener('load',finish);img.addEventListener('error',finish);
+   setTimeout(finish,2500);
+  })));
+  if(document.fonts?.ready)await document.fonts.ready;
+ }
+ function groupQuestionPages(heights,available){
+  // Stable student question order. A question over half the printable height
+  // gets its own page. A short question can share only with the next short one.
+  const groups=[],half=available*.50;
+  for(let i=0;i<heights.length;){
+   if(i+1<heights.length && heights[i]<=half && heights[i+1]<=half && heights[i]+heights[i+1]+12<=available){
+    groups.push([i,i+1]);i+=2;
+   }else{groups.push([i]);i++;}
+  }
+  return groups;
+ }
  async function renderQuestions(){
   if(window.MathJax?.typesetClear){try{MathJax.typesetClear([$('worksheet')]);}catch(_){}}
-  const totalPages=state.items.length/2;
-  const page=(start,p)=>{
-   const first=state.items[start];
-   const title='Chapter '+first.chapter+' · '+label(first.goalId)+' · '+levelLabel(first.level);
-   return `<div class="fw-print-page" data-page="${p}"><div class="fw-sheet-head"><div><div class="fw-kicker">ALGEBRA 1 · PERSONAL PRACTICE</div><h2>${escape(title)}</h2><div class="fw-sheet-note">Show your reasoning. Practice is not graded evidence.</div></div><div class="fw-student-name">Name: _________________________</div></div><div class="fw-page-questions">${state.items.slice(start,start+2).map(questionHTML).join('')}</div><div class="fw-print-foot"><span>Practice does not change your assessment grade.</span><span>Page ${p} of ${totalPages}</span></div></div>`;
-  };
-  $('questions').innerHTML=Array.from({length:totalPages},(_,i)=>page(i*2,i+1)).join('');populateGrids($('questions'));await typeset([$('questions')]);
+  // Measure at true print width, with math already typeset and images loaded.
+  // A long question (> half a printable page) always gets its own full page.
+  const first=state.items[0];if(!first){$('questions').replaceChildren();return;}
+  const measure=document.createElement('div');measure.className='fw-print-measure';
+  const sample=printPage(first,1,1);
+  const sampleHead=sample.querySelector('.fw-sheet-head');
+  const sampleFoot=sample.querySelector('.fw-print-foot');
+  measure.append(sampleHead);
+  const measureList=document.createElement('div');measureList.className='fw-measure-questions';
+  measureList.innerHTML=state.items.map(questionHTML).join('');
+  measure.append(measureList,sampleFoot);
+  $('questions').replaceChildren(measure);populateGrids(measure);
+  await typeset([measure]);await awaitQuestionImages(measure);
+  const style=getComputedStyle(measure);
+  const available=measure.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-sampleHead.getBoundingClientRect().height-sampleFoot.getBoundingClientRect().height-8;
+  const questionNodes=[...measureList.children];
+  const heights=questionNodes.map(q=>Math.ceil(q.getBoundingClientRect().height));
+  const groups=groupQuestionPages(heights,available);
+  const pages=document.createDocumentFragment();
+  groups.forEach((group,index)=>{
+   const page=printPage(state.items[group[0]],index+1,groups.length);
+   if(group.length===1)page.classList.add('fw-page-single');
+   const grid=page.querySelector('.fw-page-questions');
+   group.forEach(i=>grid.appendChild(questionNodes[i]));
+   pages.appendChild(page);
+  });
+  $('questions').replaceChildren(pages);
+  if(state.selected.length){
+   const n=state.selected.length;
+   $('selection-count').textContent=n+' selection'+(n===1?'':'s')+' · '+state.items.length+' questions · '+groups.length+' pages';
+  }
  }
  function newVersion(item){const n=item.family.variants.length;if(n<=1)return;item.version=(item.version+1)%n;item.answerOpen=false;renderQuestions();status('Question '+item.number+': another verified version of the same family.');}
  function newFamily(item){
@@ -218,50 +294,47 @@
   item.answerOpen=!item.answerOpen;renderQuestions();
  });
  function fitForPrint(){
-  // Every printed sheet contains exactly two questions. Allocate the available
-  // height by actual rendered content, rather than always forcing a 50/50 split.
-  // This is a global layout rule across all Learning Goals, levels and chapters.
+  // Measurements were used to choose 1 or 2 questions per page. This final
+  // synchronous print-media fit only allocates any extra workspace; it cannot
+  // force a large question back into a half-page slot.
   for(const page of document.querySelectorAll('.fw-print-page')){
    const grid=page.querySelector('.fw-page-questions');
-   const qs=[...grid.querySelectorAll(':scope > .fw-question')];
-   if(qs.length!==2)continue;
-   grid.style.gridTemplateRows='minmax(0,1fr) minmax(0,1fr)';
+   const qs=[...grid.children];if(!qs.length)continue;
+   grid.style.gridTemplateRows=qs.length===1?'minmax(0,1fr)':'minmax(0,1fr) minmax(0,1fr)';
    const bodies=qs.map(q=>q.querySelector('.fw-q-body'));
    const spaces=qs.map(q=>q.querySelector('.fw-workspace'));
    bodies.forEach(b=>{b.style.transform='';b.style.width='';b.style.zoom='';});
    spaces.forEach(s=>{if(s)s.style.minHeight='';});
-   const available=grid.clientHeight;
-   if(available<=0)continue;
+   const available=grid.clientHeight;if(available<=0)continue;
    const padding=qs.map(q=>{const cs=getComputedStyle(q);return parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+2;});
    const needed=()=>bodies.map((b,i)=>b.scrollHeight+padding[i]);
    let need=needed();
-   // Reduce reserved blank work area only if both questions genuinely need room.
-   if(need[0]+need[1]>available){
-    spaces.forEach(s=>{if(s)s.style.minHeight='24px';});
-    need=needed();
+   if(need.reduce((a,b)=>a+b,0)>available-3){
+    spaces.forEach(s=>{if(s)s.style.minHeight='22px';});need=needed();
    }
-   // If two unusually tall questions still do not fit, scale their entire
-   // rendered bodies uniformly with CSS zoom (layout-aware, unlike transform).
-   // Never discard the bottom of a table/graph behind overflow:hidden.
-   if(need[0]+need[1]>available){
-    let zoom=Math.max(.55,Math.min(1,(available-padding[0]-padding[1]-6)/Math.max(1,bodies[0].scrollHeight+bodies[1].scrollHeight)));
-    for(let attempt=0;attempt<5;attempt++){
-     bodies.forEach(b=>{b.style.zoom=String(zoom);});
-     need=needed();
-     if(need[0]+need[1]<=available-2)break;
-     zoom=Math.max(.38,zoom*.94);
+   // Extreme single-page content may require slight scaling, but we never
+   // shrink it merely to share the page with another independent question.
+   if(need.reduce((a,b)=>a+b,0)>available-3){
+    let zoom=Math.min(1,(available-padding.reduce((a,b)=>a+b,0)-8)/Math.max(1,bodies.reduce((a,b)=>a+b.scrollHeight,0)));
+    zoom=Math.max(.60,zoom);
+    for(let attempt=0;attempt<8;attempt++){
+     bodies.forEach(b=>{b.style.zoom=String(zoom);});need=needed();
+     if(need.reduce((a,b)=>a+b,0)<=available-3)break;
+     zoom=Math.max(.50,zoom*.94);
     }
    }
-   // Extra room is useful writing space; split it evenly between the questions.
-   // Give a taller question more than half of the physical page when needed.
-   need=needed();
-   const spare=Math.max(0,available-need[0]-need[1]);
-   const first=Math.min(available,Math.max(0,need[0]+spare/2));
-   grid.style.gridTemplateRows=first.toFixed(2)+'px minmax(0,1fr)';
+   if(qs.length===2){
+    const spare=Math.max(0,available-need[0]-need[1]);
+    grid.style.gridTemplateRows=Math.max(0,need[0]+spare/2).toFixed(2)+'px minmax(0,1fr)';
+   }
   }
  }
  window.addEventListener('beforeprint',fitForPrint);
- window.addEventListener('afterprint',()=>{for(const page of document.querySelectorAll('.fw-print-page'))page.querySelector('.fw-page-questions').style.gridTemplateRows='';for(const x of document.querySelectorAll('.fw-q-body')){x.style.transform='';x.style.width='';x.style.zoom='';}for(const x of document.querySelectorAll('.fw-workspace'))x.style.minHeight='';});
+ window.addEventListener('afterprint',()=>{
+  for(const page of document.querySelectorAll('.fw-print-page'))page.querySelector('.fw-page-questions').style.gridTemplateRows='';
+  for(const x of document.querySelectorAll('.fw-q-body')){x.style.transform='';x.style.width='';x.style.zoom='';}
+  for(const x of document.querySelectorAll('.fw-workspace'))x.style.minHeight='';
+ });
  async function printSheet(notability){if(!state.items.length)return;await typeset([$('worksheet')]);if(notability)status('On iPad, save or share the printed PDF to Notability. No answers are included.');window.print();}
  $('create').onclick=()=>{create().catch(e=>status('Unable to create practice: '+e.message));};
  $('chapter').onchange=()=>{load($('chapter').value).catch(e=>status('Unavailable: '+e.message));};
