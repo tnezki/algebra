@@ -9,15 +9,20 @@
 <style>
 /* Student independent 1+3 practice. Existing shared typography remains authoritative. */
 .fw-selects{display:block;max-width:520px}
-.fw-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:9px;margin:8px 0 15px}
-.fw-choice{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:11px 12px;border:1px solid #b7ccdc;border-radius:9px;background:#fff;color:#25465f}
-.fw-choice:has(input:checked){background:#e5f1f8;border-color:#5b9bc8}
-.fw-choice input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:#173a60}
-.fw-choice strong{display:block;font-size:15px}
-.fw-choice small{display:block;font-size:12px;line-height:1.5;color:#527087;margin-top:2px}
-.fw-levels .fw-choice{display:inline-flex;align-items:center;padding:9px 12px}
-.fw-levels .fw-choice input{margin:0}
-.fw-levels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.fw-goal-rows{display:grid;gap:9px;margin:8px 0 13px}
+.fw-goal-row{padding:11px 13px;border:1px solid #b7ccdc;border-radius:9px;background:#fff;color:#25465f;min-width:0}
+.fw-goal-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px;line-height:1.5}
+.fw-goal-heading strong{font-size:15px;white-space:nowrap;color:#173a60}
+.fw-goal-heading span{font-size:14px}
+.fw-goal-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.fw-goal-buttons button{font-size:13px;line-height:1.3;min-width:82px;padding:8px 11px;margin:0}
+.fw-goal-buttons button[aria-pressed="true"]{color:#fff;background:#173a60;border-color:#173a60}
+.fw-goal-buttons button:disabled{opacity:.5}
+.fw-selection-summary{display:grid;gap:6px}
+.fw-selected-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border:1px solid #d1e0e9;border-radius:7px;background:#f7fafc;padding:8px 11px;color:#25465f;font-size:14px}
+.fw-selected-row button{font-size:12px;padding:5px 9px;margin:0}
+.fw-empty-selection{color:#587186;font-size:14px;margin:3px 0}
+.fw-group-head{flex-wrap:wrap;gap:8px}
 
 .fw-actions button{min-width:98px}.fw-actions{gap:9px}
 .fw-worksheet{max-width:8.5in;padding:0;border:0;box-shadow:none;background:transparent}
@@ -61,16 +66,16 @@
 }
 </style>
 </head><body class="fw-practice-body">
-<header class="fw-top no-print"><div class="fw-top-inner"><div class="fw-kicker">ALGEBRA 1 · FOUR-WEEK</div><h1>Personal Practice Builder</h1><p>Select one or more learning goals and levels. Each learning goal builds four questions: one Practice question and three Assessment-family practice questions.</p></div></header>
+<header class="fw-top no-print"><div class="fw-top-inner"><div class="fw-kicker">ALGEBRA 1 · FOUR-WEEK</div><h1>Personal Practice Builder</h1><p>Choose a chapter, then click a level to add four questions.</p></div></header>
 <main class="fw-main">
 <section class="fw-card no-print" aria-label="Practice options">
  <div class="fw-selects">
   <label>Chapter<select id="chapter"><option value="3">Chapter 3 · Simplifying &amp; Solving</option><option value="4a">Chapter 4a · Linear Relationships</option><option value="5a">Chapter 5a · Functions</option></select></label>
  </div>
- <div class="fw-group-head"><h2>Choose learning goals</h2></div>
- <div id="goals" class="fw-goals" role="group" aria-label="Learning Goals (select multiple)"></div>
- <div class="fw-group-head"><h2>Choose levels</h2></div>
- <div id="levels" class="fw-levels" role="group" aria-label="Practice Levels (select multiple)"></div>
+ <div class="fw-group-head"><h2>Choose learning goals and levels</h2></div>
+ <div id="goals" class="fw-goal-rows" role="group" aria-label="Learning Goal and level choices"></div>
+ <div class="fw-group-head"><h2>My Practice</h2><span id="selection-count" class="fw-muted" aria-live="polite">0 questions</span><button type="button" id="clear-all" class="fw-text-button" disabled>Clear all</button></div>
+ <div id="chosen" class="fw-selection-summary" aria-live="polite"><p class="fw-empty-selection">Click a level above to begin.</p></div>
  <div class="fw-actions"><button type="button" class="fw-primary" id="create">Create Practice</button><button type="button" id="print" disabled>Print</button><button type="button" id="share" disabled>Notability</button></div>
  <p id="status" role="status" class="fw-muted" aria-live="polite">Loading approved practice questions…</p>
 </section>
@@ -83,80 +88,79 @@
  const files={'3':'practice_pool_3_1plus3.json','4a':'practice_pool_4a_1plus3.json','5a':'practice_pool_5a_1plus3.json'};
  const levels=[['easy','Level 1'],['medium','Level 2'],['hard','Level 3'],['extension','Extensions']];
  const params=new URLSearchParams(location.search);
- const state={chapter:'3',goals:new Set(),levels:new Set(['easy']),data:null,items:[],serial:0,request:0,gridSrc:''};
+ const state={chapter:'3',selected:[],pools:new Map(),items:[],serial:0,request:0};
  const status=text=>{$('status').textContent=text;};
  const label=id=>id.replace(/^ALG1-S/i,'LG ');
  const shuffle=xs=>{let a=[...xs];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const typeset=async nodes=>{if(window.MathJax?.typesetPromise)await window.MathJax.typesetPromise(nodes).catch(e=>{console.warn('MathJax:',e);});};
- const currentGoal=id=>state.data?.goals.find(x=>x.id===id);
- const pool=(goalId,level,source)=>(currentGoal(goalId)?.levels[level]?.[source]||[]);
+ const currentGoal=(chapter,id)=>state.pools.get(chapter)?.goals.find(x=>x.id===id);
+ const pool=(chapter,goalId,level,source)=>(currentGoal(chapter,goalId)?.levels[level]?.[source]||[]);
  const variantFor=item=>item.family.variants[item.version];
  const levelLabel=level=>levels.find(x=>x[0]===level)?.[1]||'Level 1';
- const chosenLevels=()=>levels.map(x=>x[0]).filter(level=>state.levels.has(level));
- const chosenGoals=()=>state.data?.goals.filter(goal=>state.goals.has(goal.id))||[];
+ const selectedKey=(chapter,goalId,level)=>chapter+'|'+goalId+'|'+level;
+ const isSelected=(chapter,goalId,level)=>state.selected.some(x=>x.key===selectedKey(chapter,goalId,level));
+ const available=(chapter,goalId,level)=>pool(chapter,goalId,level,'practice').length>0&&pool(chapter,goalId,level,'assessment').length>=3;
  function renderGoals(){
-  $('goals').innerHTML=state.data.goals.map(g=>`<label class="fw-choice"><input type="checkbox" name="learning-goal" value="${escape(g.id)}" ${state.goals.has(g.id)?'checked':''}><span><strong>${escape(label(g.id))}</strong><small>${escape(g.text)}</small></span></label>`).join('');
+  const data=state.pools.get(state.chapter);
+  if(!data){$('goals').replaceChildren();return;}
+  $('goals').innerHTML=data.goals.map(g=>`<div class="fw-goal-row"><div class="fw-goal-heading"><strong>${escape(label(g.id))}</strong><span>${escape(g.text)}</span></div><div class="fw-goal-buttons" role="group" aria-label="${escape(label(g.id))} difficulty levels">${levels.map(([level,name])=>{
+   const added=isSelected(state.chapter,g.id,level),ok=available(state.chapter,g.id,level);
+   return `<button type="button" data-add-goal="${escape(g.id)}" data-add-level="${level}" aria-pressed="${added}" ${!ok?'disabled title="This level is not yet available"':''}>${added?'✓':'+'} ${name}${added?' added':''}</button>`;
+  }).join('')}</div></div>`).join('');
  }
- function renderLevels(){
-  $('levels').innerHTML=levels.map(([v,t])=>`<label class="fw-choice"><input type="checkbox" name="practice-level" value="${v}" ${state.levels.has(v)?'checked':''}><span>${t}</span></label>`).join('');
- }
- function updateAvailability(){
-  const gs=chosenGoals(),lv=chosenLevels();
-  const ready=gs.length>0&&lv.length>0&&gs.every(g=>
-   lv.some(l=>pool(g.id,l,'practice').length>0) &&
-   new Set(lv.flatMap(l=>pool(g.id,l,'assessment').map(f=>f.family_id))).size>=3
-  );
+ function renderSelection(){
+  const count=state.selected.length;
+  $('selection-count').textContent=count+' selection'+(count===1?'':'s')+' · '+count*4+' questions · '+count*2+' pages';
+  $('clear-all').disabled=!count;
+  $('chosen').innerHTML=count?state.selected.map(item=>`<div class="fw-selected-row"><span><strong>${escape(label(item.goalId))} · ${escape(levelLabel(item.level))}</strong> <small>· 4 questions</small></span><button type="button" data-remove="${escape(item.key)}" aria-label="Remove ${escape(label(item.goalId))} ${escape(levelLabel(item.level))}">Remove</button></div>`).join(''):'<p class="fw-empty-selection">Click a level above to begin.</p>';
+  const ready=count>0&&state.selected.every(x=>state.pools.has(x.chapter)&&available(x.chapter,x.goalId,x.level));
   $('create').disabled=!ready;
-  if(!gs.length)return status('Choose at least one learning goal.');
-  if(!lv.length)return status('Choose at least one level.');
-  if(!ready)return status('Some selected goals lack one Practice family or three distinct Assessment practice-reserve families at these levels. No other level will be substituted.');
-  status('Ready: '+(gs.length*4)+' questions across '+gs.length+' learning goal(s), two per printed page.');
+  if(!count)status('');
+  else if(!ready)status('One selected learning goal/level is unavailable. Remove it before building.');
+  else status('Ready: '+count*4+' questions, two per printed page.');
  }
- function selectionChanged(){state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;updateAvailability();}
+ function invalidateWorksheet(){state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;}
+ function addSelection(goalId,level){
+  const chapter=state.chapter;
+  if(isSelected(chapter,goalId,level)||!available(chapter,goalId,level))return;
+  const key=selectedKey(chapter,goalId,level);
+  state.selected.push({key,chapter,goalId,level});invalidateWorksheet();renderGoals();renderSelection();
+ }
+ function removeSelection(key){
+  if(!state.selected.some(x=>x.key===key))return;
+  state.selected=state.selected.filter(x=>x.key!==key);
+  invalidateWorksheet();renderGoals();renderSelection();
+ }
  async function load(chapter){
   if(!Object.prototype.hasOwnProperty.call(files,chapter))throw Error('Unrecognized chapter');
-  const ticket=++state.request;state.chapter=chapter;state.items=[];state.data=null;$('worksheet').hidden=true;
-  $('print').disabled=true;$('share').disabled=true;$('create').disabled=true;
-  $('goals').replaceChildren();$('levels').replaceChildren();status('Loading approved questions…');
+  const ticket=++state.request;state.chapter=chapter;
+  $('goals').innerHTML='<p class="fw-empty-selection">Loading learning goals…</p>';
+  status('Loading approved questions…');
   const response=await fetch('./'+files[chapter],{cache:'no-store'});
   if(!response.ok)throw Error('Verified practice pool unavailable for this chapter (HTTP '+response.status+').');
   const data=await response.json();if(ticket!==state.request)return;
   if(data.schema!=='algebra1-fourweek-independent-practice/1'||String(data.chapter)!==chapter||!data.source_sha256||!Array.isArray(data.goals)||!data.goals.length)throw Error('The bank export did not pass verification.');
   for(const goal of data.goals){if(!goal.id||!goal.text||!goal.levels)throw Error('Missing Learning Goal');for(const [level] of levels){let b=goal.levels[level];if(!b||!Array.isArray(b.practice)||!Array.isArray(b.assessment))throw Error('Incomplete tier');for(const family of [...b.practice,...b.assessment]){if(!family.family_id||!family.variants?.length||family.variants.some(v=>!v.variant_id||!v.prompt||!v.answer||!v.solution))throw Error('Incomplete question family');}}}
-  state.data=data;state.gridSrc=data.blank_grid_svg?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(data.blank_grid_svg):'';
-  const wanted=params.get('goal')||params.get('lg')||'';
-  const match=data.goals.find(g=>g.id===wanted||label(g.id).toLowerCase()===wanted.toLowerCase());
-  state.goals=new Set([match?.id||data.goals[0].id]);
-  renderGoals();renderLevels();updateAvailability();
+  state.pools.set(chapter,data);
+  renderGoals();renderSelection();
  }
  function getVariant(family){return Math.floor(Math.random()*family.variants.length);}
- function makeItem(family,source,number,goalId,level){return {id:++state.serial,number,source,goalId,level,family,version:getVariant(family),answerOpen:false};}
- function create(){
-  if(!state.data||$('create').disabled)return updateAvailability();
-  const selectedLevels=chosenLevels();state.items=[];
-  for(const goal of chosenGoals()){
-   const chosen=shuffle(selectedLevels);const scheduled=Array.from({length:4},(_,i)=>chosen[i%chosen.length]);
-   const practiceLevels=scheduled.filter(l=>pool(goal.id,l,'practice').length);
-   if(!practiceLevels.length)return updateAvailability();
-   const practiceLevel=practiceLevels[0];
-   const practice=shuffle(pool(goal.id,practiceLevel,'practice'))[0];
-   state.items.push(makeItem(practice,'practice',state.items.length+1,goal.id,practiceLevel));
-   const usedFamilies=new Set();
-   for(let k=1;k<=3;k++){
-    const order=[...scheduled.slice(k),...scheduled.slice(0,k),...chosen].filter((l,i,a)=>a.indexOf(l)===i);
-    let choice=null,chosenLevel=null;
-    for(const level of order){
-     const unused=shuffle(pool(goal.id,level,'assessment')).filter(f=>!usedFamilies.has(f.family_id));
-     if(unused.length){choice=unused[0];chosenLevel=level;break;}
-    }
-    if(!choice)throw Error('No additional distinct Assessment-family reserve is available for '+goal.id);
-    usedFamilies.add(choice.family_id);
-    state.items.push(makeItem(choice,'assessment',state.items.length+1,goal.id,chosenLevel));
+ function makeItem(family,source,number,selection){return {id:++state.serial,number,source,chapter:selection.chapter,goalId:selection.goalId,level:selection.level,family,version:getVariant(family),answerOpen:false};}
+ async function create(){
+  if(!$('create').disabled){
+   const items=[];
+   for(const selection of state.selected){
+    const practice=pool(selection.chapter,selection.goalId,selection.level,'practice');
+    const assessment=pool(selection.chapter,selection.goalId,selection.level,'assessment');
+    if(practice.length<1||assessment.length<3)return renderSelection();
+    items.push(makeItem(shuffle(practice)[0],'practice',items.length+1,selection));
+    for(const family of shuffle(assessment).slice(0,3))items.push(makeItem(family,'assessment',items.length+1,selection));
    }
+   state.items=items;
+   await renderQuestions();$('worksheet').hidden=false;$('print').disabled=false;$('share').disabled=false;
+   status('Created '+items.length+' questions: four per selection, each 1 Practice + 3 Assessment-family reserves.');
+   $('worksheet').scrollIntoView({behavior:'smooth',block:'start'});
   }
-  renderQuestions();$('worksheet').hidden=false;$('print').disabled=false;$('share').disabled=false;
-  status('Created '+state.items.length+' questions: 4 per learning goal (1 Practice, 3 different Assessment families). No Quick Check versions used.');
-  $('worksheet').scrollIntoView({behavior:'smooth',block:'start'});
  }
  function safeHTML(input){
   const template=document.createElement('template');template.innerHTML=String(input||'');
@@ -165,33 +169,36 @@
   return template.innerHTML;
  }
  function questionHTML(item){
-  const v=variantFor(item),g=currentGoal(item.goalId),n=item.number;
-  return `<section class="fw-question" data-q="${item.id}" data-goal="${escape(item.goalId)}" data-level="${escape(item.level)}" data-family="${escape(item.family.family_id)}" data-version="${escape(v.variant_id)}" data-source="${item.source}">
+  const v=variantFor(item),g=currentGoal(item.chapter,item.goalId),n=item.number;
+  return `<section class="fw-question" data-q="${item.id}" data-chapter="${escape(item.chapter)}" data-goal="${escape(item.goalId)}" data-level="${escape(item.level)}" data-family="${escape(item.family.family_id)}" data-version="${escape(v.variant_id)}" data-source="${item.source}">
    <div class="fw-q-body"><div class="fw-q-head"><div class="fw-q-meta"><strong class="fw-q-number">${n}.</strong><div class="fw-q-can">${escape(label(g.id))} · ${escape(g.text)} <span class="fw-q-family">· ${escape(levelLabel(item.level))} · ${escape(item.family.title)}</span></div></div>
-    <div class="fw-q-buttons no-print"><button type="button" data-version-for="${item.id}" ${item.family.variants.length<2?'disabled':''}>New Version</button><button type="button" data-family-for="${item.id}" ${!pool(item.goalId,item.level,item.source).some(f=>f.family_id!==item.family.family_id&&!state.items.some(other=>other!==item&&other.family.family_id===f.family_id))?'disabled title="All different approved families are already used"':''}>New Family</button><button type="button" data-answer-for="${item.id}" aria-expanded="${item.answerOpen}">${item.answerOpen?'Hide Solution':'Solution'}</button></div></div>
+    <div class="fw-q-buttons no-print"><button type="button" data-version-for="${item.id}" ${item.family.variants.length<2?'disabled':''}>New Version</button><button type="button" data-family-for="${item.id}" ${!pool(item.chapter,item.goalId,item.level,item.source).some(f=>f.family_id!==item.family.family_id&&!state.items.some(other=>other!==item&&other.family.family_id===f.family_id))?'disabled title="All different approved families are already used"':''}>New Family</button><button type="button" data-answer-for="${item.id}" aria-expanded="${item.answerOpen}">${item.answerOpen?'Hide Solution':'Solution'}</button></div></div>
    <div class="fw-problem">${safeHTML(v.prompt)}</div><div class="fw-workspace" aria-hidden="true"></div>
    <div class="fw-solution no-print" ${item.answerOpen?'':'hidden'}><strong>Answer:</strong><p>${escape(v.answer)}</p><strong>Worked solution:</strong><p>${escape(v.solution).replace(/\n/g,'<br>')}</p></div></div>
   </section>`;
  }
  function populateGrids(root){
-  if(!state.gridSrc)return;
   for(const node of root.querySelectorAll('.fw-standard-blank-grid')){
-   const img=document.createElement('img');img.src=state.gridSrc;img.alt='Blank coordinate grid, 10 units in every direction';img.width=320;img.height=320;img.decoding='sync';node.replaceChildren(img);
+   const chapter=node.closest('.fw-question')?.dataset.chapter;
+   const svg=state.pools.get(chapter)?.blank_grid_svg;
+   if(!svg)continue;
+   const img=document.createElement('img');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+   img.alt='Blank coordinate grid, 10 units in every direction';img.width=320;img.height=320;img.decoding='sync';node.replaceChildren(img);
   }
  }
  async function renderQuestions(){
   if(window.MathJax?.typesetClear){try{MathJax.typesetClear([$('worksheet')]);}catch(_){}}
   const totalPages=state.items.length/2;
   const page=(start,p)=>{
-   const first=state.items[start],g=currentGoal(first.goalId);
-   const title='Chapter '+state.chapter+' · '+label(g.id)+' · '+(chosenLevels().length===1?levelLabel(chosenLevels()[0]):'Mixed levels');
+   const first=state.items[start];
+   const title='Chapter '+first.chapter+' · '+label(first.goalId)+' · '+levelLabel(first.level);
    return `<div class="fw-print-page" data-page="${p}"><div class="fw-sheet-head"><div><div class="fw-kicker">ALGEBRA 1 · PERSONAL PRACTICE</div><h2>${escape(title)}</h2><div class="fw-sheet-note">Show your reasoning. Practice is not graded evidence.</div></div><div class="fw-student-name">Name: _________________________</div></div><div class="fw-page-questions">${state.items.slice(start,start+2).map(questionHTML).join('')}</div><div class="fw-print-foot"><span>Practice does not change your assessment grade.</span><span>Page ${p} of ${totalPages}</span></div></div>`;
   };
   $('questions').innerHTML=Array.from({length:totalPages},(_,i)=>page(i*2,i+1)).join('');populateGrids($('questions'));await typeset([$('questions')]);
  }
  function newVersion(item){const n=item.family.variants.length;if(n<=1)return;item.version=(item.version+1)%n;item.answerOpen=false;renderQuestions();status('Question '+item.number+': another verified version of the same family.');}
  function newFamily(item){
-  const options=pool(item.goalId,item.level,item.source),otherIDs=new Set(state.items.filter(x=>x!==item).map(x=>x.family.family_id));
+  const options=pool(item.chapter,item.goalId,item.level,item.source),otherIDs=new Set(state.items.filter(x=>x!==item).map(x=>x.family.family_id));
   const unused=shuffle(options).filter(x=>x.family_id!==item.family.family_id&&!otherIDs.has(x.family_id));
   if(unused.length){item.family=unused[0];item.version=getVariant(item.family);item.answerOpen=false;renderQuestions();status('Question '+item.number+': different '+item.source+' family at the same level.');return;}
   status('No different approved '+item.source+' family is available at this level.');
@@ -218,14 +225,20 @@
  window.addEventListener('beforeprint',fitForPrint);
  window.addEventListener('afterprint',()=>{for(const x of document.querySelectorAll('.fw-q-body')){x.style.transform='';x.style.width='';}});
  async function printSheet(notability){if(!state.items.length)return;await typeset([$('worksheet')]);if(notability)status('On iPad, save or share the printed PDF to Notability. No answers are included.');window.print();}
- $('create').onclick=create;
+ $('create').onclick=()=>{create().catch(e=>status('Unable to create practice: '+e.message));};
  $('chapter').onchange=()=>{load($('chapter').value).catch(e=>status('Unavailable: '+e.message));};
- $('goals').addEventListener('change',e=>{const b=e.target.closest('input[name="learning-goal"]');if(!b)return;if(b.checked)state.goals.add(b.value);else state.goals.delete(b.value);selectionChanged();});
- $('levels').addEventListener('change',e=>{const b=e.target.closest('input[name="practice-level"]');if(!b)return;if(b.checked)state.levels.add(b.value);else state.levels.delete(b.value);selectionChanged();});
+ $('goals').addEventListener('click',e=>{const b=e.target.closest('button[data-add-goal][data-add-level]');if(!b)return;addSelection(b.dataset.addGoal,b.dataset.addLevel);});
+ $('chosen').addEventListener('click',e=>{const b=e.target.closest('button[data-remove]');if(b)removeSelection(b.dataset.remove);});
+ $('clear-all').onclick=()=>{if(state.selected.length){state.selected=[];invalidateWorksheet();renderGoals();renderSelection();}};
  $('print').onclick=()=>printSheet(false);$('share').onclick=()=>printSheet(true);
- const wantedLevel=params.get('level');if(levels.some(x=>x[0]===wantedLevel))state.levels=new Set([wantedLevel]);
  const wanted=params.get('chapter')||'';if(Object.prototype.hasOwnProperty.call(files,wanted))$('chapter').value=wanted;
  else{const goal=params.get('goal')||params.get('lg')||'';if(/^ALG1-S4a\.|^LG 4a\./i.test(goal))$('chapter').value='4a';else if(/^ALG1-S5a\.|^LG 5a\./i.test(goal))$('chapter').value='5a';}
- load($('chapter').value).catch(e=>status('Unavailable: '+e.message));
+ load($('chapter').value).then(()=>{
+  const wantedGoal=params.get('goal')||params.get('lg')||'';
+  const wantedLevel=params.get('level')||'';
+  const data=state.pools.get(state.chapter),goal=data?.goals.find(g=>g.id===wantedGoal||label(g.id).toLowerCase()===wantedGoal.toLowerCase());
+  if(goal&&levels.some(x=>x[0]===wantedLevel))addSelection(goal.id,wantedLevel);
+ }).catch(e=>status('Unavailable: '+e.message));
+
 })();
 </script></body></html>
