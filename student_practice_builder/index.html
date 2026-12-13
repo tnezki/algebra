@@ -8,9 +8,17 @@
 <script defer src="./tex-mml-svg.js"></script>
 <style>
 /* Student independent 1+3 practice. Existing shared typography remains authoritative. */
-.fw-selects{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.fw-selects{display:block;max-width:520px}
+.fw-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:9px;margin:8px 0 15px}
+.fw-choice{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:11px 12px;border:1px solid #b7ccdc;border-radius:9px;background:#fff;color:#25465f}
+.fw-choice:has(input:checked){background:#e5f1f8;border-color:#5b9bc8}
+.fw-choice input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:#173a60}
+.fw-choice strong{display:block;font-size:15px}
+.fw-choice small{display:block;font-size:12px;line-height:1.5;color:#527087;margin-top:2px}
+.fw-levels .fw-choice{display:inline-flex;align-items:center;padding:9px 12px}
+.fw-levels .fw-choice input{margin:0}
 .fw-levels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.fw-levels button[aria-pressed="true"]{color:#fff;background:#173a60;border-color:#173a60}
+
 .fw-actions button{min-width:98px}.fw-actions{gap:9px}
 .fw-worksheet{max-width:8.5in;padding:0;border:0;box-shadow:none;background:transparent}
 .fw-print-page{background:white;min-height:10.75in;border:1px solid #cad9e4;box-shadow:0 3px 16px #889eae55;padding:.4in .52in;margin:16px auto;display:flex;flex-direction:column}
@@ -34,7 +42,7 @@
 .fw-q-body{transform-origin:top left;min-width:0}
 .fw-solution{font-size:14px;white-space:normal;overflow-wrap:anywhere}
 .fw-print-foot{font:10px Arial;color:#587186;border-top:1px solid #dce5eb;padding-top:6px;margin-top:7px;display:flex;justify-content:space-between}
-.fw-practice-body button:focus-visible,.fw-practice-body select:focus-visible{outline:3px solid #dcac52;outline-offset:2px}
+.fw-practice-body button:focus-visible,.fw-practice-body select:focus-visible,.fw-practice-body input:focus-visible{outline:3px solid #dcac52;outline-offset:2px}
 @media(max-width:650px){.fw-selects{grid-template-columns:1fr}.fw-print-page{min-height:0;padding:15px;margin:10px auto}.fw-page-questions{display:block}.fw-student-name{font-size:10px}.fw-problem{font-size:13pt}}
 @page{size:letter;margin:0}
 @media print{
@@ -53,15 +61,16 @@
 }
 </style>
 </head><body class="fw-practice-body">
-<header class="fw-top no-print"><div class="fw-top-inner"><div class="fw-kicker">ALGEBRA 1 · FOUR-WEEK</div><h1>Personal Practice Builder</h1><p>Choose a learning goal and a level. Four questions: one guided Practice question, then three independent Assessment-style practice questions.</p></div></header>
+<header class="fw-top no-print"><div class="fw-top-inner"><div class="fw-kicker">ALGEBRA 1 · FOUR-WEEK</div><h1>Personal Practice Builder</h1><p>Select one or more learning goals and levels. Each learning goal builds four questions: one Practice question and three Assessment-family practice questions.</p></div></header>
 <main class="fw-main">
 <section class="fw-card no-print" aria-label="Practice options">
  <div class="fw-selects">
   <label>Chapter<select id="chapter"><option value="3">Chapter 3 · Simplifying &amp; Solving</option><option value="4a">Chapter 4a · Linear Relationships</option><option value="5a">Chapter 5a · Functions</option></select></label>
-  <label>Learning Goal<select id="goal" aria-label="Learning Goal"></select></label>
  </div>
- <div class="fw-group-head"><h2>Choose your level</h2></div>
- <div id="levels" class="fw-levels" role="group" aria-label="Practice level"></div>
+ <div class="fw-group-head"><h2>Choose learning goals</h2></div>
+ <div id="goals" class="fw-goals" role="group" aria-label="Learning Goals (select multiple)"></div>
+ <div class="fw-group-head"><h2>Choose levels</h2></div>
+ <div id="levels" class="fw-levels" role="group" aria-label="Practice Levels (select multiple)"></div>
  <div class="fw-actions"><button type="button" class="fw-primary" id="create">Create Practice</button><button type="button" id="print" disabled>Print</button><button type="button" id="share" disabled>Notability</button></div>
  <p id="status" role="status" class="fw-muted" aria-live="polite">Loading approved practice questions…</p>
 </section>
@@ -74,27 +83,41 @@
  const files={'3':'practice_pool_3_1plus3.json','4a':'practice_pool_4a_1plus3.json','5a':'practice_pool_5a_1plus3.json'};
  const levels=[['easy','Level 1'],['medium','Level 2'],['hard','Level 3'],['extension','Extensions']];
  const params=new URLSearchParams(location.search);
- const state={chapter:'3',goal:'',level:'easy',data:null,items:[],serial:0,request:0,gridSrc:''};
+ const state={chapter:'3',goals:new Set(),levels:new Set(['easy']),data:null,items:[],serial:0,request:0,gridSrc:''};
  const status=text=>{$('status').textContent=text;};
  const label=id=>id.replace(/^ALG1-S/i,'LG ');
  const shuffle=xs=>{let a=[...xs];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const typeset=async nodes=>{if(window.MathJax?.typesetPromise)await window.MathJax.typesetPromise(nodes).catch(e=>{console.warn('MathJax:',e);});};
- const currentGoal=()=>state.data?.goals.find(x=>x.id===state.goal);
- const pool=source=>(currentGoal()?.levels[state.level]?.[source]||[]);
+ const currentGoal=id=>state.data?.goals.find(x=>x.id===id);
+ const pool=(goalId,level,source)=>(currentGoal(goalId)?.levels[level]?.[source]||[]);
  const variantFor=item=>item.family.variants[item.version];
- const levelLabel=()=>levels.find(x=>x[0]===state.level)?.[1]||'Level 1';
+ const levelLabel=level=>levels.find(x=>x[0]===level)?.[1]||'Level 1';
+ const chosenLevels=()=>levels.map(x=>x[0]).filter(level=>state.levels.has(level));
+ const chosenGoals=()=>state.data?.goals.filter(goal=>state.goals.has(goal.id))||[];
+ function renderGoals(){
+  $('goals').innerHTML=state.data.goals.map(g=>`<label class="fw-choice"><input type="checkbox" name="learning-goal" value="${escape(g.id)}" ${state.goals.has(g.id)?'checked':''}><span><strong>${escape(label(g.id))}</strong><small>${escape(g.text)}</small></span></label>`).join('');
+ }
  function renderLevels(){
-  $('levels').innerHTML=levels.map(([v,t])=>`<button type="button" data-level="${v}" aria-pressed="${v===state.level}">${t}</button>`).join('');
+  $('levels').innerHTML=levels.map(([v,t])=>`<label class="fw-choice"><input type="checkbox" name="practice-level" value="${v}" ${state.levels.has(v)?'checked':''}><span>${t}</span></label>`).join('');
  }
  function updateAvailability(){
-  const p=pool('practice'),a=pool('assessment');$('create').disabled=!state.goal||p.length<1||a.length<3;
-  status($('create').disabled?'This level needs one approved Practice family and three distinct Assessment practice-reserve families. No other level will be substituted.':'Ready: 4 questions at '+levelLabel()+'.');
+  const gs=chosenGoals(),lv=chosenLevels();
+  const ready=gs.length>0&&lv.length>0&&gs.every(g=>
+   lv.some(l=>pool(g.id,l,'practice').length>0) &&
+   new Set(lv.flatMap(l=>pool(g.id,l,'assessment').map(f=>f.family_id))).size>=3
+  );
+  $('create').disabled=!ready;
+  if(!gs.length)return status('Choose at least one learning goal.');
+  if(!lv.length)return status('Choose at least one level.');
+  if(!ready)return status('Some selected goals lack one Practice family or three distinct Assessment practice-reserve families at these levels. No other level will be substituted.');
+  status('Ready: '+(gs.length*4)+' questions across '+gs.length+' learning goal(s), two per printed page.');
  }
+ function selectionChanged(){state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;updateAvailability();}
  async function load(chapter){
   if(!Object.prototype.hasOwnProperty.call(files,chapter))throw Error('Unrecognized chapter');
   const ticket=++state.request;state.chapter=chapter;state.items=[];state.data=null;$('worksheet').hidden=true;
   $('print').disabled=true;$('share').disabled=true;$('create').disabled=true;
-  $('goal').innerHTML='<option value="">Loading learning goals…</option>';status('Loading approved questions…');
+  $('goals').replaceChildren();$('levels').replaceChildren();status('Loading approved questions…');
   const response=await fetch('./'+files[chapter],{cache:'no-store'});
   if(!response.ok)throw Error('Verified practice pool unavailable for this chapter (HTTP '+response.status+').');
   const data=await response.json();if(ticket!==state.request)return;
@@ -102,17 +125,37 @@
   for(const goal of data.goals){if(!goal.id||!goal.text||!goal.levels)throw Error('Missing Learning Goal');for(const [level] of levels){let b=goal.levels[level];if(!b||!Array.isArray(b.practice)||!Array.isArray(b.assessment))throw Error('Incomplete tier');for(const family of [...b.practice,...b.assessment]){if(!family.family_id||!family.variants?.length||family.variants.some(v=>!v.variant_id||!v.prompt||!v.answer||!v.solution))throw Error('Incomplete question family');}}}
   state.data=data;state.gridSrc=data.blank_grid_svg?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(data.blank_grid_svg):'';
   const wanted=params.get('goal')||params.get('lg')||'';
-  state.goal=data.goals.find(g=>g.id===wanted||label(g.id).toLowerCase()===wanted.toLowerCase())?.id||data.goals[0].id;
-  $('goal').innerHTML=data.goals.map(g=>`<option value="${escape(g.id)}">${escape(label(g.id)+' · '+g.text)}</option>`).join('');
-  $('goal').value=state.goal;renderLevels();updateAvailability();
+  const match=data.goals.find(g=>g.id===wanted||label(g.id).toLowerCase()===wanted.toLowerCase());
+  state.goals=new Set([match?.id||data.goals[0].id]);
+  renderGoals();renderLevels();updateAvailability();
  }
  function getVariant(family){return Math.floor(Math.random()*family.variants.length);}
- function makeItem(family,source,number){return {id:++state.serial,number,source,family,version:getVariant(family),answerOpen:false};}
+ function makeItem(family,source,number,goalId,level){return {id:++state.serial,number,source,goalId,level,family,version:getVariant(family),answerOpen:false};}
  function create(){
-  const practice=pool('practice'),assessment=pool('assessment');if(!state.data||practice.length<1||assessment.length<3)return updateAvailability();
-  const a=shuffle(assessment).slice(0,3);state.items=[makeItem(shuffle(practice)[0],'practice',1),...a.map((f,i)=>makeItem(f,'assessment',i+2))];
+  if(!state.data||$('create').disabled)return updateAvailability();
+  const selectedLevels=chosenLevels();state.items=[];
+  for(const goal of chosenGoals()){
+   const chosen=shuffle(selectedLevels);const scheduled=Array.from({length:4},(_,i)=>chosen[i%chosen.length]);
+   const practiceLevels=scheduled.filter(l=>pool(goal.id,l,'practice').length);
+   if(!practiceLevels.length)return updateAvailability();
+   const practiceLevel=practiceLevels[0];
+   const practice=shuffle(pool(goal.id,practiceLevel,'practice'))[0];
+   state.items.push(makeItem(practice,'practice',state.items.length+1,goal.id,practiceLevel));
+   const usedFamilies=new Set();
+   for(let k=1;k<=3;k++){
+    const order=[...scheduled.slice(k),...scheduled.slice(0,k),...chosen].filter((l,i,a)=>a.indexOf(l)===i);
+    let choice=null,chosenLevel=null;
+    for(const level of order){
+     const unused=shuffle(pool(goal.id,level,'assessment')).filter(f=>!usedFamilies.has(f.family_id));
+     if(unused.length){choice=unused[0];chosenLevel=level;break;}
+    }
+    if(!choice)throw Error('No additional distinct Assessment-family reserve is available for '+goal.id);
+    usedFamilies.add(choice.family_id);
+    state.items.push(makeItem(choice,'assessment',state.items.length+1,goal.id,chosenLevel));
+   }
+  }
   renderQuestions();$('worksheet').hidden=false;$('print').disabled=false;$('share').disabled=false;
-  status('Created 4 questions: 1 Practice and 3 different Assessment-family practice versions. No Quick Check versions used.');
+  status('Created '+state.items.length+' questions: 4 per learning goal (1 Practice, 3 different Assessment families). No Quick Check versions used.');
   $('worksheet').scrollIntoView({behavior:'smooth',block:'start'});
  }
  function safeHTML(input){
@@ -122,10 +165,10 @@
   return template.innerHTML;
  }
  function questionHTML(item){
-  const v=variantFor(item),g=currentGoal(),n=item.number;
-  return `<section class="fw-question" data-q="${item.id}" data-family="${escape(item.family.family_id)}" data-version="${escape(v.variant_id)}" data-source="${item.source}">
-   <div class="fw-q-body"><div class="fw-q-head"><div class="fw-q-meta"><strong class="fw-q-number">${n}.</strong><div class="fw-q-can">${escape(label(g.id))} · ${escape(g.text)} <span class="fw-q-family">· ${escape(item.family.title)}</span></div></div>
-    <div class="fw-q-buttons no-print"><button type="button" data-version-for="${item.id}" ${item.family.variants.length<2?'disabled':''}>New Version</button><button type="button" data-family-for="${item.id}" ${!pool(item.source).some(f=>f.family_id!==item.family.family_id&&!state.items.some(other=>other!==item&&other.family.family_id===f.family_id))?'disabled title="All different approved families are already used"':''}>New Family</button><button type="button" data-answer-for="${item.id}" aria-expanded="${item.answerOpen}">${item.answerOpen?'Hide Solution':'Solution'}</button></div></div>
+  const v=variantFor(item),g=currentGoal(item.goalId),n=item.number;
+  return `<section class="fw-question" data-q="${item.id}" data-goal="${escape(item.goalId)}" data-level="${escape(item.level)}" data-family="${escape(item.family.family_id)}" data-version="${escape(v.variant_id)}" data-source="${item.source}">
+   <div class="fw-q-body"><div class="fw-q-head"><div class="fw-q-meta"><strong class="fw-q-number">${n}.</strong><div class="fw-q-can">${escape(label(g.id))} · ${escape(g.text)} <span class="fw-q-family">· ${escape(levelLabel(item.level))} · ${escape(item.family.title)}</span></div></div>
+    <div class="fw-q-buttons no-print"><button type="button" data-version-for="${item.id}" ${item.family.variants.length<2?'disabled':''}>New Version</button><button type="button" data-family-for="${item.id}" ${!pool(item.goalId,item.level,item.source).some(f=>f.family_id!==item.family.family_id&&!state.items.some(other=>other!==item&&other.family.family_id===f.family_id))?'disabled title="All different approved families are already used"':''}>New Family</button><button type="button" data-answer-for="${item.id}" aria-expanded="${item.answerOpen}">${item.answerOpen?'Hide Solution':'Solution'}</button></div></div>
    <div class="fw-problem">${safeHTML(v.prompt)}</div><div class="fw-workspace" aria-hidden="true"></div>
    <div class="fw-solution no-print" ${item.answerOpen?'':'hidden'}><strong>Answer:</strong><p>${escape(v.answer)}</p><strong>Worked solution:</strong><p>${escape(v.solution).replace(/\n/g,'<br>')}</p></div></div>
   </section>`;
@@ -138,13 +181,17 @@
  }
  async function renderQuestions(){
   if(window.MathJax?.typesetClear){try{MathJax.typesetClear([$('worksheet')]);}catch(_){}}
-  const g=currentGoal(),title='Chapter '+state.chapter+' · '+label(g.id)+' · '+levelLabel();
-  const page=(start,p)=>`<div class="fw-print-page" data-page="${p}"><div class="fw-sheet-head"><div><div class="fw-kicker">ALGEBRA 1 · PERSONAL PRACTICE</div><h2>${escape(title)}</h2><div class="fw-sheet-note">Show your reasoning. Practice is not graded evidence.</div></div><div class="fw-student-name">Name: _________________________</div></div><div class="fw-page-questions">${state.items.slice(start,start+2).map(questionHTML).join('')}</div><div class="fw-print-foot"><span>Practice does not change your assessment grade.</span><span>Page ${p} of 2</span></div></div>`;
-  $('questions').innerHTML=page(0,1)+page(2,2);populateGrids($('questions'));await typeset([$('questions')]);
+  const totalPages=state.items.length/2;
+  const page=(start,p)=>{
+   const first=state.items[start],g=currentGoal(first.goalId);
+   const title='Chapter '+state.chapter+' · '+label(g.id)+' · '+(chosenLevels().length===1?levelLabel(chosenLevels()[0]):'Mixed levels');
+   return `<div class="fw-print-page" data-page="${p}"><div class="fw-sheet-head"><div><div class="fw-kicker">ALGEBRA 1 · PERSONAL PRACTICE</div><h2>${escape(title)}</h2><div class="fw-sheet-note">Show your reasoning. Practice is not graded evidence.</div></div><div class="fw-student-name">Name: _________________________</div></div><div class="fw-page-questions">${state.items.slice(start,start+2).map(questionHTML).join('')}</div><div class="fw-print-foot"><span>Practice does not change your assessment grade.</span><span>Page ${p} of ${totalPages}</span></div></div>`;
+  };
+  $('questions').innerHTML=Array.from({length:totalPages},(_,i)=>page(i*2,i+1)).join('');populateGrids($('questions'));await typeset([$('questions')]);
  }
  function newVersion(item){const n=item.family.variants.length;if(n<=1)return;item.version=(item.version+1)%n;item.answerOpen=false;renderQuestions();status('Question '+item.number+': another verified version of the same family.');}
  function newFamily(item){
-  const options=pool(item.source),otherIDs=new Set(state.items.filter(x=>x!==item).map(x=>x.family.family_id));
+  const options=pool(item.goalId,item.level,item.source),otherIDs=new Set(state.items.filter(x=>x!==item).map(x=>x.family.family_id));
   const unused=shuffle(options).filter(x=>x.family_id!==item.family.family_id&&!otherIDs.has(x.family_id));
   if(unused.length){item.family=unused[0];item.version=getVariant(item.family);item.answerOpen=false;renderQuestions();status('Question '+item.number+': different '+item.source+' family at the same level.');return;}
   status('No different approved '+item.source+' family is available at this level.');
@@ -173,10 +220,10 @@
  async function printSheet(notability){if(!state.items.length)return;await typeset([$('worksheet')]);if(notability)status('On iPad, save or share the printed PDF to Notability. No answers are included.');window.print();}
  $('create').onclick=create;
  $('chapter').onchange=()=>{load($('chapter').value).catch(e=>status('Unavailable: '+e.message));};
- $('goal').onchange=()=>{state.goal=$('goal').value;state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;updateAvailability();};
- $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(!b)return;state.level=b.dataset.level;state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;renderLevels();updateAvailability();});
+ $('goals').addEventListener('change',e=>{const b=e.target.closest('input[name="learning-goal"]');if(!b)return;if(b.checked)state.goals.add(b.value);else state.goals.delete(b.value);selectionChanged();});
+ $('levels').addEventListener('change',e=>{const b=e.target.closest('input[name="practice-level"]');if(!b)return;if(b.checked)state.levels.add(b.value);else state.levels.delete(b.value);selectionChanged();});
  $('print').onclick=()=>printSheet(false);$('share').onclick=()=>printSheet(true);
- const wantedLevel=params.get('level');if(levels.some(x=>x[0]===wantedLevel))state.level=wantedLevel;
+ const wantedLevel=params.get('level');if(levels.some(x=>x[0]===wantedLevel))state.levels=new Set([wantedLevel]);
  const wanted=params.get('chapter')||'';if(Object.prototype.hasOwnProperty.call(files,wanted))$('chapter').value=wanted;
  else{const goal=params.get('goal')||params.get('lg')||'';if(/^ALG1-S4a\.|^LG 4a\./i.test(goal))$('chapter').value='4a';else if(/^ALG1-S5a\.|^LG 5a\./i.test(goal))$('chapter').value='5a';}
  load($('chapter').value).catch(e=>status('Unavailable: '+e.message));
