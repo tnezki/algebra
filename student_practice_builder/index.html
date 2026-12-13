@@ -61,6 +61,12 @@
  .fw-q-head{margin:0 0 7px}.fw-problem{font-size:12.5pt;line-height:1.35}
  .fw-problem p{margin:5px 0}.fw-problem img,.fw-problem svg{max-width:300px;max-height:260px;margin:5px auto}
  .fw-problem .fw-standard-blank-grid img{width:285px;max-height:285px}
+ /* Tighten only printed vertical rhythm, not student text or bank content. */
+ .fw-problem :is(table,.bk-math-table,.bk-generic-rectangle,.bk-grid){margin:6px auto!important;font-size:12pt}
+ .fw-problem table :is(th,td){padding:5px 9px!important}
+ .fw-problem p{margin:4px 0}
+ .fw-problem ol{margin:5px 0 5px 22px}
+ .fw-problem li{padding:2px 0}
  .fw-workspace{min-height:66px}.fw-question:has(.fw-standard-blank-grid) .fw-workspace{min-height:22px}
  .fw-print-foot{margin-top:5px}
 }
@@ -212,18 +218,50 @@
   item.answerOpen=!item.answerOpen;renderQuestions();
  });
  function fitForPrint(){
-  for(const q of document.querySelectorAll('.fw-question')){
-   const body=q.querySelector('.fw-q-body');if(!body)continue;
-   body.style.transform='';body.style.width='';
-   const room=q.clientHeight-3;let height=body.scrollHeight;
-   if(room>0&&height>room){
-    let scale=Math.max(.55,Math.min(1,(room-3)/height));body.style.transform='scale('+scale+')';body.style.width=(100/scale)+'%';
-    height=body.scrollHeight;if(height*scale>room){scale=Math.max(.48,scale*room/(height*scale));body.style.transform='scale('+scale+')';body.style.width=(100/scale)+'%';}
+  // Every printed sheet contains exactly two questions. Allocate the available
+  // height by actual rendered content, rather than always forcing a 50/50 split.
+  // This is a global layout rule across all Learning Goals, levels and chapters.
+  for(const page of document.querySelectorAll('.fw-print-page')){
+   const grid=page.querySelector('.fw-page-questions');
+   const qs=[...grid.querySelectorAll(':scope > .fw-question')];
+   if(qs.length!==2)continue;
+   grid.style.gridTemplateRows='minmax(0,1fr) minmax(0,1fr)';
+   const bodies=qs.map(q=>q.querySelector('.fw-q-body'));
+   const spaces=qs.map(q=>q.querySelector('.fw-workspace'));
+   bodies.forEach(b=>{b.style.transform='';b.style.width='';b.style.zoom='';});
+   spaces.forEach(s=>{if(s)s.style.minHeight='';});
+   const available=grid.clientHeight;
+   if(available<=0)continue;
+   const padding=qs.map(q=>{const cs=getComputedStyle(q);return parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+2;});
+   const needed=()=>bodies.map((b,i)=>b.scrollHeight+padding[i]);
+   let need=needed();
+   // Reduce reserved blank work area only if both questions genuinely need room.
+   if(need[0]+need[1]>available){
+    spaces.forEach(s=>{if(s)s.style.minHeight='24px';});
+    need=needed();
    }
+   // If two unusually tall questions still do not fit, scale their entire
+   // rendered bodies uniformly with CSS zoom (layout-aware, unlike transform).
+   // Never discard the bottom of a table/graph behind overflow:hidden.
+   if(need[0]+need[1]>available){
+    let zoom=Math.max(.55,Math.min(1,(available-padding[0]-padding[1]-6)/Math.max(1,bodies[0].scrollHeight+bodies[1].scrollHeight)));
+    for(let attempt=0;attempt<5;attempt++){
+     bodies.forEach(b=>{b.style.zoom=String(zoom);});
+     need=needed();
+     if(need[0]+need[1]<=available-2)break;
+     zoom=Math.max(.38,zoom*.94);
+    }
+   }
+   // Extra room is useful writing space; split it evenly between the questions.
+   // Give a taller question more than half of the physical page when needed.
+   need=needed();
+   const spare=Math.max(0,available-need[0]-need[1]);
+   const first=Math.min(available,Math.max(0,need[0]+spare/2));
+   grid.style.gridTemplateRows=first.toFixed(2)+'px minmax(0,1fr)';
   }
  }
  window.addEventListener('beforeprint',fitForPrint);
- window.addEventListener('afterprint',()=>{for(const x of document.querySelectorAll('.fw-q-body')){x.style.transform='';x.style.width='';}});
+ window.addEventListener('afterprint',()=>{for(const page of document.querySelectorAll('.fw-print-page'))page.querySelector('.fw-page-questions').style.gridTemplateRows='';for(const x of document.querySelectorAll('.fw-q-body')){x.style.transform='';x.style.width='';x.style.zoom='';}for(const x of document.querySelectorAll('.fw-workspace'))x.style.minHeight='';});
  async function printSheet(notability){if(!state.items.length)return;await typeset([$('worksheet')]);if(notability)status('On iPad, save or share the printed PDF to Notability. No answers are included.');window.print();}
  $('create').onclick=()=>{create().catch(e=>status('Unable to create practice: '+e.message));};
  $('chapter').onchange=()=>{load($('chapter').value).catch(e=>status('Unavailable: '+e.message));};
