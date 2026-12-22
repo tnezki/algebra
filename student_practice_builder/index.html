@@ -68,13 +68,27 @@
 .fw-q-body{transform-origin:top left;min-width:0}
 .fw-solution{font-size:14px;white-space:normal;overflow-wrap:anywhere}
 .fw-print-foot{font:10px Arial;color:#587186;border-top:1px solid #dce5eb;padding-top:6px;margin-top:7px;display:flex;justify-content:space-between}
+/* Screen is an ordinary scrollable HTML question list, not paper pagination. */
+@media screen{
+ .fw-worksheet{max-width:980px;width:100%;margin:12px auto 34px;padding:0;background:transparent;border:0;box-shadow:none}
+ .fw-screen-questions{display:grid;gap:16px;min-width:0}
+ .fw-screen-questions>.fw-question{background:#fff;border:1px solid #bdcfda;border-radius:12px;padding:18px 22px;box-shadow:0 1px 5px #889eae26;break-inside:auto}
+ .fw-screen-questions>.fw-question:last-child{border-bottom:1px solid #bdcfda}
+ .fw-screen-questions .fw-workspace{display:none}
+ #status{min-height:3.1em}
+ .fw-screen-questions .fw-problem img,.fw-screen-questions .fw-problem svg{max-height:none}
+ /* The print copy remains laid out off-screen but never changes the scroll height. */
+ .fw-print-worksheet{position:absolute;left:-24000px;top:0;width:8.5in;visibility:hidden;pointer-events:none}
+}
 .fw-practice-body button:focus-visible,.fw-practice-body select:focus-visible,.fw-practice-body input:focus-visible{outline:3px solid #dcac52;outline-offset:2px}
 @media(max-width:650px){.fw-selects{grid-template-columns:1fr}.fw-print-page{min-height:0;padding:15px;margin:10px auto}.fw-page-questions{display:block}.fw-student-name{font-size:10px}.fw-problem{font-size:13pt}}
+@media screen and (max-width:650px){.fw-screen-questions>.fw-question{padding:15px 13px}.fw-problem{font-size:13pt}}
 @page{size:letter;margin:0}
 @media print{
  body.fw-practice-body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .fw-main{max-width:none;margin:0;padding:0}
- .fw-worksheet{width:auto;max-width:none;margin:0;padding:0;box-shadow:none;border:0}
+ .fw-worksheet{display:none!important}
+ .fw-print-worksheet{display:block!important;position:static!important;left:auto!important;top:auto!important;width:auto!important;visibility:visible!important;pointer-events:auto!important}
  .fw-print-page{box-sizing:border-box!important;width:8.5in;height:11in;min-height:11in;max-height:11in;padding:.35in .47in .32in;margin:0;box-shadow:none;border:0;border-radius:0;overflow:hidden;display:flex;break-after:page;page-break-after:always}
  .fw-print-page:last-child{break-after:auto;page-break-after:auto}
  .fw-page-questions{display:grid!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
@@ -108,7 +122,8 @@
  <div class="fw-actions"><button type="button" class="fw-primary" id="create">Create Practice</button><button type="button" id="print" disabled>Print</button><button type="button" id="share" disabled>Notability</button></div>
  <p id="status" role="status" class="fw-muted" aria-live="polite">Loading approved practice questions…</p>
 </section>
-<div id="worksheet" class="fw-worksheet" hidden><div id="questions"></div></div>
+<div id="worksheet" class="fw-worksheet" hidden><div id="questions" class="fw-screen-questions"></div></div>
+<div id="print-worksheet" class="fw-print-worksheet" aria-hidden="true"></div>
 </main>
 <script>
 (()=>{'use strict';
@@ -117,7 +132,7 @@
  const files={'3':'practice_pool_3_1plus3.json','4a':'practice_pool_4a_1plus3.json','5a':'practice_pool_5a_1plus3.json'};
  const levels=[['easy','Level 1'],['medium','Level 2'],['hard','Level 3'],['extension','Extensions']];
  const params=new URLSearchParams(location.search);
- const state={chapter:'3',selected:[],pools:new Map(),items:[],serial:0,request:0};
+  const state={chapter:'3',selected:[],pools:new Map(),items:[],serial:0,request:0,needsPagination:false};
  let renderSequence=0;
  const status=text=>{$('status').textContent=text;};
  const label=id=>id.replace(/^ALG1-S/i,'LG ');
@@ -149,7 +164,7 @@
   else if(!ready)status('One selected learning goal/level is unavailable. Remove it before building.');
   else status('Ready: '+count*4+' questions. Larger questions get their own printed page.');
  }
- function invalidateWorksheet(){state.items=[];$('worksheet').hidden=true;$('print').disabled=true;$('share').disabled=true;}
+ function invalidateWorksheet(){state.items=[];state.needsPagination=true;$('worksheet').hidden=true;$('questions').replaceChildren();$('print-worksheet').replaceChildren();$('print').disabled=true;$('share').disabled=true;}
  function addSelection(goalId,level){
   const chapter=state.chapter;
   if(isSelected(chapter,goalId,level)||!available(chapter,goalId,level))return;
@@ -186,9 +201,12 @@
     items.push(makeItem(shuffle(practice)[0],'practice',items.length+1,selection));
     for(const family of shuffle(assessment).slice(0,3))items.push(makeItem(family,'assessment',items.length+1,selection));
    }
-   state.items=items;$('worksheet').hidden=false;
-   await renderQuestions();$('print').disabled=false;$('share').disabled=false;
-   status('Created '+items.length+' questions on '+$('questions').querySelectorAll('.fw-print-page').length+' pages. Larger questions print alone; all Assessment versions are Practice reserves.');
+   state.items=items;state.needsPagination=true;
+   $('print-worksheet').replaceChildren();
+   $('questions').innerHTML=items.map(questionHTML).join('');
+   populateGrids($('questions'));$('worksheet').hidden=false;
+   await typeset([$('questions')]);$('print').disabled=false;$('share').disabled=false;
+   status('Practice ready. Print or Notability creates a worksheet.');
    $('worksheet').scrollIntoView({behavior:'smooth',block:'start'});
   }
  }
@@ -245,36 +263,13 @@
   }
   return groups;
  }
- // Keep a clicked question in the same viewport position across re-pagination.
- // In Safari, replacing the focused button and emptying the worksheet can
- // otherwise scroll the whole page to its top.
- function questionAnchor(button,item){
-  const card=button.closest('.fw-question');
-  return card?{id:item.id,top:card.getBoundingClientRect().top,
-   control:button.hasAttribute('data-version-for')?'version':
-           button.hasAttribute('data-family-for')?'family':'answer'}:null;
- }
- function restoreQuestionAnchor(anchor){
-  if(!anchor)return;
-  const card=()=>[...$('questions').querySelectorAll('.fw-question')].find(q=>Number(q.dataset.q)===anchor.id);
-  const restore=()=>{
-   const target=card();if(!target)return;
-   const delta=target.getBoundingClientRect().top-anchor.top;
-   if(Math.abs(delta)>.5)window.scrollTo(window.scrollX,window.scrollY+delta);
-  };
-  restore();
-  const selector=anchor.control==='version'?'[data-version-for]':anchor.control==='family'?'[data-family-for]':'[data-answer-for]';
-  const nextButton=card()?.querySelector(selector);
-  if(nextButton&&!nextButton.disabled){try{nextButton.focus({preventScroll:true});}catch(_){nextButton.blur();}}
-  // WebKit can finalize its focus/scroll anchoring on the following frame.
-  requestAnimationFrame(restore);
- }
- async function renderQuestions(anchor=null){
+ // The print document is a distinct, offscreen subtree. Never repaginate or
+ // replace the live student question list just to print or refresh one item.
+ async function buildPrintWorksheet(){
+  const printRoot=$('print-worksheet');
   const renderId=++renderSequence;
-  if(window.MathJax?.typesetClear){try{MathJax.typesetClear([$('worksheet')]);}catch(_){}}
-  // Measure at true print width, with math already typeset and images loaded.
-  // A long question (> half a printable page) always gets its own full page.
-  const first=state.items[0];if(!first){$('questions').replaceChildren();return;}
+  if(window.MathJax?.typesetClear){try{MathJax.typesetClear([printRoot]);}catch(_){}}
+  const first=state.items[0];if(!first){printRoot.replaceChildren();return;}
   const measure=document.createElement('div');measure.className='fw-print-measure';
   const sample=printPage(first,1,1);
   const sampleHead=sample.querySelector('.fw-sheet-head');
@@ -283,11 +278,8 @@
   const measureList=document.createElement('div');measureList.className='fw-measure-questions';
   measureList.innerHTML=state.items.map(questionHTML).join('');
   measure.append(measureList,sampleFoot);
-  // Measure offscreen while keeping the existing worksheet and scroll height.
-  // Do not replaceChildren(measure): that was the Safari jump-to-top trigger.
-  $('questions').appendChild(measure);populateGrids(measure);
-  try{await typeset([measure]);await awaitQuestionImages(measure);}
-  catch(error){measure.remove();throw error;}
+  printRoot.replaceChildren(measure);populateGrids(measure);
+  await typeset([measure]);await awaitQuestionImages(measure);
   if(renderId!==renderSequence){measure.remove();return;}
   const style=getComputedStyle(measure);
   const available=measure.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-sampleHead.getBoundingClientRect().height-sampleFoot.getBoundingClientRect().height-8;
@@ -302,37 +294,91 @@
    group.forEach(i=>grid.appendChild(questionNodes[i]));
    pages.appendChild(page);
   });
-  $('questions').replaceChildren(pages);
-  restoreQuestionAnchor(anchor);
-  if(state.selected.length){
-   const n=state.selected.length;
-   $('selection-count').textContent=n+' selection'+(n===1?'':'s')+' · '+state.items.length+' questions · '+groups.length+' pages';
-  }
+  printRoot.replaceChildren(pages);
+  state.needsPagination=false;
  }
- function newVersion(item,anchor){const n=item.family.variants.length;if(n<=1)return;item.version=(item.version+1)%n;item.answerOpen=false;renderQuestions(anchor).catch(e=>status('Unable to refresh question: '+e.message));status('Question '+item.number+': another verified version of the same family.');}
- function newFamily(item,anchor){
+ // Student rerolls must NOT repaginate the entire live worksheet. Safari
+ // scrolls to the document start when its focused button is removed. Keep the
+ // question section AND the original buttons mounted, and replace only the
+ // changed question's prompt, title, and solution. Print repaginates later.
+ function updateQuestionInPlace(item){
+  const card=[...$('questions').querySelectorAll('.fw-question')].find(q=>Number(q.dataset.q)===item.id);
+  if(!card)return;
+  const top=card.getBoundingClientRect().top;
+  const replacement=document.createElement('template');
+  replacement.innerHTML=questionHTML(item);
+  const fresh=replacement.content.firstElementChild;
+  const prompt=card.querySelector('.fw-problem');
+  const solution=card.querySelector('.fw-solution');
+  if(window.MathJax?.typesetClear){try{MathJax.typesetClear([prompt,solution]);}catch(_){}}
+  card.dataset.family=fresh.dataset.family;
+  card.dataset.version=fresh.dataset.version;
+  card.querySelector('.fw-q-can').innerHTML=fresh.querySelector('.fw-q-can').innerHTML;
+  prompt.innerHTML=fresh.querySelector('.fw-problem').innerHTML;
+  solution.innerHTML=fresh.querySelector('.fw-solution').innerHTML;
+  solution.hidden=!item.answerOpen;
+  for(const name of ['version','family','answer']){
+   const attribute='data-'+name+'-for';
+   const control=card.querySelector('['+attribute+']');
+   const updated=fresh.querySelector('['+attribute+']');
+   control.disabled=updated.disabled;
+   control.title=updated.title;
+   control.textContent=updated.textContent;
+   if(name==='answer')control.setAttribute('aria-expanded',String(item.answerOpen));
+  }
+  populateGrids(card);
+  // Changing one family can free a choice for a different question. Refresh
+  // only button state on other cards, without replacing any focused element.
+  for(const other of state.items){
+   const otherCard=[...$('questions').querySelectorAll('.fw-question')].find(q=>Number(q.dataset.q)===other.id);
+   const familyButton=otherCard?.querySelector('[data-family-for]');
+   if(!familyButton)continue;
+   const unused=pool(other.chapter,other.goalId,other.level,other.source).some(f=>
+    f.family_id!==other.family.family_id&&!state.items.some(x=>x!==other&&x.family.family_id===f.family_id));
+   familyButton.disabled=!unused;
+   familyButton.title=unused?'':'All different approved families are already used';
+  }
+  state.needsPagination=true;
+  // Only small in-place changes remain; Safari retains the original focused
+  // control and its element identity. Restore any layout displacement around it.
+  const keepPosition=()=>{
+   if(!card.isConnected)return;
+   const drift=card.getBoundingClientRect().top-top;
+   if(Math.abs(drift)>1)window.scrollTo(window.scrollX,window.scrollY+drift);
+  };
+  requestAnimationFrame(keepPosition);
+  typeset([prompt,solution]).then(()=>requestAnimationFrame(keepPosition));
+ }
+ function newVersion(item){
+  const n=item.family.variants.length;if(n<=1)return;
+  item.version=(item.version+1)%n;item.answerOpen=false;
+  updateQuestionInPlace(item);
+  status('Question '+item.number+': another verified version of the same family.');
+ }
+ function newFamily(item){
   const options=pool(item.chapter,item.goalId,item.level,item.source),otherIDs=new Set(state.items.filter(x=>x!==item).map(x=>x.family.family_id));
   const unused=shuffle(options).filter(x=>x.family_id!==item.family.family_id&&!otherIDs.has(x.family_id));
-  if(unused.length){item.family=unused[0];item.version=getVariant(item.family);item.answerOpen=false;renderQuestions(anchor).catch(e=>status('Unable to refresh question: '+e.message));status('Question '+item.number+': different '+item.source+' family at the same level.');return;}
+  if(unused.length){
+   item.family=unused[0];item.version=getVariant(item.family);item.answerOpen=false;
+   updateQuestionInPlace(item);
+   status('Question '+item.number+': different '+item.source+' family at the same level.');return;
+  }
   status('No different approved '+item.source+' family is available at this level.');
  }
  $('questions').addEventListener('click',e=>{
   const button=e.target.closest('[data-version-for],[data-family-for],[data-answer-for]');if(!button)return;
   const id=Number(button.dataset.versionFor||button.dataset.familyFor||button.dataset.answerFor);
   const item=state.items.find(x=>x.id===id);if(!item)return;
-  const anchor=questionAnchor(button,item);
-  // The old button is about to be replaced; avoid Safari auto-scrolling its
-  // lost focus to the document start, then restore focus without scrolling.
-  button.blur();
-  if(button.hasAttribute('data-version-for'))return newVersion(item,anchor);
-  if(button.hasAttribute('data-family-for'))return newFamily(item,anchor);
-  item.answerOpen=!item.answerOpen;renderQuestions(anchor).catch(e=>status('Unable to show solution: '+e.message));
+  if(button.hasAttribute('data-version-for'))return newVersion(item);
+  if(button.hasAttribute('data-family-for'))return newFamily(item);
+  item.answerOpen=!item.answerOpen;
+  updateQuestionInPlace(item);
  });
  function fitForPrint(){
   // Measurements were used to choose 1 or 2 questions per page. This final
   // synchronous print-media fit only allocates any extra workspace; it cannot
   // force a large question back into a half-page slot.
-  for(const page of document.querySelectorAll('.fw-print-page')){
+  for(const page of $('print-worksheet').querySelectorAll('.fw-print-page')){
    const grid=page.querySelector('.fw-page-questions');
    const qs=[...grid.children];if(!qs.length)continue;
    grid.style.gridTemplateRows=qs.length===1?'minmax(0,1fr)':'minmax(0,1fr) minmax(0,1fr)';
@@ -366,11 +412,19 @@
  }
  window.addEventListener('beforeprint',fitForPrint);
  window.addEventListener('afterprint',()=>{
-  for(const page of document.querySelectorAll('.fw-print-page'))page.querySelector('.fw-page-questions').style.gridTemplateRows='';
-  for(const x of document.querySelectorAll('.fw-q-body')){x.style.transform='';x.style.width='';x.style.zoom='';}
-  for(const x of document.querySelectorAll('.fw-workspace'))x.style.minHeight='';
+  for(const page of $('print-worksheet').querySelectorAll('.fw-print-page'))page.querySelector('.fw-page-questions').style.gridTemplateRows='';
+  for(const x of $('print-worksheet').querySelectorAll('.fw-q-body')){x.style.transform='';x.style.width='';x.style.zoom='';}
+  for(const x of $('print-worksheet').querySelectorAll('.fw-workspace'))x.style.minHeight='';
  });
- async function printSheet(notability){if(!state.items.length)return;await typeset([$('worksheet')]);if(notability)status('On iPad, save or share the printed PDF to Notability. No answers are included.');window.print();}
+  async function printSheet(notability){
+   if(!state.items.length)return;
+   // A rerolled question may need a different page allocation. Repaginate only
+   // for print, never while the student is working and tapping New Version.
+   if(state.needsPagination||!$('print-worksheet').querySelector('.fw-print-page'))await buildPrintWorksheet();
+   // The student-facing controls and scroll position remain untouched.
+   if(notability)status('On iPad, save or share the printed PDF to Notability. No answers are included.');
+   window.print();
+  }
  $('create').onclick=()=>{create().catch(e=>status('Unable to create practice: '+e.message));};
  $('chapter').onchange=()=>{load($('chapter').value).catch(e=>status('Unavailable: '+e.message));};
  $('goals').addEventListener('click',e=>{const b=e.target.closest('button[data-add-goal][data-add-level]');if(!b)return;addSelection(b.dataset.addGoal,b.dataset.addLevel);});
