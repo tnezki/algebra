@@ -72,3 +72,13 @@ main.shell{padding:30px 0 60px}.hero,.section-card,.review-card{background:#fff;
 .adaptation-note{color:#648091;font-size:11px;margin:4px 0 11px}
 @media(max-width:820px){.worked-graph-layout{grid-template-columns:1fr;gap:12px}.worked-graph-steps{order:1}.worked-graph-visual{order:2}.worked-graph-visual .graph-board{max-width:430px}}
 @media(max-width:580px){.worked-graph-visual .step-buttons .btn{font-size:13px;padding:8px 10px}}
+
+/* Retain the complete history of graph steps beside the coordinate plane. */
+@media(min-width:821px){
+ .worked-graph-steps .step-panel{max-height:450px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;}
+ .worked-graph-visual{position:sticky;top:12px;align-self:start;}
+}
+@media(max-width:820px){
+ .worked-graph-steps .step-panel{max-height:none;overflow:visible;}
+ .worked-graph-visual{position:static;}
+}

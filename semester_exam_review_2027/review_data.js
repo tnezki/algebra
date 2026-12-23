@@ -996,20 +996,20 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "From -2 to 0, y rises 6 as x rises 2, so m=3. Check another interval: from 0 to 3, y rises 9, so m=3. All rates agree. At x=0, y=2, so b=2.",
           "steps": [
             {
-              "math": "(-2,2),\\ (0,6)",
-              "action": "Compare the changes in x and y between the first two columns."
+              "action": "Choose two points in the first two columns.",
+              "math": "(-2,2),\\quad(0,6)"
             },
             {
-              "math": "m=\\frac{6-2}{0-(-2)}=\\frac42=2",
-              "action": "Check the slope across the other intervals, not just the output change."
+              "action": "Calculate rise over run between those points.",
+              "math": "m=\\frac{6-2}{0-(-2)}=\\frac42=2"
             },
             {
-              "math": "\\frac{12-6}{3-0}=2,\\quad\\frac{16-12}{5-3}=2",
-              "action": "Identify the starting value at x=0. Read the matching y-value in the highlighted column."
+              "action": "Confirm that another table interval gives the same slope.",
+              "math": "\\frac{12-6}{3-0}=2,\\quad\\frac{16-12}{5-3}=2"
             },
             {
-              "math": "\\boxed{m=2,\\quad b=6}",
-              "action": "The constant rate confirms a line; its starting value is 6."
+              "action": "Identify the starting value at x=0 using the highlighted column.",
+              "math": "\\boxed{m=2,\\quad b=6}"
             }
           ],
           "review_adaptation": "Review-only table inputs use varied intervals for the same approved family relationship. The V01 and V02 source bank records have not been edited."
@@ -1026,20 +1026,20 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Rise/run = \\(\\frac{7-(3)}{2-0}=2\\). The line crosses the y-axis at \\((0,3)\\).",
           "steps": [
             {
-              "math": "(0,2),\\ (2,-2)",
-              "action": "On the blank graph, locate the first given point."
+              "action": "Identify the two labeled points on the given line.",
+              "math": "(0,2),\\quad(2,-2)"
             },
             {
-              "math": "(0,2)",
-              "action": "Locate the second point and count rise and run."
+              "action": "Calculate rise over run from the two points.",
+              "math": "m=\\frac{-2-2}{2-0}=\\frac{-4}{2}=-2"
             },
             {
-              "math": "m=\\frac{-2-2}{2-0}=\\frac{-4}{2}",
-              "action": "Simplify and read the starting value."
+              "action": "Read the starting value where the line crosses the y-axis.",
+              "math": "(0,2)\\ \\Rightarrow\\ b=2"
             },
             {
-              "math": "\\boxed{m=-2,\\quad b=2}",
-              "action": "Line falls 2 units per 1 unit to the right."
+              "action": "Interpret the slope and state the starting value.",
+              "math": "\\boxed{m=-2,\\quad b=2}\\quad\\text{Down 2 per right 1}"
             }
           ],
           "graph": {
@@ -1070,7 +1070,8 @@ window.Alg1SemesterReviewData = {
                   7
                 ]
               ]
-            }
+            },
+            "mode": "given"
           }
         },
         {
@@ -1144,20 +1145,20 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "The rates are \\(\\frac{10}{2}\\) and \\(\\frac{20}{4}\\), both \\(5\\). Output changes depend on the input interval.",
           "steps": [
             {
-              "math": "(1,11),\\ (3,15)",
-              "action": "Compute slope over the first interval."
+              "action": "Select the first two table points.",
+              "math": "(1,11),\\quad(3,15)"
             },
             {
-              "math": "m_1=\\frac{15-11}{3-1}=\\frac42=2",
-              "action": "Compute slope from x=3 to x=7."
+              "action": "Calculate the rate of change on the first interval.",
+              "math": "m_1=\\frac{15-11}{3-1}=2"
             },
             {
-              "math": "m_2=\\frac{23-15}{7-3}=\\frac84=2",
-              "action": "Compare the rates, NOT just the raw output changes."
+              "action": "Calculate it again using the next interval.",
+              "math": "m_2=\\frac{23-15}{7-3}=2"
             },
             {
-              "math": "\\boxed{m_1=m_2=2}",
-              "action": "Input intervals differ, but rates agree."
+              "action": "Compare the two rates to decide whether the change is constant.",
+              "math": "\\boxed{m_1=m_2=2}"
             }
           ]
         },
@@ -1173,28 +1174,28 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Compute each difference quotient: (-1-(-7))/(1-(-2))=2, (5-(-1))/(4-(1))=2, (17-(5))/(8-(4))=3. The last rate differs from the earlier rates, so no one line fits the entire table.",
           "steps": [
             {
-              "math": "(-2,0),(1,-9),(4,-18),(8,-30)",
-              "action": "Calculate rate in the first interval."
+              "action": "Choose the first two points in the table.",
+              "math": "(-2,0),\\quad(1,-9)"
             },
             {
-              "math": "m_1=\\frac{-9-0}{1-(-2)}=-3",
-              "action": "Calculate rate in the second interval."
+              "action": "Calculate the slope for the first interval.",
+              "math": "m_1=\\frac{-9-0}{1-(-2)}=-3"
             },
             {
-              "math": "m_2=\\frac{-18-(-9)}{4-1}=-3",
-              "action": "Calculate rate in the third interval."
+              "action": "Calculate the slope for the second interval.",
+              "math": "m_2=\\frac{-18-(-9)}{4-1}=-3"
             },
             {
-              "math": "m_3=\\frac{-30-(-18)}{8-4}=-3",
-              "action": "All three rates agree; solve for b using a point."
+              "action": "Calculate the slope for the third interval.",
+              "math": "m_3=\\frac{-30-(-18)}{8-4}=-3"
             },
             {
-              "math": "0=-3(-2)+b\\ \\Rightarrow\\ b=-6",
-              "action": "Write the relationship."
+              "action": "Use the point (-2,0) to determine the y-intercept.",
+              "math": "0=-3(-2)+b\\ \\Rightarrow\\ b=-6"
             },
             {
-              "math": "\\boxed{y=-3x-6}",
-              "action": "The constant rate proves linearity."
+              "action": "Write the linear equation with the constant slope and intercept.",
+              "math": "\\boxed{y=-3x-6}"
             }
           ]
         },
@@ -1268,24 +1269,24 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Use \\(y=mx+b\\): \\(-4=2(2)+b\\), so \\(b=-8\\). Check: \\(2(2)+(-8)=-4\\).",
           "steps": [
             {
-              "math": "y=mx+b",
-              "action": "Substitute slope -5 and the point (-1,4)."
+              "action": "Substitute the given point and slope into y=mx+b.",
+              "math": "4=(-5)(-1)+b"
             },
             {
-              "math": "4=(-5)(-1)+b",
-              "action": "Multiply to isolate the unknown starting value."
+              "action": "Simplify the product.",
+              "math": "4=5+b"
             },
             {
-              "math": "4=5+b",
-              "action": "Subtract 5 from both sides."
+              "action": "Subtract 5 to find the starting value.",
+              "math": "b=-1"
             },
             {
-              "math": "b=-1",
-              "action": "Write the line equation using m and b."
+              "action": "Write the linear equation.",
+              "math": "y=-5x-1"
             },
             {
-              "math": "\\boxed{y=-5x-1}",
-              "action": "Check that x=-1 gives y=4."
+              "action": "Check the point (-1,4) in the equation.",
+              "math": "\\boxed{4=-5(-1)-1=4}"
             }
           ]
         }
@@ -1337,24 +1338,24 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Slope from (0,7) to (2,13) is (13-7)/(2-0)=3. At x=0, y=7 gives b=7. Equation y=3x+7 fits all four points.",
           "steps": [
             {
-              "math": "(0,5),\\ (2,1),\\ (5,-5),\\ (9,-13)",
-              "action": "Calculate rise over run using two table points."
+              "action": "Select two points from the table to find slope.",
+              "math": "(0,5),\\quad(2,1)"
             },
             {
-              "math": "m=\\frac{1-5}{2-0}=\\frac{-4}{2}=-2",
-              "action": "Read the starting value b at x=0, using the highlighted column."
+              "action": "Calculate rise over run, including the negative sign.",
+              "math": "m=\\frac{1-5}{2-0}=\\frac{-4}{2}=-2"
             },
             {
-              "math": "b=5",
-              "action": "Substitute the slope and starting value into y=mx+b."
+              "action": "Identify the starting value at x=0 using the highlighted column.",
+              "math": "x=0\\ \\Rightarrow\\ y=5\\ \\Rightarrow\\ b=5"
             },
             {
-              "math": "y=-2x+5",
-              "action": "Verify using the table row where x=2."
+              "action": "Write the equation from m and b.",
+              "math": "y=-2x+5"
             },
             {
-              "math": "\\boxed{y(2)=-2(2)+5=1}",
-              "action": "The equation correctly produces the table value."
+              "action": "Verify the table value when x=2.",
+              "math": "\\boxed{y(2)=-2(2)+5=1}"
             }
           ],
           "review_adaptation": "Review-only table inputs use varied intervals for the same approved family relationship. The V01 and V02 source bank records have not been edited."
@@ -1371,52 +1372,22 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Slope = \\(\\frac{-4-(-2)}{1-0}=-2\\). Since \\((0,-2)\\) is given, \\(b=-2\\). Thus \\(y=-2x-2\\).",
           "steps": [
             {
-              "math": "(0,-2),\\ (1,0)",
-              "action": "Calculate slope from two points."
+              "action": "Identify the two given points.",
+              "math": "(0,-2),\\quad(1,0)"
             },
             {
-              "math": "m=\\frac{0-(-2)}{1-0}=2",
-              "action": "Read the y-intercept from (0,-2)."
+              "action": "Calculate the slope using rise over run.",
+              "math": "m=\\frac{0-(-2)}{1-0}=2"
             },
             {
-              "math": "y=2x-2",
-              "action": "Verify with (1,0)."
+              "action": "Use the point at x=0 to identify the y-intercept.",
+              "math": "b=-2"
             },
             {
-              "math": "\\boxed{0=2(1)-2}",
-              "action": "The equation satisfies both points."
+              "action": "Write the equation and check the second point.",
+              "math": "\\boxed{y=2x-2}\\quad 0=2(1)-2"
             }
-          ],
-          "graph": {
-            "ex": {
-              "m": 2,
-              "b": -2,
-              "points": [
-                [
-                  0,
-                  -2
-                ],
-                [
-                  1,
-                  0
-                ]
-              ]
-            },
-            "yti": {
-              "m": -2,
-              "b": -2,
-              "points": [
-                [
-                  0,
-                  -2
-                ],
-                [
-                  1,
-                  -4
-                ]
-              ]
-            }
-          }
+          ]
         },
         {
           "family_id": "LG4A2-P-L2-07",
@@ -1459,20 +1430,24 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Rise over run gives \\(1\\). Using the first point gives \\(y-1=(x-3)\\). Rearranging yields \\(y=x-2\\); the vertical intercept is \\((0,-2)\\).",
           "steps": [
             {
-              "math": "(3,-6),\\ (1,-4)",
-              "action": "Locate the two given points and calculate the slope."
+              "action": "Read the two marked points from the given graph.",
+              "math": "(3,-6),\\quad(1,-4)"
             },
             {
-              "math": "m=\\frac{-4-(-6)}{1-3}=\\frac2{-2}=-1",
-              "action": "Write point-slope form using (3,-6)."
+              "action": "Calculate the slope from their rise and run.",
+              "math": "m=\\frac{-4-(-6)}{1-3}=\\frac2{-2}=-1"
             },
             {
-              "math": "y+6=-(x-3)",
-              "action": "Distribute and isolate y."
+              "action": "Write point-slope form using the point (3,-6).",
+              "math": "y+6=-1(x-3)"
             },
             {
-              "math": "\\boxed{y=-x-3}",
-              "action": "The y-intercept is (0,-3)."
+              "action": "Distribute and isolate y.",
+              "math": "y=-x-3"
+            },
+            {
+              "action": "State the y-intercept and check the second point.",
+              "math": "\\boxed{b=-3}\\quad -4=-(1)-3"
             }
           ],
           "graph": {
@@ -1503,7 +1478,8 @@ window.Alg1SemesterReviewData = {
                   -5
                 ]
               ]
-            }
+            },
+            "mode": "given"
           }
         },
         {
@@ -1518,24 +1494,24 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Using adjacent rows, \\(m=\\frac{-7-(-19)}{-2-(-5)}=4\\). Substituting \\((-5,-19)\\) gives \\(b=1\\). Verify: \\(y(1)=5\\).",
           "steps": [
             {
-              "math": "m=\\frac{18-2}{5-1}",
-              "action": "Find slope from two rows in the table."
+              "action": "Choose two table points with different x-values.",
+              "math": "(1,2),\\quad(5,18)"
             },
             {
-              "math": "m=4",
-              "action": "Substitute a table point into y=mx+b."
+              "action": "Calculate the slope from those points.",
+              "math": "m=\\frac{18-2}{5-1}=4"
             },
             {
-              "math": "2=4(1)+b",
-              "action": "Solve for the starting value b."
+              "action": "Substitute (1,2) into y=mx+b.",
+              "math": "2=4(1)+b"
             },
             {
-              "math": "b=-2",
-              "action": "Write the equation and verify another row."
+              "action": "Solve for the y-intercept.",
+              "math": "b=-2"
             },
             {
-              "math": "\\boxed{y=4x-2}",
-              "action": "For x=9, the output is 34 as shown in the table."
+              "action": "Write the equation and verify it at x=9.",
+              "math": "\\boxed{y=4x-2}\\quad 4(9)-2=34"
             }
           ]
         },
@@ -1551,20 +1527,20 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "Slope \\(m=\\frac{-3-(-1)}{0-(-4)}=-\\frac{1}{2}\\). Using the first point gives \\(b=-3\\). Both points satisfy \\(y=-\\frac{1}{2}x-3\\).",
           "steps": [
             {
-              "math": "m=\\frac{5-13}{0-(-10)}",
-              "action": "Use the slope formula on the two given points."
+              "action": "Use both points to calculate the slope.",
+              "math": "m=\\frac{5-13}{0-(-10)}"
             },
             {
-              "math": "m=-\\frac{8}{10}=-\\frac45",
-              "action": "Use the point (0,5) to identify b."
+              "action": "Simplify the fraction.",
+              "math": "m=-\\frac{8}{10}=-\\frac45"
             },
             {
-              "math": "b=5",
-              "action": "Write the slope-intercept equation."
+              "action": "Read the y-intercept from the point where x=0.",
+              "math": "b=5"
             },
             {
-              "math": "\\boxed{y=-\\frac45 x+5}",
-              "action": "Verify both given points satisfy this equation."
+              "action": "Write the equation; both given points satisfy it.",
+              "math": "\\boxed{y=-\\frac45x+5}"
             }
           ]
         },
@@ -1580,20 +1556,20 @@ window.Alg1SemesterReviewData = {
           "yti_solution": "The slope is \\(\\frac{0-(-2)}{1-(-1)}=1\\). Substitute into \\(y+2=(x+1)\\) and simplify to \\(y=x-1\\). Both coordinates make this equation true.",
           "steps": [
             {
-              "math": "m=\\frac{7-9}{-3-(-5)}",
-              "action": "Calculate the slope between the two given points."
+              "action": "Use the slope formula with the given points.",
+              "math": "m=\\frac{7-9}{-3-(-5)}"
             },
             {
-              "math": "m=-1",
-              "action": "Use a given point in point-slope form."
+              "action": "Simplify the slope.",
+              "math": "m=-1"
             },
             {
-              "math": "y-9=-(x+5)",
-              "action": "Distribute -1 and solve for y."
+              "action": "Write point-slope form from the point (-5,9).",
+              "math": "y-9=-1(x+5)"
             },
             {
-              "math": "\\boxed{y=-x+4}",
-              "action": "Check the second point (-3,7)."
+              "action": "Distribute and solve for y; verify (-3,7).",
+              "math": "\\boxed{y=-x+4}\\quad 7=3+4"
             }
           ]
         }
@@ -2083,6 +2059,13 @@ window.Alg1SemesterReviewData = {
                   -1,
                   -2
                 ]
+              ],
+              "stage_point_counts": [
+                0,
+                0,
+                1,
+                2,
+                3
               ]
             },
             "yti": {
