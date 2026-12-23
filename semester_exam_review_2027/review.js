@@ -23,7 +23,7 @@
       if (!host) continue;
       const completed=lg.exercises.filter(ex=>saved(ex.family_id)).length;
       const a=el('a','goal-link');a.href=slug(key);
-      a.innerHTML=`<span class="goal-number">LG ${esc(key)}</span><h3>${esc(lg.title)}</h3><p>${esc(lg.ican)}</p><div class="goal-foot"><span>5 EX + 5 You Try It</span><span>${completed}/5 reviewed →</span></div>`;
+      a.innerHTML=`<span class="goal-number">LG ${esc(key)}</span><h3>${esc(lg.title)}</h3><p>${esc(lg.ican)}</p><div class="goal-foot"><span>${lg.exercises.length} EX + ${lg.exercises.length} You Try Its</span><span>${completed}/${lg.exercises.length} reviewed →</span></div>`;
       host.appendChild(a);
     }
   }
@@ -32,7 +32,7 @@
     for(const lg of keys){const a=el('a',lg===current?'active':'');a.href=slug(lg);a.textContent='LG '+lg;if(lg===current)a.setAttribute('aria-current','page');nav.appendChild(a);}
   }
   function rowHTML(step,i,last){
-    return `<div class="step-row ${last?'final-step':''}"><div><div class="step-num">${last?'FINAL RESULT':'STEP '+(i+1)}</div><div class="step-equation">${math(step.math)}</div></div><div class="step-action">${esc(step.action)}</div></div>`;
+    return `<div class="step-row ${last?'final-step':''}"><div class="step-num">${last?'ANSWER':'STEP '+(i+1)}</div><div class="step-action">${esc(step.action)}</div><div class="step-equation">${math(step.math)}</div></div>`;
   }
   function iconComplete(card, yes){const label=card.querySelector('.completion-indicator');if(label)label.textContent=yes?'Reviewed ✓':'Not marked reviewed';}
   function renderCard(ex,i){
@@ -41,8 +41,9 @@
     summary.innerHTML=`<span class="card-index">${i+1}</span><span class="summary-title"><strong>${esc(ex.title)}</strong><span>${i<3?'Foundation':'Deeper application'} · Worked example + independent practice</span></span><span class="chip ${i<3?'':'deep'}">Level ${ex.level}</span><span class="chevron" aria-hidden="true">›</span>`;
     d.appendChild(summary);
     const body=el('div','card-body');
+    const areaHTML=ex.area_model ? `<div class="area-section"><div class="area-heading">Generic rectangle <span>Row × column = cell product</span></div><div class="area-model ex-area" aria-label="Worked generic rectangle"></div></div>` : '';
     const graphHTML=ex.graph ? `<div class="graph-layout"><div class="graph-board example-graph" aria-label="Progressive coordinate graph"></div><div class="graph-note"><strong>Follow the graph as each step appears.</strong><p>The graph starts blank. Each action shows what to plot next; the completed line appears at the end.</p></div></div>`:'';
-    body.innerHTML=`<h3 class="section-label">EX — Follow the worked example</h3><div class="question-block"><div class="bank-content">${ex.example_html}</div></div>${graphHTML}<div class="step-panel"><div class="step-top"><span>Photomath-style steps: operation beside the equation it changes</span><span class="step-counter"></span></div><div class="step-list" aria-live="polite"></div></div><div class="buttons"><button class="btn primary next-step" type="button">Show next step ↓</button><button class="btn reset" type="button">↺ Start again</button><span class="chip">Reveal steps one at a time</span></div><h3 class="work-title">You Try It — Solve independently</h3><div class="yti-block"><div class="bank-content">${ex.yti_html}</div></div>${ex.graph?'<div class="graph-layout"><div class="graph-board yti-graph" aria-label="Blank interactive graph for You Try It"></div><div class="graph-note"><strong>Try it first.</strong><p>Use a finger, stylus or mouse to sketch directly on the grid. Then check the answer and compare your line.</p><div class="graph-actions"><button class="btn clear-ink" type="button">Clear my graph</button></div></div></div>':''}<p class="yti-hint">Work on paper or in your notes before choosing Check answer. No grade is recorded.</p><div class="buttons"><button type="button" class="btn check-answer">Check answer</button></div><div class="answer-panel" hidden><strong>Answer for your You Try It</strong><div class="answer-text"></div></div><div class="complete-row"><label><input type="checkbox" class="mark-reviewed"/> <span class="completion-indicator">Not marked reviewed</span></label><span class="source-note">Approved Practice family ${esc(ex.family_id)} · EX ${esc(ex.example_id)} · YTI ${esc(ex.yti_id)}</span></div>`;
+    body.innerHTML=`<h3 class="section-label">EX — Follow the worked example</h3><div class="question-block"><div class="bank-content">${ex.example_html}</div></div>${graphHTML}${areaHTML}<div class="step-panel"><div class="step-top"><span>Worked steps</span><span class="step-counter"></span></div><div class="step-list" aria-live="polite"></div></div><div class="buttons"><button class="btn primary next-step" type="button">Show next step ↓</button><button class="btn reset" type="button">↺ Start again</button></div><h3 class="work-title">You Try It — Solve independently</h3><div class="yti-block"><div class="bank-content">${ex.yti_html}</div></div>${ex.area_model?'<div class="area-section"><div class="area-heading">Your generic rectangle <span>Fill the cells before checking</span></div><div class="area-model yti-area" aria-label="Blank generic rectangle for independent practice"></div></div>':''}${ex.graph?'<div class="graph-layout"><div class="graph-board yti-graph" aria-label="Blank interactive graph for You Try It"></div><div class="graph-note"><strong>Try it first.</strong><p>Use a finger, stylus or mouse to sketch directly on the grid. Then check the answer and compare your line.</p><div class="graph-actions"><button class="btn clear-ink" type="button">Clear my graph</button></div></div></div>':''}<p class="yti-hint">Work on paper or in your notes before choosing Check answer. No grade is recorded.</p><div class="buttons"><button type="button" class="btn check-answer">Check answer</button></div><div class="answer-panel" hidden><strong>Answer for your You Try It</strong><div class="answer-text"></div></div><div class="complete-row"><label><input type="checkbox" class="mark-reviewed"/> <span class="completion-indicator">Not marked reviewed</span></label><span class="source-note">Approved Practice family ${esc(ex.family_id)} · EX ${esc(ex.example_id)} · YTI ${esc(ex.yti_id)}</span></div>`;
     d.appendChild(body);
     let shown=1;
     const list=body.querySelector('.step-list'), next=body.querySelector('.next-step'), counter=body.querySelector('.step-counter');
@@ -52,6 +53,7 @@
       next.disabled=shown===ex.steps.length;
       next.textContent=shown===ex.steps.length?'All steps shown ✓':'Show next step ↓';
       if(ex.graph){const graph=body.querySelector('.example-graph');graph.innerHTML=makeGraph(ex.graph.ex,shown-1,ex.steps.length,false);}
+      if(ex.area_model){const area=body.querySelector('.ex-area'),width=ex.area_model.ex.cols.length;area.innerHTML=makeArea(ex.area_model.ex,shown===1?0:(shown===2?width:2*width));if(doTypeset)typeset(area);}
       if(doTypeset)typeset(list);
     };
     next.addEventListener('click',()=>{if(shown<ex.steps.length){shown++;renderSteps();}});
@@ -61,13 +63,29 @@
       ans.hidden=!ans.hidden;e.currentTarget.textContent=ans.hidden?'Check answer':'Hide answer';
       if(!ans.hidden){ans.querySelector('.answer-text').innerHTML=esc(ex.yti_answer).replace(/\n/g,'<div class="answer-line"></div>');typeset(ans);}
       if(ex.graph){const overlay=body.querySelector('.yti-graph .graph-answer-overlay');if(overlay)overlay.hidden=ans.hidden;}
+      if(ex.area_model){const model=body.querySelector('.yti-area');model.innerHTML=makeArea(ex.area_model.yti,ans.hidden?0:99);typeset(model);}
     });
     const box=body.querySelector('.mark-reviewed');box.checked=saved(ex.family_id);iconComplete(d,box.checked);
     box.addEventListener('change',()=>{save(ex.family_id,box.checked);iconComplete(d,box.checked);});
     renderSteps(false);
+    if(ex.area_model){body.querySelector('.yti-area').innerHTML=makeArea(ex.area_model.yti,0);}
     if(ex.graph){const target=body.querySelector('.yti-graph');target.innerHTML=makeGraph(ex.graph.yti,0,99,true);attachDrawing(target);body.querySelector('.clear-ink').addEventListener('click',()=>{target.querySelector('.graph-freehand').replaceChildren();});}
     d.addEventListener('toggle',()=>{if(d.open)typeset(d);});
     return d;
+  }
+  // Generic rectangles use approved Practice-family expressions. Students see a blank
+  // rectangle until they independently check the parallel You Try It.
+  function makeArea(model, count){
+    const ths=model.cols.map(x=>`<th scope="col">${math(x)}</th>`).join('');
+    let visible=0;
+    const rows=model.rows.map((row,i)=>{
+      const cells=model.cells[i].map(term=>{
+        const fill=visible++<count;
+        return `<td class="area-cell ${fill?'filled':'blank'}">${fill?math(term):'<span aria-hidden="true">&nbsp;</span>'}</td>`;
+      }).join('');
+      return `<tr><th scope="row">${math(row)}</th>${cells}</tr>`;
+    }).join('');
+    return `<div class="area-scroll"><table class="area-table"><thead><tr><th class="area-corner" aria-label="multiply"></th>${ths}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   // SVG coordinate plane with range [-12,12] on both axes. Every graph renders from the blank state.
   const SIZE=420, PAD=38, SCALE=(SIZE-2*PAD)/24;
