@@ -149,6 +149,90 @@ window.Alg1SemesterReviewData = {
               "action": "Final answer. w and m are nonzero."
             }
           ]
+        },
+        {
+          "family_id": "LG31-P-L2-02",
+          "title": "Power of a Product",
+          "level": 2,
+          "example_id": "LG31-P-L2-02-V01",
+          "example_html": "<p>Apply the power of a product rule to this approved bank example (part a).</p><p class=\"bk-display-math\">\\[(3u^4)^3\\]</p>",
+          "yti_id": "LG31-P-L2-02-V02",
+          "yti_html": "<p>Use the same method on this parallel bank item (part a).</p><p class=\"bk-display-math\">\\[(3c^3)^3\\]</p>",
+          "yti_answer": "\\(27c^9\\)",
+          "yti_solution": "Cube both 3 and the variable power: (3c^3)^3=3^3c^9=27c^9.",
+          "steps": [
+            {
+              "math": "(3u^{4})^3",
+              "action": "Raise each factor (including the coefficient) to the third power."
+            },
+            {
+              "math": "3^3u^{4\\cdot3}",
+              "action": "Evaluate the numerical power and multiply exponents."
+            },
+            {
+              "math": "\\boxed{27u^{12}}",
+              "action": "Final simplified expression."
+            }
+          ],
+          "bank_part": "EX part a; YTI part a, unchanged mathematics from V01/V02"
+        },
+        {
+          "family_id": "LG31-P-L3-01",
+          "title": "Scaffolded Multistep Simplification",
+          "level": 2,
+          "example_id": "LG31-P-L3-01-V01",
+          "example_html": "<p>Simplify so the final answer has positive exponents. Assume \\(v\\ne0\\) and \\(n\\ne0\\).</p><p class=\"bk-display-math\">\\[\\frac{9v^{3}n^{-3}\\cdot3v^{2}n^{2}}{9v^{2}n^{4}}\\]</p><ol type=\"a\" class=\"bk-parts\"><li>Simplify the numerical coefficient.</li><li>Combine the powers of \\(v\\) in the numerator, then divide by the denominator power.</li><li>Do the same for \\(n\\).</li><li>Write the complete answer with positive exponents.</li></ol>",
+          "yti_id": "LG31-P-L3-01-V02",
+          "yti_html": "<p>Simplify so the final answer has positive exponents. Assume \\(z\\ne0\\) and \\(a\\ne0\\).</p><p class=\"bk-display-math\">\\[\\frac{4z^{5}a^{-4}\\cdot2z^{5}a^{3}}{4z^{4}a}\\]</p><ol type=\"a\" class=\"bk-parts\"><li>Simplify the numerical coefficient.</li><li>Combine the powers of \\(z\\) in the numerator, then divide by the denominator power.</li><li>Do the same for \\(a\\).</li><li>Write the complete answer with positive exponents.</li></ol>",
+          "yti_answer": "a. \\(2\\)\nb. \\(z^{6}\\)\nc. \\(a^{-2}\\)\nd. \\(\\frac{2z^{6}}{a^{2}}\\)",
+          "yti_solution": "a. The coefficient is \\(\\frac{8}{4}=2\\).\nb. \\((5+5)-4=6\\).\nc. \\((-4+3)-1=-2\\).\nd. Combine all parts and move any negative power to the opposite side of the fraction bar.",
+          "steps": [
+            {
+              "math": "\\frac{9v^{3}n^{-3}\\cdot3v^{2}n^{2}}{9v^{2}n^{4}}",
+              "action": "Multiply numerator coefficients and combine powers of the same base."
+            },
+            {
+              "math": "\\frac{27v^5 n^{-1}}{9v^2n^4}",
+              "action": "Divide coefficients and subtract exponents in each quotient."
+            },
+            {
+              "math": "3v^{3}n^{-5}",
+              "action": "Move the negative power to the denominator."
+            },
+            {
+              "math": "\\boxed{\\frac{3v^{3}}{n^{5}}}",
+              "action": "Final answer with positive exponents."
+            }
+          ]
+        },
+        {
+          "family_id": "LG31-P-L3-03",
+          "title": "Numerator, Denominator, and Reciprocal Scaffold",
+          "level": 2,
+          "example_id": "LG31-P-L3-03-V01",
+          "example_html": "<p>Simplify with positive exponents. Assume \\(u\\ne0\\) and \\(y\\ne0\\).</p><p class=\"bk-display-math\">\\[\\frac{(3u^{-3}y^{2})^2}{9u^{-2}y^{3}}\\]</p><ol type=\"a\" class=\"bk-parts\"><li>Simplify the numerator only.</li><li>Rewrite the denominator with positive exponents.</li><li>Divide the simplified numerator by the simplified denominator.</li><li>Check that the final answer has no negative exponents.</li></ol>",
+          "yti_id": "LG31-P-L3-03-V02",
+          "yti_html": "<p>Simplify with positive exponents. Assume \\(b\\ne0\\) and \\(x\\ne0\\).</p><p class=\"bk-display-math\">\\[\\frac{(5b^{-4}x^{6})^2}{25b^{-3}x^{3}}\\]</p><ol type=\"a\" class=\"bk-parts\"><li>Simplify the numerator only.</li><li>Rewrite the denominator with positive exponents.</li><li>Divide the simplified numerator by the simplified denominator.</li><li>Check that the final answer has no negative exponents.</li></ol>",
+          "yti_answer": "a. \\(25b^{-8}x^{12}\\)\nb. \\(\\frac{25x^{3}}{b^{3}}\\)\nc. \\(\\frac{x^{9}}{b^{5}}\\)\nd. All variable exponents in the final answer are positive.",
+          "yti_solution": "a. Square the coefficient and multiply the variable exponents by two.\nb. Move \\(b^{-3}\\) to the denominator of an equivalent expression for the denominator itself: \\(\\frac{25x^{3}}{b^{3}}\\).\nc. Subtract the like-base exponents and simplify coefficients: \\(\\frac{x^{9}}{b^{5}}\\).\nd. The simplified expression has no negative exponents, with \\(b\\ne0\\) and \\(x\\ne0\\).",
+          "steps": [
+            {
+              "math": "\\frac{(3u^{-3}y^2)^2}{9u^{-2}y^3}",
+              "action": "Square the coefficient and multiply each exponent in the numerator by two."
+            },
+            {
+              "math": "\\frac{9u^{-6}y^4}{9u^{-2}y^3}",
+              "action": "Divide matching bases: subtract denominator exponents."
+            },
+            {
+              "math": "u^{-4}y",
+              "action": "Move the negative exponent to the denominator."
+            },
+            {
+              "math": "\\boxed{\\frac{y}{u^4}}",
+              "action": "Final answer with positive exponents."
+            }
+          ]
         }
       ]
     },
@@ -797,6 +881,101 @@ window.Alg1SemesterReviewData = {
               "action": "Check: each original side equals -6."
             }
           ]
+        },
+        {
+          "family_id": "LG33-P-L2-01",
+          "title": "Full Multistep Linear Equation",
+          "level": 2,
+          "example_id": "LG33-P-L2-01-V01",
+          "example_html": "<p>Solve and check your answer by substitution.</p><p class=\"bk-display-math\">\\[9\\left(6x-6\\right)+2=-106\\]</p>",
+          "yti_id": "LG33-P-L2-01-V02",
+          "yti_html": "<p>Solve and check your answer by substitution.</p><p class=\"bk-display-math\">\\[7\\left(9x-9\\right)+6=-309\\]</p>",
+          "yti_answer": "\\(x=-4\\)",
+          "yti_solution": "\\(7\\left(9x-9\\right)+6=-309\\)\n\\(63x-57=-309\\)\n\\(63x=-252\\)\n\\(x=-4\\)\nCheck: substituting \\(x=-4\\) gives \\(-309=-309\\).",
+          "steps": [
+            {
+              "math": "9(6x-6)+2=-106",
+              "action": "Distribute 9 to both terms."
+            },
+            {
+              "math": "54x-54+2=-106",
+              "action": "Combine the constants on the left."
+            },
+            {
+              "math": "54x-52=-106",
+              "action": "Add 52 to both sides."
+            },
+            {
+              "math": "54x=-54",
+              "action": "Divide both sides by 54."
+            },
+            {
+              "math": "\\boxed{x=-1}",
+              "action": "Check by substituting into the original equation."
+            }
+          ]
+        },
+        {
+          "family_id": "LG33-P-L2-02",
+          "title": "Variables on Both Sides With Distribution",
+          "level": 2,
+          "example_id": "LG33-P-L2-02-V01",
+          "example_html": "<p>Solve. Show the step that collects variable terms on one side.</p><p class=\"bk-display-math\">\\[5\\left(x+7\\right)+5=2x+31\\]</p>",
+          "yti_id": "LG33-P-L2-02-V02",
+          "yti_html": "<p>Solve. Show the step that collects variable terms on one side.</p><p class=\"bk-display-math\">\\[7\\left(x+4\\right)+9=2x+22\\]</p>",
+          "yti_answer": "\\(x=-3\\)",
+          "yti_solution": "\\(7\\left(x+4\\right)+9=2x+22\\)\n\\(7x+37=2x+22\\)\n\\(5x=-15\\)\n\\(x=-3\\)",
+          "steps": [
+            {
+              "math": "5(x+7)+5=2x+31",
+              "action": "Distribute 5 through the parentheses."
+            },
+            {
+              "math": "5x+35+5=2x+31",
+              "action": "Combine constants."
+            },
+            {
+              "math": "5x+40=2x+31",
+              "action": "Subtract 2x and subtract 40 from both sides."
+            },
+            {
+              "math": "3x=-9",
+              "action": "Divide by 3."
+            },
+            {
+              "math": "\\boxed{x=-3}",
+              "action": "Check in the original equation."
+            }
+          ]
+        },
+        {
+          "family_id": "LG33-P-L2-07",
+          "title": "Rearrange a Formula With Multiple Terms",
+          "level": 2,
+          "example_id": "LG33-P-L2-07-V01",
+          "example_html": "<p>Solve the linear equation for \\(y\\).</p><p class=\"bk-display-math\">\\[-6x+9y=8\\]</p><ol type=\"a\" class=\"bk-parts\"><li>Isolate the term containing \\(y\\).</li><li>Divide to write \\(y\\) in slope-intercept form.</li><li>Explain whether any variable restriction is needed.</li></ol>",
+          "yti_id": "LG33-P-L2-07-V02",
+          "yti_html": "<p>Solve the linear equation for \\(y\\).</p><p class=\"bk-display-math\">\\[3x+9y=-17\\]</p><ol type=\"a\" class=\"bk-parts\"><li>Isolate the term containing \\(y\\).</li><li>Divide to write \\(y\\) in slope-intercept form.</li><li>Explain whether any variable restriction is needed.</li></ol>",
+          "yti_answer": "a. \\(9y=-3x-17\\)\nb. \\(y=- \\frac{x}{3} - \\frac{17}{9}\\)\nc. No variable restriction: the divisor \\(9\\) is nonzero.",
+          "yti_solution": "Subtract \\(3x\\) from both sides: \\(9y=-3x-17\\).\nDivide by \\(9\\): \\(y=- \\frac{x}{3} - \\frac{17}{9}\\).\nOnly the numeric divisor \\(9\\) must be nonzero; it is.",
+          "steps": [
+            {
+              "math": "-6x+9y=8",
+              "action": "Add 6x to both sides to isolate the y term."
+            },
+            {
+              "math": "9y=6x+8",
+              "action": "Divide every term by 9."
+            },
+            {
+              "math": "y=\\frac{6x+8}{9}",
+              "action": "Simplify each coefficient."
+            },
+            {
+              "math": "\\boxed{y=\\frac23x+\\frac89}",
+              "action": "No variable restriction is needed because 9 is nonzero."
+            }
+          ]
         }
       ]
     },
@@ -1017,6 +1196,97 @@ window.Alg1SemesterReviewData = {
               "action": "The constant rate proves linearity."
             }
           ]
+        },
+        {
+          "family_id": "LG4A1-P-L2-02",
+          "title": "Slope Formula With Two Points",
+          "level": 2,
+          "example_id": "LG4A1-P-L2-02-V01",
+          "example_html": "<p>Calculate the slope of the line through \\(A(-2,-4)\\) and \\(B(2,8)\\). Interpret its sign.</p>",
+          "yti_id": "LG4A1-P-L2-02-V02",
+          "yti_html": "<p>Calculate the slope of the line through \\(A(-4,-4)\\) and \\(B(-1,-1)\\). Interpret its sign.</p>",
+          "yti_answer": "Slope \\(1\\) (positive).",
+          "yti_solution": "Use the slope formula: \\(m=\\frac{-1-(-4)}{-1-(-4)}=1\\). The line rises as x increases.",
+          "steps": [
+            {
+              "math": "m=\\frac{y_2-y_1}{x_2-x_1}",
+              "action": "Substitute the coordinates of A(-2,-4) and B(2,8)."
+            },
+            {
+              "math": "m=\\frac{8-(-4)}{2-(-2)}",
+              "action": "Subtract in the numerator and denominator."
+            },
+            {
+              "math": "m=\\frac{12}{4}",
+              "action": "Divide to simplify the rate of change."
+            },
+            {
+              "math": "\\boxed{m=3>0}",
+              "action": "The line rises as x increases: positive slope."
+            }
+          ]
+        },
+        {
+          "family_id": "LG4A1-P-L2-04",
+          "title": "Compare Two Tables",
+          "level": 2,
+          "example_id": "LG4A1-P-L2-04-V01",
+          "example_html": "<p>Compare the two relationships.</p><p><strong>Relationship A</strong></p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th>x</th><td>\\(0\\)</td><td>\\(2\\)</td><td>\\(4\\)</td><td>\\(6\\)</td></tr><tr><th>y</th><td>\\(1\\)</td><td>\\(-3\\)</td><td>\\(-7\\)</td><td>\\(-11\\)</td></tr></tbody></table><p><strong>Relationship B</strong></p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th>x</th><td>\\(0\\)</td><td>\\(2\\)</td><td>\\(4\\)</td><td>\\(6\\)</td></tr><tr><th>y</th><td>\\(4\\)</td><td>\\(14\\)</td><td>\\(24\\)</td><td>\\(34\\)</td></tr></tbody></table><p>Which has the greater slope, and which has the greater starting value?</p>",
+          "yti_id": "LG4A1-P-L2-04-V02",
+          "yti_html": "<p>Compare the two relationships.</p><p><strong>Relationship A</strong></p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th>x</th><td>\\(0\\)</td><td>\\(2\\)</td><td>\\(4\\)</td><td>\\(6\\)</td></tr><tr><th>y</th><td>\\(8\\)</td><td>\\(16\\)</td><td>\\(24\\)</td><td>\\(32\\)</td></tr></tbody></table><p><strong>Relationship B</strong></p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th>x</th><td>\\(0\\)</td><td>\\(2\\)</td><td>\\(4\\)</td><td>\\(6\\)</td></tr><tr><th>y</th><td>\\(0\\)</td><td>\\(6\\)</td><td>\\(12\\)</td><td>\\(18\\)</td></tr></tbody></table><p>Which has the greater slope, and which has the greater starting value?</p>",
+          "yti_answer": "Greater slope: A. Greater starting value: A.",
+          "yti_solution": "Divide each change in output by 2: slopes \\(4\\) and \\(3\\). At x=0, starts \\(8\\) and \\(0\\).",
+          "steps": [
+            {
+              "math": "\\begin{aligned}m_A&=\\frac{-3-1}{2-0}\\\\m_B&=\\frac{14-4}{2-0}\\end{aligned}",
+              "action": "Calculate the slope for each table."
+            },
+            {
+              "math": "\\begin{aligned}m_A&=-2\\\\m_B&=5\\end{aligned}",
+              "action": "Compare the two rates."
+            },
+            {
+              "math": "\\begin{aligned}b_A&=1\\\\b_B&=4\\end{aligned}",
+              "action": "Compare starting values where x=0."
+            },
+            {
+              "math": "\\boxed{\\text{B has both the greater slope and start}}",
+              "action": "Both comparisons favor relationship B."
+            }
+          ]
+        },
+        {
+          "family_id": "LG4A1-P-L3-04",
+          "title": "Find a Line From Conditions",
+          "level": 2,
+          "example_id": "LG4A1-P-L3-04-V01",
+          "example_html": "<p>Find the equation of the line with slope \\(-5\\) through \\((-1,4)\\). State the starting value and verify the given point.</p>",
+          "yti_id": "LG4A1-P-L3-04-V02",
+          "yti_html": "<p>Find the equation of the line with slope \\(2\\) through \\((2,-4)\\). State the starting value and verify the given point.</p>",
+          "yti_answer": "\\(y=2x-8\\); starting value \\(-8\\).",
+          "yti_solution": "Use \\(y=mx+b\\): \\(-4=2(2)+b\\), so \\(b=-8\\). Check: \\(2(2)+(-8)=-4\\).",
+          "steps": [
+            {
+              "math": "y=mx+b",
+              "action": "Substitute slope -5 and the point (-1,4)."
+            },
+            {
+              "math": "4=(-5)(-1)+b",
+              "action": "Multiply to isolate the unknown starting value."
+            },
+            {
+              "math": "4=5+b",
+              "action": "Subtract 5 from both sides."
+            },
+            {
+              "math": "b=-1",
+              "action": "Write the line equation using m and b."
+            },
+            {
+              "math": "\\boxed{y=-5x-1}",
+              "action": "Check that x=-1 gives y=4."
+            }
+          ]
         }
       ]
     },
@@ -1233,6 +1503,97 @@ window.Alg1SemesterReviewData = {
               ]
             }
           }
+        },
+        {
+          "family_id": "LG4A2-P-L2-01",
+          "title": "Equation From a Table With Nonunit Inputs",
+          "level": 2,
+          "example_id": "LG4A2-P-L2-01-V01",
+          "example_html": "<p>Write an equation for the table.</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(1\\)</td><td>\\(5\\)</td><td>\\(9\\)</td><td>\\(13\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(2\\)</td><td>\\(18\\)</td><td>\\(34\\)</td><td>\\(50\\)</td></tr></tbody></table><ol class=\"bk-parts\"><li>Calculate the slope using two rows.</li><li>Find the \\(y\\)-intercept.</li><li>Write the equation.</li><li>Verify it using one table point.</li></ol>",
+          "yti_id": "LG4A2-P-L2-01-V02",
+          "yti_html": "<p>Write an equation for the table.</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(-5\\)</td><td>\\(-2\\)</td><td>\\(1\\)</td><td>\\(4\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(-19\\)</td><td>\\(-7\\)</td><td>\\(5\\)</td><td>\\(17\\)</td></tr></tbody></table><ol class=\"bk-parts\"><li>Calculate the slope using two rows.</li><li>Find the \\(y\\)-intercept.</li><li>Write the equation.</li><li>Verify it using one table point.</li></ol>",
+          "yti_answer": "\\(y=4x+1\\); slope \\(4\\); intercept \\(1\\).",
+          "yti_solution": "Using adjacent rows, \\(m=\\frac{-7-(-19)}{-2-(-5)}=4\\). Substituting \\((-5,-19)\\) gives \\(b=1\\). Verify: \\(y(1)=5\\).",
+          "steps": [
+            {
+              "math": "m=\\frac{18-2}{5-1}",
+              "action": "Find slope from two rows in the table."
+            },
+            {
+              "math": "m=4",
+              "action": "Substitute a table point into y=mx+b."
+            },
+            {
+              "math": "2=4(1)+b",
+              "action": "Solve for the starting value b."
+            },
+            {
+              "math": "b=-2",
+              "action": "Write the equation and verify another row."
+            },
+            {
+              "math": "\\boxed{y=4x-2}",
+              "action": "For x=9, the output is 34 as shown in the table."
+            }
+          ]
+        },
+        {
+          "family_id": "LG4A2-P-L2-04",
+          "title": "Two Points With a Fractional Slope",
+          "level": 2,
+          "example_id": "LG4A2-P-L2-04-V01",
+          "example_html": "<p>Find the equation of the line through \\((-10,13)\\) and \\((0,5)\\).</p><ol class=\"bk-parts\"><li>Calculate the slope.</li><li>Find the \\(y\\)-intercept.</li><li>Write the equation in slope-intercept form.</li><li>Check both points.</li></ol>",
+          "yti_id": "LG4A2-P-L2-04-V02",
+          "yti_html": "<p>Find the equation of the line through \\((-4,-1)\\) and \\((0,-3)\\).</p><ol class=\"bk-parts\"><li>Calculate the slope.</li><li>Find the \\(y\\)-intercept.</li><li>Write the equation in slope-intercept form.</li><li>Check both points.</li></ol>",
+          "yti_answer": "\\(y=-\\frac{1}{2}x-3\\); slope \\(-\\frac{1}{2}\\).",
+          "yti_solution": "Slope \\(m=\\frac{-3-(-1)}{0-(-4)}=-\\frac{1}{2}\\). Using the first point gives \\(b=-3\\). Both points satisfy \\(y=-\\frac{1}{2}x-3\\).",
+          "steps": [
+            {
+              "math": "m=\\frac{5-13}{0-(-10)}",
+              "action": "Use the slope formula on the two given points."
+            },
+            {
+              "math": "m=-\\frac{8}{10}=-\\frac45",
+              "action": "Use the point (0,5) to identify b."
+            },
+            {
+              "math": "b=5",
+              "action": "Write the slope-intercept equation."
+            },
+            {
+              "math": "\\boxed{y=-\\frac45 x+5}",
+              "action": "Verify both given points satisfy this equation."
+            }
+          ]
+        },
+        {
+          "family_id": "LG4A2-P-L3-01",
+          "title": "Equation From Two General Points",
+          "level": 2,
+          "example_id": "LG4A2-P-L3-01-V01",
+          "example_html": "<p>Find the equation of the line through \\((-5,9)\\) and \\((-3,7)\\). Use the slope formula, write point-slope form, convert to slope-intercept form, and verify both points.</p>",
+          "yti_id": "LG4A2-P-L3-01-V02",
+          "yti_html": "<p>Find the equation of the line through \\((-1,-2)\\) and \\((1,0)\\). Use the slope formula, write point-slope form, convert to slope-intercept form, and verify both points.</p>",
+          "yti_answer": "\\(y+2=(x+1)\\); \\(y=x-1\\).",
+          "yti_solution": "The slope is \\(\\frac{0-(-2)}{1-(-1)}=1\\). Substitute into \\(y+2=(x+1)\\) and simplify to \\(y=x-1\\). Both coordinates make this equation true.",
+          "steps": [
+            {
+              "math": "m=\\frac{7-9}{-3-(-5)}",
+              "action": "Calculate the slope between the two given points."
+            },
+            {
+              "math": "m=-1",
+              "action": "Use a given point in point-slope form."
+            },
+            {
+              "math": "y-9=-(x+5)",
+              "action": "Distribute -1 and solve for y."
+            },
+            {
+              "math": "\\boxed{y=-x+4}",
+              "action": "Check the second point (-3,7)."
+            }
+          ]
         }
       ]
     },
@@ -1587,6 +1948,227 @@ window.Alg1SemesterReviewData = {
                 [
                   6,
                   -3
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "family_id": "LG4A3-P-L2-01",
+          "title": "Graph a Negative Fractional Slope",
+          "level": 2,
+          "example_id": "LG4A3-P-L2-01-V01",
+          "example_html": "<p>Graph \\(y=-\\frac{2}{3}x+3\\). Plot the intercept and use rise over run to locate at least three other points.</p>",
+          "yti_id": "LG4A3-P-L2-01-V02",
+          "yti_html": "<p>Graph \\(y=-\\frac{1}{4}x+1\\). Plot the intercept and use rise over run to locate at least three other points.</p>",
+          "yti_answer": "Slope \\(-\\frac{1}{4}\\); sample points \\((-4,2)\\), \\((0,1)\\), \\((4,0)\\), \\((8,-1)\\).",
+          "yti_solution": "The slope is \\(m=-\\frac{1}{4}\\) and the vertical intercept is \\(b=1\\). The equation is \\(y=-\\frac{1}{4}x+1\\). The point \\((0,1)\\) satisfies the equation because \\(1=-\\frac{1}{4}(0)+1\\). Plot the points, draw one complete straight line, and extend it through the grid boundaries.",
+          "steps": [
+            {
+              "math": "y=-\\frac23x+3",
+              "action": "Identify slope -2/3 and vertical intercept 3."
+            },
+            {
+              "math": "(0,3)",
+              "action": "Plot the intercept on the coordinate plane."
+            },
+            {
+              "math": "(3,1)",
+              "action": "Move right 3 and down 2 to plot another point."
+            },
+            {
+              "math": "(-3,5)",
+              "action": "Move left 3 and up 2 to plot a third point."
+            },
+            {
+              "math": "\\boxed{y=-\\frac23x+3}",
+              "action": "Draw the complete line through the plotted points, with arrows."
+            }
+          ],
+          "graph": {
+            "ex": {
+              "m": -0.6666666666666666,
+              "b": 3,
+              "points": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  -3,
+                  5
+                ],
+                [
+                  6,
+                  -1
+                ]
+              ]
+            },
+            "yti": {
+              "m": -0.25,
+              "b": 1,
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  -4,
+                  2
+                ],
+                [
+                  8,
+                  -1
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "family_id": "LG4A3-P-L2-04",
+          "title": "Convert Standard Form Before Graphing",
+          "level": 2,
+          "example_id": "LG4A3-P-L2-04-V01",
+          "example_html": "<p>Graph \\(4x+2y=-8\\).</p><ol class=\"bk-parts\"><li>Solve for \\(y\\).</li><li>Identify the slope and intercept.</li><li>Graph using the slope and intercept.</li><li>Verify that the graph contains \\((0,-4)\\).</li></ol>",
+          "yti_id": "LG4A3-P-L2-04-V02",
+          "yti_html": "<p>Graph \\(-5x+5y=15\\).</p><ol class=\"bk-parts\"><li>Solve for \\(y\\).</li><li>Identify the slope and intercept.</li><li>Graph using the slope and intercept.</li><li>Verify that the graph contains \\((0,3)\\).</li></ol>",
+          "yti_answer": "\\(y=x+3\\); slope \\(1\\); intercept \\((0,3)\\).",
+          "yti_solution": "Moving the \\(x\\)-term and dividing by \\(5\\) gives \\(y=x+3\\). Plot \\((0,3)\\) and use rise over run. The check \\(-5x+5y=15\\) holds at \\(x=0,y=3\\).",
+          "steps": [
+            {
+              "math": "4x+2y=-8",
+              "action": "Subtract 4x from both sides."
+            },
+            {
+              "math": "2y=-4x-8",
+              "action": "Divide every term by 2."
+            },
+            {
+              "math": "y=-2x-4",
+              "action": "Plot the y-intercept (0,-4)."
+            },
+            {
+              "math": "(0,-4),\\ (1,-6)",
+              "action": "Use slope -2 to plot another point."
+            },
+            {
+              "math": "\\boxed{y=-2x-4}",
+              "action": "Connect the points and verify in the original standard-form equation."
+            }
+          ],
+          "graph": {
+            "ex": {
+              "m": -2,
+              "b": -4,
+              "points": [
+                [
+                  0,
+                  -4
+                ],
+                [
+                  1,
+                  -6
+                ],
+                [
+                  -1,
+                  -2
+                ]
+              ]
+            },
+            "yti": {
+              "m": 1,
+              "b": 3,
+              "points": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  -1,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "family_id": "LG4A3-P-L3-02",
+          "title": "Graph a Point-Slope Equation With a Negative Fraction",
+          "level": 2,
+          "example_id": "LG4A3-P-L3-02-V01",
+          "example_html": "<p>Graph \\(y+2=-\\frac{1}{2}(x)\\).</p><ol class=\"bk-parts\"><li>Identify the given point and slope.</li><li>Graph using rise over run.</li><li>Convert to slope-intercept form.</li><li>Check one additional point.</li><li>A classmate claims \\((2,-3)\\) also lies on this line. Test the claim in the ORIGINAL point-slope equation. If it is wrong, find the correct output at this x-value.</li></ol>",
+          "yti_id": "LG4A3-P-L3-02-V02",
+          "yti_html": "<p>Graph \\(y+2=-\\frac{3}{2}(x-2)\\).</p><ol class=\"bk-parts\"><li>Identify the given point and slope.</li><li>Graph using rise over run.</li><li>Convert to slope-intercept form.</li><li>Check one additional point.</li><li>A classmate claims \\((4,-4)\\) also lies on this line. Test the claim in the ORIGINAL point-slope equation. If it is wrong, find the correct output at this x-value.</li></ol>",
+          "yti_answer": "\\(y=-\\frac{3}{2}x+1\\); given point \\((2,-2)\\); slope \\(-\\frac{3}{2}\\); another point \\((4,-5)\\). The classmate is incorrect: at \\(x=4\\), the correct output is \\(-5\\), not \\(-4\\).",
+          "yti_solution": "Convert from point-slope form: \\(y+2=-\\frac{3}{2}(x-2)\\) becomes \\(y=-\\frac{3}{2}x+1\\). At \\(x=4\\) the equation gives \\(y=-5\\); this verifies a second point distinct from the given one. Extend the line. Testing x=4 gives y=-\\frac{3}{2}(4)+1=-5. The claimed value -4 differs from the required output by 1, so the point is not on the line.",
+          "steps": [
+            {
+              "math": "y+2=-\\frac12 x",
+              "action": "Read the given point (0,-2) and slope -1/2."
+            },
+            {
+              "math": "(0,-2)",
+              "action": "Plot the given point."
+            },
+            {
+              "math": "(2,-3)",
+              "action": "Move right 2 and down 1 to plot a second point."
+            },
+            {
+              "math": "y=-\\frac12x-2",
+              "action": "Rewrite as slope-intercept form to verify the plotted points."
+            },
+            {
+              "math": "\\boxed{y=-\\frac12x-2}",
+              "action": "Draw the complete line and check that (2,-3) is on it."
+            }
+          ],
+          "graph": {
+            "ex": {
+              "m": -0.5,
+              "b": -2,
+              "points": [
+                [
+                  0,
+                  -2
+                ],
+                [
+                  2,
+                  -3
+                ],
+                [
+                  -2,
+                  -1
+                ]
+              ]
+            },
+            "yti": {
+              "m": -1.5,
+              "b": 1,
+              "points": [
+                [
+                  2,
+                  -2
+                ],
+                [
+                  4,
+                  -5
+                ],
+                [
+                  0,
+                  1
                 ]
               ]
             }
