@@ -35,20 +35,56 @@
     return `<div class="step-row ${last?'final-step':''}"><div class="step-num">${last?'ANSWER':'STEP '+(i+1)}</div><div class="step-action">${esc(step.action)}</div><div class="step-equation">${math(step.math)}</div></div>`;
   }
   function iconComplete(card, yes){const label=card.querySelector('.completion-indicator');if(label)label.textContent=yes?'Reviewed ✓':'Not marked reviewed';}
+  function prepareStartingValueTables(body){
+    // Capture the original TeX values before MathJax typesets the table cells.
+    body.querySelectorAll('.question-block .bank-content table').forEach(table=>{
+      const rows=table.rows;
+      if(rows.length<2)return;
+      const xCells=Array.from(rows[0].cells), yCells=Array.from(rows[1].cells);
+      for(let i=1;i<xCells.length;i++){
+        const raw=xCells[i].textContent.trim();
+        if(!/^\\\(0\\\)$/.test(raw) && raw!=='0')continue;
+        const yRaw=yCells[i]?.textContent.trim()||'';
+        if(!yRaw)return;
+        table.dataset.startColumn=String(i);
+        const note=document.createElement('div');note.className='starting-value-note';note.hidden=true;
+        const value=yRaw.replace(/^\\\(|\\\)$/g,'');
+        note.textContent='Starting value: when x = 0, y = '+value+' (so b = '+value+').';
+        table.insertAdjacentElement('afterend',note);
+        break;
+      }
+    });
+  }
+  function highlightStartingValues(body,ex,stepIndex){
+    const action=ex.steps[stepIndex]?.action||'';
+    const active=/starting value.*x\s*=\s*0|b at x\s*=\s*0|starting values where x\s*=\s*0/i.test(action);
+    body.querySelectorAll('.question-block table[data-start-column]').forEach(table=>{
+      const n=Number(table.dataset.startColumn);
+      for(const row of [table.rows[0],table.rows[1]]){
+        Array.from(row?.cells||[]).forEach((cell,i)=>cell.classList.toggle('starting-value-cell',active&&i===n));
+      }
+      const note=table.nextElementSibling;
+      if(note?.classList.contains('starting-value-note'))note.hidden=!active;
+    });
+  }
   function renderCard(ex,i){
-    const d=el('details','review-card');d.id='example-'+(i+1);if(i===0)d.open=true;
+    const d=el('details','review-card');d.id='example-'+(i+1);
     const summary=el('summary');
     summary.innerHTML=`<span class="card-index">${i+1}</span><span class="summary-title"><strong>${esc(ex.title)}</strong><span>${i<3?'Foundation':'Deeper application'} · Worked example + independent practice</span></span><span class="chip ${i<3?'':'deep'}">Level ${ex.level}</span><span class="chevron" aria-hidden="true">›</span>`;
     d.appendChild(summary);
     const body=el('div','card-body');
     const areaHTML=ex.area_model ? `<div class="area-section"><div class="area-heading">Generic rectangle <span>Row × column = cell product</span></div><div class="area-model ex-area" aria-label="Worked generic rectangle"></div></div>` : '';
-    const graphHTML=ex.graph ? `<div class="graph-layout"><div class="graph-board example-graph" aria-label="Progressive coordinate graph"></div><div class="graph-note"><strong>Follow the graph as each step appears.</strong><p>The graph starts blank. Each action shows what to plot next; the completed line appears at the end.</p></div></div>`:'';
-    body.innerHTML=`<h3 class="section-label">EX — Follow the worked example</h3><div class="question-block"><div class="bank-content">${ex.example_html}</div></div>${graphHTML}${areaHTML}<div class="step-panel"><div class="step-top"><span>Worked steps</span><span class="step-counter"></span></div><div class="step-list" aria-live="polite"></div></div><div class="buttons"><button class="btn primary next-step" type="button">Show next step ↓</button><button class="btn reset" type="button">↺ Start again</button></div><h3 class="work-title">You Try It — Solve independently</h3><div class="yti-block"><div class="bank-content">${ex.yti_html}</div></div>${ex.area_model?'<div class="area-section"><div class="area-heading">Your generic rectangle <span>Fill the cells before checking</span></div><div class="area-model yti-area" aria-label="Blank generic rectangle for independent practice"></div></div>':''}${ex.graph?'<div class="graph-layout"><div class="graph-board yti-graph" aria-label="Blank interactive graph for You Try It"></div><div class="graph-note"><strong>Try it first.</strong><p>Use a finger, stylus or mouse to sketch directly on the grid. Then check the answer and compare your line.</p><div class="graph-actions"><button class="btn clear-ink" type="button">Clear my graph</button></div></div></div>':''}<p class="yti-hint">Work on paper or in your notes before choosing Check answer. No grade is recorded.</p><div class="buttons"><button type="button" class="btn check-answer">Check answer</button></div><div class="answer-panel" hidden><strong>Answer for your You Try It</strong><div class="answer-text"></div></div><div class="complete-row"><label><input type="checkbox" class="mark-reviewed"/> <span class="completion-indicator">Not marked reviewed</span></label><span class="source-note">Approved Practice family ${esc(ex.family_id)} · EX ${esc(ex.example_id)} · YTI ${esc(ex.yti_id)}</span></div>`;
+    const stepPanelHTML=`<div class="step-panel"><div class="step-top"><span>Worked steps</span><span class="step-counter"></span></div><div class="step-list" aria-live="polite"></div></div>`;
+    const stepButtonsHTML=`<div class="buttons step-buttons"><button class="btn primary next-step" type="button">Show next step ↓</button><button class="btn reset" type="button">↺ Start again</button></div>`;
+    const workedHTML=ex.graph ? `<div class="worked-graph-layout"><div class="worked-graph-steps">${stepPanelHTML}</div><div class="worked-graph-visual">${stepButtonsHTML}<div class="graph-board example-graph" aria-label="Progressive coordinate graph"></div><p class="graph-stage-hint">The graph changes as each new step is revealed.</p></div></div>` : `${areaHTML}${stepPanelHTML}${stepButtonsHTML}`;
+    body.innerHTML=`<h3 class="section-label">EX — Follow the worked example</h3><div class="question-block"><div class="bank-content">${ex.example_html}</div>${ex.review_adaptation?'<p class="adaptation-note">Table values adapted for review practice; the original approved bank questions remain unchanged.</p>':''}</div>${workedHTML}<h3 class="work-title">You Try It — Solve independently</h3><div class="yti-block"><div class="bank-content">${ex.yti_html}</div></div>${ex.area_model?'<div class="area-section"><div class="area-heading">Your generic rectangle <span>Fill the cells before checking</span></div><div class="area-model yti-area" aria-label="Blank generic rectangle for independent practice"></div></div>':''}${ex.graph?'<div class="graph-layout"><div class="graph-board yti-graph" aria-label="Blank interactive graph for You Try It"></div><div class="graph-note"><strong>Try it first.</strong><p>Use a finger, stylus or mouse to sketch directly on the grid. Then check the answer and compare your line.</p><div class="graph-actions"><button class="btn clear-ink" type="button">Clear my graph</button></div></div></div>':''}<p class="yti-hint">Work on paper or in your notes before choosing Check answer. No grade is recorded.</p><div class="buttons"><button type="button" class="btn check-answer">Check answer</button></div><div class="answer-panel" hidden><strong>Answer for your You Try It</strong><div class="answer-text"></div></div><div class="complete-row"><label><input type="checkbox" class="mark-reviewed"/> <span class="completion-indicator">Not marked reviewed</span></label><span class="source-note">Practice family ${esc(ex.family_id)} · EX ${esc(ex.example_id)} · YTI ${esc(ex.yti_id)}${ex.review_adaptation?' · Review-only table adaptation':''}</span></div>`;
     d.appendChild(body);
+    prepareStartingValueTables(body);
     let shown=1;
     const list=body.querySelector('.step-list'), next=body.querySelector('.next-step'), counter=body.querySelector('.step-counter');
     const renderSteps=(doTypeset=true)=>{
-      list.innerHTML=ex.steps.slice(0,shown).map((s,index)=>rowHTML(s,index,index===ex.steps.length-1)).join('');
+      list.innerHTML=(ex.graph ? [ex.steps[shown-1]] : ex.steps.slice(0,shown)).map((s,index)=>rowHTML(s,ex.graph?shown-1:index,(ex.graph?shown-1:index)===ex.steps.length-1)).join('');
+      highlightStartingValues(body,ex,shown-1);
       counter.textContent=shown+' / '+ex.steps.length;
       next.disabled=shown===ex.steps.length;
       next.textContent=shown===ex.steps.length?'All steps shown ✓':'Show next step ↓';
@@ -145,7 +181,7 @@
     const host=document.getElementById('exercises');data.exercises.forEach((ex,i)=>host.appendChild(renderCard(ex,i)));
     const n=keys.indexOf(lg),next=document.getElementById('next-lg');
     if(n<keys.length-1){next.href=slug(keys[n+1]);next.textContent='Next: LG '+keys[n+1]+' →';}else{next.href='index.html';next.textContent='Return to review index →';}
-    typeset(host);
+    // Closed examples are typeset only when opened for faster iPad loading.
   }
   document.addEventListener('DOMContentLoaded',()=>{
     if(document.body.dataset.goal)renderGoal(document.body.dataset.goal);else renderIndex();

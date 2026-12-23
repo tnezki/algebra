@@ -989,29 +989,30 @@ window.Alg1SemesterReviewData = {
           "title": "Constant Change in a Table",
           "level": 1,
           "example_id": "LG4A1-P-L1-01-V01",
-          "example_html": "<p>The table shows a relationship between \\(x\\) and \\(y\\).</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th>x</th><td>\\(0\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(3\\)</td></tr><tr><th>y</th><td>\\(6\\)</td><td>\\(8\\)</td><td>\\(10\\)</td><td>\\(12\\)</td></tr></tbody></table><ol class=\"bk-parts\"><li>Find the change in \\(y\\) whenever \\(x\\) increases by 1.</li><li>Decide whether the relationship is linear.</li><li>State the slope and starting value.</li></ol>",
+          "example_html": "<p>The table shows a relationship between \\(x\\) and \\(y\\). The input intervals are not all 1.</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(-2\\)</td><td>\\(0\\)</td><td>\\(3\\)</td><td>\\(5\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(2\\)</td><td>\\(6\\)</td><td>\\(12\\)</td><td>\\(16\\)</td></tr></tbody></table><ol class=\"bk-parts\"><li>Find the rate of change using the first two columns.</li><li>Check the rate of change using another pair of columns, accounting for the change in \\(x\\).</li><li>Decide whether the relationship is linear. State the slope and the starting value.</li></ol>",
           "yti_id": "LG4A1-P-L1-01-V02",
-          "yti_html": "<p>The table shows a relationship between \\(x\\) and \\(y\\).</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th>x</th><td>\\(0\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(3\\)</td></tr><tr><th>y</th><td>\\(2\\)</td><td>\\(5\\)</td><td>\\(8\\)</td><td>\\(11\\)</td></tr></tbody></table><ol class=\"bk-parts\"><li>Find the change in \\(y\\) whenever \\(x\\) increases by 1.</li><li>Decide whether the relationship is linear.</li><li>State the slope and starting value.</li></ol>",
-          "yti_answer": "Changes: \\(3\\). Linear: yes. Slope \\(3\\), starting value \\(2\\).",
-          "yti_solution": "All consecutive changes in output are \\(3\\), so the rate is constant. At \\(x=0\\), the output is \\(y=2\\).",
+          "yti_html": "<p>Use the table to find the slope and starting value. The input intervals are not all 1.</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(-2\\)</td><td>\\(0\\)</td><td>\\(3\\)</td><td>\\(5\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(-4\\)</td><td>\\(2\\)</td><td>\\(11\\)</td><td>\\(17\\)</td></tr></tbody></table><ol class=\"bk-parts\"><li>Calculate \\(\\frac{\\Delta y}{\\Delta x}\\) using two columns.</li><li>Confirm the rate using a different interval.</li><li>State whether the relation is linear, then give the slope and starting value.</li></ol>",
+          "yti_answer": "The rates are 3 over every interval: \\(6/2=9/3=6/2=3\\). Linear: yes. Slope \\(m=3\\); starting value \\(b=2\\) at \\(x=0\\).",
+          "yti_solution": "From -2 to 0, y rises 6 as x rises 2, so m=3. Check another interval: from 0 to 3, y rises 9, so m=3. All rates agree. At x=0, y=2, so b=2.",
           "steps": [
             {
-              "math": "(0,6)\\rightarrow(1,8)",
-              "action": "Find the change in y and x for the first interval."
+              "math": "(-2,2),\\ (0,6)",
+              "action": "Compare the changes in x and y between the first two columns."
             },
             {
-              "math": "\\frac{\\Delta y}{\\Delta x}=\\frac{8-6}{1-0}=\\frac21",
-              "action": "Compare the output changes in all remaining intervals."
+              "math": "m=\\frac{6-2}{0-(-2)}=\\frac42=2",
+              "action": "Check the slope across the other intervals, not just the output change."
             },
             {
-              "math": "\\Delta y=2,\\quad\\Delta x=1",
-              "action": "Identify the starting value at x=0."
+              "math": "\\frac{12-6}{3-0}=2,\\quad\\frac{16-12}{5-3}=2",
+              "action": "Identify the starting value at x=0. Read the matching y-value in the highlighted column."
             },
             {
               "math": "\\boxed{m=2,\\quad b=6}",
-              "action": "Equal rates imply a linear relationship."
+              "action": "The constant rate confirms a line; its starting value is 6."
             }
-          ]
+          ],
+          "review_adaptation": "Review-only table inputs use varied intervals for the same approved family relationship. The V01 and V02 source bank records have not been edited."
         },
         {
           "family_id": "LG4A1-P-L1-04",
@@ -1329,33 +1330,34 @@ window.Alg1SemesterReviewData = {
           "title": "Equation From a Table",
           "level": 1,
           "example_id": "LG4A2-P-L1-03-V01",
-          "example_html": "<p>Write an equation for the linear relationship in the table.</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(0\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(3\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(5\\)</td><td>\\(3\\)</td><td>\\(1\\)</td><td>\\(-1\\)</td></tr></tbody></table><p>Then verify your equation using the row with \\(x=2\\).</p>",
+          "example_html": "<p>Write an equation for this linear relationship. Notice that the \\(x\\)-intervals are different.</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(0\\)</td><td>\\(2\\)</td><td>\\(5\\)</td><td>\\(9\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(5\\)</td><td>\\(1\\)</td><td>\\(-5\\)</td><td>\\(-13\\)</td></tr></tbody></table><p>Then verify your equation using the row with \\(x=2\\).</p>",
           "yti_id": "LG4A2-P-L1-03-V02",
-          "yti_html": "<p>Write an equation for the linear relationship in the table.</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(0\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(3\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(7\\)</td><td>\\(10\\)</td><td>\\(13\\)</td><td>\\(16\\)</td></tr></tbody></table><p>Then verify your equation using the row with \\(x=2\\).</p>",
-          "yti_answer": "\\(y=3x+7\\); check \\(y(2)=13\\).",
-          "yti_solution": "The output changes by \\(3\\) per increase of 1 in the input, and \\(y=7\\) when \\(x=0\\). At \\(x=2\\), \\(y=3\\cdot2+7=13\\).",
+          "yti_html": "<p>Write an equation for this linear relationship, using changes in both \\(x\\) and \\(y\\).</p><table class=\"ch4a-data-table bk-math-table\"><tbody><tr><th scope=\"row\">x</th><td>\\(0\\)</td><td>\\(2\\)</td><td>\\(5\\)</td><td>\\(9\\)</td></tr><tr><th scope=\"row\">y</th><td>\\(7\\)</td><td>\\(13\\)</td><td>\\(22\\)</td><td>\\(34\\)</td></tr></tbody></table><p>Verify your equation using the row with \\(x=2\\).</p>",
+          "yti_answer": "\\(y=3x+7\\); check at \\(x=2\\): \\(3(2)+7=13\\).",
+          "yti_solution": "Slope from (0,7) to (2,13) is (13-7)/(2-0)=3. At x=0, y=7 gives b=7. Equation y=3x+7 fits all four points.",
           "steps": [
             {
-              "math": "(0,5),(1,3),(2,1),(3,-1)",
-              "action": "Calculate rise over run using the table."
+              "math": "(0,5),\\ (2,1),\\ (5,-5),\\ (9,-13)",
+              "action": "Calculate rise over run using two table points."
             },
             {
-              "math": "m=\\frac{3-5}{1-0}=-2",
-              "action": "Read b at x=0."
+              "math": "m=\\frac{1-5}{2-0}=\\frac{-4}{2}=-2",
+              "action": "Read the starting value b at x=0, using the highlighted column."
             },
             {
               "math": "b=5",
-              "action": "Use y=mx+b."
+              "action": "Substitute the slope and starting value into y=mx+b."
             },
             {
               "math": "y=-2x+5",
-              "action": "Verify x=2."
+              "action": "Verify using the table row where x=2."
             },
             {
-              "math": "\\boxed{y(2)=-4+5=1}",
-              "action": "Equation checked against the table."
+              "math": "\\boxed{y(2)=-2(2)+5=1}",
+              "action": "The equation correctly produces the table value."
             }
-          ]
+          ],
+          "review_adaptation": "Review-only table inputs use varied intervals for the same approved family relationship. The V01 and V02 source bank records have not been edited."
         },
         {
           "family_id": "LG4A2-P-L1-04",
