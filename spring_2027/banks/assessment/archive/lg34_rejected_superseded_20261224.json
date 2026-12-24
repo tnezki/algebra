@@ -1,0 +1,3675 @@
+{
+  "schema": "spring-2027-assessment-rejected-families-archive/1",
+  "reason": "Teacher explicitly rejected three LG 3.4 families and requested eight different families in Spring_Ch03_Assessment_AI_Request(6).zip.",
+  "source_bank_sha256": "318bdaf9a58c44af1df2ed30aad24f46c6262d79719e2c81ef6b4cf74efb18db",
+  "retired_families": [
+    {
+      "id": "S27-CH03-LG34-L1-F04",
+      "name": "Verify a Rearranged Literal Equation by Substitution",
+      "source_learning_goal": "3.4",
+      "spring_learning_goal": "3.4",
+      "original_level": "level_1",
+      "teacher_level": "level_1",
+      "kind": "lg34_l1_verify_substitution",
+      "category": "core",
+      "status": "REJECTED",
+      "assessment_eligible": false,
+      "approved_variant_ids": [],
+      "teacher_comments": "",
+      "pending_request": {
+        "decision": "reject",
+        "comment": "",
+        "source_variant_id": "S27-CH03-LG34-L1-F04-V01"
+      },
+      "source_evidence_family": "Verify a Rearranged Literal Equation by Substitution",
+      "purpose": "Teacher review: isolate, verify, or diagnose a literal-equation rearrangement per approved assessment evidence.",
+      "layout": {
+        "cell_width_in": 4.0,
+        "page1_cell_height_in": 4.8472,
+        "page2_cell_height_in": 5.0694,
+        "graph_side_in": 2.749,
+        "css_profile": "spring-qc-revision-08"
+      },
+      "target_variant_count": 24,
+      "variants": [
+        {
+          "id": "S27-CH03-LG34-L1-F04-V01",
+          "prompt": "For x = -3, verify this rearrangement by substitution.",
+          "student_math": "p = -5*x-6; x = -(p+6)/5",
+          "student_tex": "\\begin{aligned}p = -5x-6\\\\x = \\frac{-\\left(p+6\\right)}{5}\\end{aligned}",
+          "answer": "Verified: x = -3",
+          "final_answer": "Verified: x = -3",
+          "final_tex": "\\text{Verified: }x = -3",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "p = -5*x-6; x = -(p+6)/5",
+              "result": "p = -5*(-3)+(-6); x = -(p+6)/5",
+              "result_tex": "\\begin{aligned}p = -5\\left(-3\\right)+\\left(-6\\right)\\\\x = \\frac{-\\left(p+6\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "p = -5*(-3)+(-6); x = -(p+6)/5",
+              "result": "p = 9; x = -(p+6)/5",
+              "result_tex": "\\begin{aligned}p = 9\\\\x = \\frac{-\\left(p+6\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "p = 9; x = -(p+6)/5",
+              "result": "p = 9; x = -(9+6)/5",
+              "result_tex": "\\begin{aligned}p = 9\\\\x = \\frac{-\\left(9+6\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "p = 9; x = -(9+6)/5",
+              "result": "Verified: x = -3",
+              "result_tex": "\\text{Verified: }x = -3",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": -6,
+            "given": -3
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -6), ('given', -3), ('k', -5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V02",
+          "prompt": "For y = 2, verify this rearrangement by substitution.",
+          "student_math": "q = 6*y+7; y = (q-7)/6",
+          "student_tex": "\\begin{aligned}q = 6y+7\\\\y = \\frac{q-7}{6}\\end{aligned}",
+          "answer": "Verified: y = 2",
+          "final_answer": "Verified: y = 2",
+          "final_tex": "\\text{Verified: }y = 2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "q = 6*y+7; y = (q-7)/6",
+              "result": "q = 6*(2)+(7); y = (q-7)/6",
+              "result_tex": "\\begin{aligned}q = 6\\cdot 2+7\\\\y = \\frac{q-7}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "q = 6*(2)+(7); y = (q-7)/6",
+              "result": "q = 19; y = (q-7)/6",
+              "result_tex": "\\begin{aligned}q = 19\\\\y = \\frac{q-7}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "q = 19; y = (q-7)/6",
+              "result": "q = 19; y = (19-7)/6",
+              "result_tex": "\\begin{aligned}q = 19\\\\y = \\frac{19-7}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "q = 19; y = (19-7)/6",
+              "result": "Verified: y = 2",
+              "result_tex": "\\text{Verified: }y = 2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 6,
+            "b": 7,
+            "given": 2
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 7), ('given', 2), ('k', 6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V03",
+          "prompt": "For z = -2, verify this rearrangement by substitution.",
+          "student_math": "r = -4*z-3; z = -(r+3)/4",
+          "student_tex": "\\begin{aligned}r = -4z-3\\\\z = \\frac{-\\left(r+3\\right)}{4}\\end{aligned}",
+          "answer": "Verified: z = -2",
+          "final_answer": "Verified: z = -2",
+          "final_tex": "\\text{Verified: }z = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "r = -4*z-3; z = -(r+3)/4",
+              "result": "r = -4*(-2)+(-3); z = -(r+3)/4",
+              "result_tex": "\\begin{aligned}r = -4\\left(-2\\right)+\\left(-3\\right)\\\\z = \\frac{-\\left(r+3\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "r = -4*(-2)+(-3); z = -(r+3)/4",
+              "result": "r = 5; z = -(r+3)/4",
+              "result_tex": "\\begin{aligned}r = 5\\\\z = \\frac{-\\left(r+3\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "r = 5; z = -(r+3)/4",
+              "result": "r = 5; z = -(5+3)/4",
+              "result_tex": "\\begin{aligned}r = 5\\\\z = \\frac{-\\left(5+3\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "r = 5; z = -(5+3)/4",
+              "result": "Verified: z = -2",
+              "result_tex": "\\text{Verified: }z = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -4,
+            "b": -3,
+            "given": -2
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -3), ('given', -2), ('k', -4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V04",
+          "prompt": "For m = -1, verify this rearrangement by substitution.",
+          "student_math": "s = -5*m+2; m = -(s-2)/5",
+          "student_tex": "\\begin{aligned}s = -5m+2\\\\m = \\frac{-\\left(s-2\\right)}{5}\\end{aligned}",
+          "answer": "Verified: m = -1",
+          "final_answer": "Verified: m = -1",
+          "final_tex": "\\text{Verified: }m = -1",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "s = -5*m+2; m = -(s-2)/5",
+              "result": "s = -5*(-1)+(2); m = -(s-2)/5",
+              "result_tex": "\\begin{aligned}s = -5\\left(-1\\right)+2\\\\m = \\frac{-\\left(s-2\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "s = -5*(-1)+(2); m = -(s-2)/5",
+              "result": "s = 7; m = -(s-2)/5",
+              "result_tex": "\\begin{aligned}s = 7\\\\m = \\frac{-\\left(s-2\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "s = 7; m = -(s-2)/5",
+              "result": "s = 7; m = -(7-2)/5",
+              "result_tex": "\\begin{aligned}s = 7\\\\m = \\frac{-\\left(7-2\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "s = 7; m = -(7-2)/5",
+              "result": "Verified: m = -1",
+              "result_tex": "\\text{Verified: }m = -1",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": 2,
+            "given": -1
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 2), ('given', -1), ('k', -5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V05",
+          "prompt": "For n = 4, verify this rearrangement by substitution.",
+          "student_math": "t = 2*n+3; n = (t-3)/2",
+          "student_tex": "\\begin{aligned}t = 2n+3\\\\n = \\frac{t-3}{2}\\end{aligned}",
+          "answer": "Verified: n = 4",
+          "final_answer": "Verified: n = 4",
+          "final_tex": "\\text{Verified: }n = 4",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "t = 2*n+3; n = (t-3)/2",
+              "result": "t = 2*(4)+(3); n = (t-3)/2",
+              "result_tex": "\\begin{aligned}t = 2\\cdot 4+3\\\\n = \\frac{t-3}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "t = 2*(4)+(3); n = (t-3)/2",
+              "result": "t = 11; n = (t-3)/2",
+              "result_tex": "\\begin{aligned}t = 11\\\\n = \\frac{t-3}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "t = 11; n = (t-3)/2",
+              "result": "t = 11; n = (11-3)/2",
+              "result_tex": "\\begin{aligned}t = 11\\\\n = \\frac{11-3}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "t = 11; n = (11-3)/2",
+              "result": "Verified: n = 4",
+              "result_tex": "\\text{Verified: }n = 4",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "b": 3,
+            "given": 4
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 3), ('given', 4), ('k', 2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V06",
+          "prompt": "For k = -2, verify this rearrangement by substitution.",
+          "student_math": "u = 5*k+3; k = (u-3)/5",
+          "student_tex": "\\begin{aligned}u = 5k+3\\\\k = \\frac{u-3}{5}\\end{aligned}",
+          "answer": "Verified: k = -2",
+          "final_answer": "Verified: k = -2",
+          "final_tex": "\\text{Verified: }k = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "u = 5*k+3; k = (u-3)/5",
+              "result": "u = 5*(-2)+(3); k = (u-3)/5",
+              "result_tex": "\\begin{aligned}u = 5\\left(-2\\right)+3\\\\k = \\frac{u-3}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "u = 5*(-2)+(3); k = (u-3)/5",
+              "result": "u = -7; k = (u-3)/5",
+              "result_tex": "\\begin{aligned}u = -7\\\\k = \\frac{u-3}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "u = -7; k = (u-3)/5",
+              "result": "u = -7; k = (-7-3)/5",
+              "result_tex": "\\begin{aligned}u = -7\\\\k = \\frac{-7-3}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "u = -7; k = (-7-3)/5",
+              "result": "Verified: k = -2",
+              "result_tex": "\\text{Verified: }k = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "b": 3,
+            "given": -2
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 3), ('given', -2), ('k', 5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V07",
+          "prompt": "For a = -3, verify this rearrangement by substitution.",
+          "student_math": "v = 6*a+7; a = (v-7)/6",
+          "student_tex": "\\begin{aligned}v = 6a+7\\\\a = \\frac{v-7}{6}\\end{aligned}",
+          "answer": "Verified: a = -3",
+          "final_answer": "Verified: a = -3",
+          "final_tex": "\\text{Verified: }a = -3",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "v = 6*a+7; a = (v-7)/6",
+              "result": "v = 6*(-3)+(7); a = (v-7)/6",
+              "result_tex": "\\begin{aligned}v = 6\\left(-3\\right)+7\\\\a = \\frac{v-7}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "v = 6*(-3)+(7); a = (v-7)/6",
+              "result": "v = -11; a = (v-7)/6",
+              "result_tex": "\\begin{aligned}v = -11\\\\a = \\frac{v-7}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "v = -11; a = (v-7)/6",
+              "result": "v = -11; a = (-11-7)/6",
+              "result_tex": "\\begin{aligned}v = -11\\\\a = \\frac{-11-7}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "v = -11; a = (-11-7)/6",
+              "result": "Verified: a = -3",
+              "result_tex": "\\text{Verified: }a = -3",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 6,
+            "b": 7,
+            "given": -3
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 7), ('given', -3), ('k', 6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V08",
+          "prompt": "For b = -2, verify this rearrangement by substitution.",
+          "student_math": "c = -4*b+1; b = -(c-1)/4",
+          "student_tex": "\\begin{aligned}c = -4b+1\\\\b = \\frac{-\\left(c-1\\right)}{4}\\end{aligned}",
+          "answer": "Verified: b = -2",
+          "final_answer": "Verified: b = -2",
+          "final_tex": "\\text{Verified: }b = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "c = -4*b+1; b = -(c-1)/4",
+              "result": "c = -4*(-2)+(1); b = -(c-1)/4",
+              "result_tex": "\\begin{aligned}c = -4\\left(-2\\right)+1\\\\b = \\frac{-\\left(c-1\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "c = -4*(-2)+(1); b = -(c-1)/4",
+              "result": "c = 9; b = -(c-1)/4",
+              "result_tex": "\\begin{aligned}c = 9\\\\b = \\frac{-\\left(c-1\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "c = 9; b = -(c-1)/4",
+              "result": "c = 9; b = -(9-1)/4",
+              "result_tex": "\\begin{aligned}c = 9\\\\b = \\frac{-\\left(9-1\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "c = 9; b = -(9-1)/4",
+              "result": "Verified: b = -2",
+              "result_tex": "\\text{Verified: }b = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -4,
+            "b": 1,
+            "given": -2
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 1), ('given', -2), ('k', -4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V09",
+          "prompt": "For x = -2, verify this rearrangement by substitution.",
+          "student_math": "p = -5*x-7; x = -(p+7)/5",
+          "student_tex": "\\begin{aligned}p = -5x-7\\\\x = \\frac{-\\left(p+7\\right)}{5}\\end{aligned}",
+          "answer": "Verified: x = -2",
+          "final_answer": "Verified: x = -2",
+          "final_tex": "\\text{Verified: }x = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "p = -5*x-7; x = -(p+7)/5",
+              "result": "p = -5*(-2)+(-7); x = -(p+7)/5",
+              "result_tex": "\\begin{aligned}p = -5\\left(-2\\right)+\\left(-7\\right)\\\\x = \\frac{-\\left(p+7\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "p = -5*(-2)+(-7); x = -(p+7)/5",
+              "result": "p = 3; x = -(p+7)/5",
+              "result_tex": "\\begin{aligned}p = 3\\\\x = \\frac{-\\left(p+7\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "p = 3; x = -(p+7)/5",
+              "result": "p = 3; x = -(3+7)/5",
+              "result_tex": "\\begin{aligned}p = 3\\\\x = \\frac{-\\left(3+7\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "p = 3; x = -(3+7)/5",
+              "result": "Verified: x = -2",
+              "result_tex": "\\text{Verified: }x = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": -7,
+            "given": -2
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -7), ('given', -2), ('k', -5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V10",
+          "prompt": "For y = -2, verify this rearrangement by substitution.",
+          "student_math": "q = 4*y-3; y = (q+3)/4",
+          "student_tex": "\\begin{aligned}q = 4y-3\\\\y = \\frac{q+3}{4}\\end{aligned}",
+          "answer": "Verified: y = -2",
+          "final_answer": "Verified: y = -2",
+          "final_tex": "\\text{Verified: }y = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "q = 4*y-3; y = (q+3)/4",
+              "result": "q = 4*(-2)+(-3); y = (q+3)/4",
+              "result_tex": "\\begin{aligned}q = 4\\left(-2\\right)+\\left(-3\\right)\\\\y = \\frac{q+3}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "q = 4*(-2)+(-3); y = (q+3)/4",
+              "result": "q = -11; y = (q+3)/4",
+              "result_tex": "\\begin{aligned}q = -11\\\\y = \\frac{q+3}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "q = -11; y = (q+3)/4",
+              "result": "q = -11; y = (-11+3)/4",
+              "result_tex": "\\begin{aligned}q = -11\\\\y = \\frac{-11+3}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "q = -11; y = (-11+3)/4",
+              "result": "Verified: y = -2",
+              "result_tex": "\\text{Verified: }y = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 4,
+            "b": -3,
+            "given": -2
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -3), ('given', -2), ('k', 4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V11",
+          "prompt": "For z = -2, verify this rearrangement by substitution.",
+          "student_math": "r = 6*z+5; z = (r-5)/6",
+          "student_tex": "\\begin{aligned}r = 6z+5\\\\z = \\frac{r-5}{6}\\end{aligned}",
+          "answer": "Verified: z = -2",
+          "final_answer": "Verified: z = -2",
+          "final_tex": "\\text{Verified: }z = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "r = 6*z+5; z = (r-5)/6",
+              "result": "r = 6*(-2)+(5); z = (r-5)/6",
+              "result_tex": "\\begin{aligned}r = 6\\left(-2\\right)+5\\\\z = \\frac{r-5}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "r = 6*(-2)+(5); z = (r-5)/6",
+              "result": "r = -7; z = (r-5)/6",
+              "result_tex": "\\begin{aligned}r = -7\\\\z = \\frac{r-5}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "r = -7; z = (r-5)/6",
+              "result": "r = -7; z = (-7-5)/6",
+              "result_tex": "\\begin{aligned}r = -7\\\\z = \\frac{-7-5}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "r = -7; z = (-7-5)/6",
+              "result": "Verified: z = -2",
+              "result_tex": "\\text{Verified: }z = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 6,
+            "b": 5,
+            "given": -2
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 5), ('given', -2), ('k', 6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V12",
+          "prompt": "For m = 1, verify this rearrangement by substitution.",
+          "student_math": "s = -5*m+7; m = -(s-7)/5",
+          "student_tex": "\\begin{aligned}s = -5m+7\\\\m = \\frac{-\\left(s-7\\right)}{5}\\end{aligned}",
+          "answer": "Verified: m = 1",
+          "final_answer": "Verified: m = 1",
+          "final_tex": "\\text{Verified: }m = 1",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "s = -5*m+7; m = -(s-7)/5",
+              "result": "s = -5*(1)+(7); m = -(s-7)/5",
+              "result_tex": "\\begin{aligned}s = -5+7\\\\m = \\frac{-\\left(s-7\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "s = -5*(1)+(7); m = -(s-7)/5",
+              "result": "s = 2; m = -(s-7)/5",
+              "result_tex": "\\begin{aligned}s = 2\\\\m = \\frac{-\\left(s-7\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "s = 2; m = -(s-7)/5",
+              "result": "s = 2; m = -(2-7)/5",
+              "result_tex": "\\begin{aligned}s = 2\\\\m = \\frac{-\\left(2-7\\right)}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "s = 2; m = -(2-7)/5",
+              "result": "Verified: m = 1",
+              "result_tex": "\\text{Verified: }m = 1",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": 7,
+            "given": 1
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 7), ('given', 1), ('k', -5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V13",
+          "prompt": "For n = 4, verify this rearrangement by substitution.",
+          "student_math": "t = -2*n+3; n = -(t-3)/2",
+          "student_tex": "\\begin{aligned}t = -2n+3\\\\n = \\frac{-\\left(t-3\\right)}{2}\\end{aligned}",
+          "answer": "Verified: n = 4",
+          "final_answer": "Verified: n = 4",
+          "final_tex": "\\text{Verified: }n = 4",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "t = -2*n+3; n = -(t-3)/2",
+              "result": "t = -2*(4)+(3); n = -(t-3)/2",
+              "result_tex": "\\begin{aligned}t = -2\\cdot 4+3\\\\n = \\frac{-\\left(t-3\\right)}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "t = -2*(4)+(3); n = -(t-3)/2",
+              "result": "t = -5; n = -(t-3)/2",
+              "result_tex": "\\begin{aligned}t = -5\\\\n = \\frac{-\\left(t-3\\right)}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "t = -5; n = -(t-3)/2",
+              "result": "t = -5; n = -(-5-3)/2",
+              "result_tex": "\\begin{aligned}t = -5\\\\n = \\frac{-\\left(-5-3\\right)}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "t = -5; n = -(-5-3)/2",
+              "result": "Verified: n = 4",
+              "result_tex": "\\text{Verified: }n = 4",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -2,
+            "b": 3,
+            "given": 4
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 3), ('given', 4), ('k', -2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V14",
+          "prompt": "For k = 2, verify this rearrangement by substitution.",
+          "student_math": "u = 5*k-4; k = (u+4)/5",
+          "student_tex": "\\begin{aligned}u = 5k-4\\\\k = \\frac{u+4}{5}\\end{aligned}",
+          "answer": "Verified: k = 2",
+          "final_answer": "Verified: k = 2",
+          "final_tex": "\\text{Verified: }k = 2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "u = 5*k-4; k = (u+4)/5",
+              "result": "u = 5*(2)+(-4); k = (u+4)/5",
+              "result_tex": "\\begin{aligned}u = 5\\cdot 2+\\left(-4\\right)\\\\k = \\frac{u+4}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "u = 5*(2)+(-4); k = (u+4)/5",
+              "result": "u = 6; k = (u+4)/5",
+              "result_tex": "\\begin{aligned}u = 6\\\\k = \\frac{u+4}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "u = 6; k = (u+4)/5",
+              "result": "u = 6; k = (6+4)/5",
+              "result_tex": "\\begin{aligned}u = 6\\\\k = \\frac{6+4}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "u = 6; k = (6+4)/5",
+              "result": "Verified: k = 2",
+              "result_tex": "\\text{Verified: }k = 2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "b": -4,
+            "given": 2
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -4), ('given', 2), ('k', 5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V15",
+          "prompt": "For a = 1, verify this rearrangement by substitution.",
+          "student_math": "v = 6*a+5; a = (v-5)/6",
+          "student_tex": "\\begin{aligned}v = 6a+5\\\\a = \\frac{v-5}{6}\\end{aligned}",
+          "answer": "Verified: a = 1",
+          "final_answer": "Verified: a = 1",
+          "final_tex": "\\text{Verified: }a = 1",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "v = 6*a+5; a = (v-5)/6",
+              "result": "v = 6*(1)+(5); a = (v-5)/6",
+              "result_tex": "\\begin{aligned}v = 6+5\\\\a = \\frac{v-5}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "v = 6*(1)+(5); a = (v-5)/6",
+              "result": "v = 11; a = (v-5)/6",
+              "result_tex": "\\begin{aligned}v = 11\\\\a = \\frac{v-5}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "v = 11; a = (v-5)/6",
+              "result": "v = 11; a = (11-5)/6",
+              "result_tex": "\\begin{aligned}v = 11\\\\a = \\frac{11-5}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "v = 11; a = (11-5)/6",
+              "result": "Verified: a = 1",
+              "result_tex": "\\text{Verified: }a = 1",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 6,
+            "b": 5,
+            "given": 1
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 5), ('given', 1), ('k', 6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V16",
+          "prompt": "For b = 3, verify this rearrangement by substitution.",
+          "student_math": "c = -6*b-4; b = -(c+4)/6",
+          "student_tex": "\\begin{aligned}c = -6b-4\\\\b = \\frac{-\\left(c+4\\right)}{6}\\end{aligned}",
+          "answer": "Verified: b = 3",
+          "final_answer": "Verified: b = 3",
+          "final_tex": "\\text{Verified: }b = 3",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "c = -6*b-4; b = -(c+4)/6",
+              "result": "c = -6*(3)+(-4); b = -(c+4)/6",
+              "result_tex": "\\begin{aligned}c = -6\\cdot 3+\\left(-4\\right)\\\\b = \\frac{-\\left(c+4\\right)}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "c = -6*(3)+(-4); b = -(c+4)/6",
+              "result": "c = -22; b = -(c+4)/6",
+              "result_tex": "\\begin{aligned}c = -22\\\\b = \\frac{-\\left(c+4\\right)}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "c = -22; b = -(c+4)/6",
+              "result": "c = -22; b = -(-22+4)/6",
+              "result_tex": "\\begin{aligned}c = -22\\\\b = \\frac{-\\left(-22+4\\right)}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "c = -22; b = -(-22+4)/6",
+              "result": "Verified: b = 3",
+              "result_tex": "\\text{Verified: }b = 3",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "b": -4,
+            "given": 3
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -4), ('given', 3), ('k', -6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V17",
+          "prompt": "For x = 3, verify this rearrangement by substitution.",
+          "student_math": "p = 2*x-6; x = (p+6)/2",
+          "student_tex": "\\begin{aligned}p = 2x-6\\\\x = \\frac{p+6}{2}\\end{aligned}",
+          "answer": "Verified: x = 3",
+          "final_answer": "Verified: x = 3",
+          "final_tex": "\\text{Verified: }x = 3",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "p = 2*x-6; x = (p+6)/2",
+              "result": "p = 2*(3)+(-6); x = (p+6)/2",
+              "result_tex": "\\begin{aligned}p = 2\\cdot 3+\\left(-6\\right)\\\\x = \\frac{p+6}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "p = 2*(3)+(-6); x = (p+6)/2",
+              "result": "p = 0; x = (p+6)/2",
+              "result_tex": "\\begin{aligned}p = 0\\\\x = \\frac{p+6}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "p = 0; x = (p+6)/2",
+              "result": "p = 0; x = (0+6)/2",
+              "result_tex": "\\begin{aligned}p = 0\\\\x = \\frac{0+6}{2}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "p = 0; x = (0+6)/2",
+              "result": "Verified: x = 3",
+              "result_tex": "\\text{Verified: }x = 3",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "b": -6,
+            "given": 3
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -6), ('given', 3), ('k', 2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V18",
+          "prompt": "For y = -2, verify this rearrangement by substitution.",
+          "student_math": "q = 5*y+6; y = (q-6)/5",
+          "student_tex": "\\begin{aligned}q = 5y+6\\\\y = \\frac{q-6}{5}\\end{aligned}",
+          "answer": "Verified: y = -2",
+          "final_answer": "Verified: y = -2",
+          "final_tex": "\\text{Verified: }y = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "q = 5*y+6; y = (q-6)/5",
+              "result": "q = 5*(-2)+(6); y = (q-6)/5",
+              "result_tex": "\\begin{aligned}q = 5\\left(-2\\right)+6\\\\y = \\frac{q-6}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "q = 5*(-2)+(6); y = (q-6)/5",
+              "result": "q = -4; y = (q-6)/5",
+              "result_tex": "\\begin{aligned}q = -4\\\\y = \\frac{q-6}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "q = -4; y = (q-6)/5",
+              "result": "q = -4; y = (-4-6)/5",
+              "result_tex": "\\begin{aligned}q = -4\\\\y = \\frac{-4-6}{5}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "q = -4; y = (-4-6)/5",
+              "result": "Verified: y = -2",
+              "result_tex": "\\text{Verified: }y = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "b": 6,
+            "given": -2
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 6), ('given', -2), ('k', 5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V19",
+          "prompt": "For z = 4, verify this rearrangement by substitution.",
+          "student_math": "r = -6*z+2; z = -(r-2)/6",
+          "student_tex": "\\begin{aligned}r = -6z+2\\\\z = \\frac{-\\left(r-2\\right)}{6}\\end{aligned}",
+          "answer": "Verified: z = 4",
+          "final_answer": "Verified: z = 4",
+          "final_tex": "\\text{Verified: }z = 4",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "r = -6*z+2; z = -(r-2)/6",
+              "result": "r = -6*(4)+(2); z = -(r-2)/6",
+              "result_tex": "\\begin{aligned}r = -6\\cdot 4+2\\\\z = \\frac{-\\left(r-2\\right)}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "r = -6*(4)+(2); z = -(r-2)/6",
+              "result": "r = -22; z = -(r-2)/6",
+              "result_tex": "\\begin{aligned}r = -22\\\\z = \\frac{-\\left(r-2\\right)}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "r = -22; z = -(r-2)/6",
+              "result": "r = -22; z = -(-22-2)/6",
+              "result_tex": "\\begin{aligned}r = -22\\\\z = \\frac{-\\left(-22-2\\right)}{6}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "r = -22; z = -(-22-2)/6",
+              "result": "Verified: z = 4",
+              "result_tex": "\\text{Verified: }z = 4",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "b": 2,
+            "given": 4
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 2), ('given', 4), ('k', -6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V20",
+          "prompt": "For m = 4, verify this rearrangement by substitution.",
+          "student_math": "s = -3*m+5; m = -(s-5)/3",
+          "student_tex": "\\begin{aligned}s = -3m+5\\\\m = \\frac{-\\left(s-5\\right)}{3}\\end{aligned}",
+          "answer": "Verified: m = 4",
+          "final_answer": "Verified: m = 4",
+          "final_tex": "\\text{Verified: }m = 4",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "s = -3*m+5; m = -(s-5)/3",
+              "result": "s = -3*(4)+(5); m = -(s-5)/3",
+              "result_tex": "\\begin{aligned}s = -3\\cdot 4+5\\\\m = \\frac{-\\left(s-5\\right)}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "s = -3*(4)+(5); m = -(s-5)/3",
+              "result": "s = -7; m = -(s-5)/3",
+              "result_tex": "\\begin{aligned}s = -7\\\\m = \\frac{-\\left(s-5\\right)}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "s = -7; m = -(s-5)/3",
+              "result": "s = -7; m = -(-7-5)/3",
+              "result_tex": "\\begin{aligned}s = -7\\\\m = \\frac{-\\left(-7-5\\right)}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "s = -7; m = -(-7-5)/3",
+              "result": "Verified: m = 4",
+              "result_tex": "\\text{Verified: }m = 4",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -3,
+            "b": 5,
+            "given": 4
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 5), ('given', 4), ('k', -3)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V21",
+          "prompt": "For n = -4, verify this rearrangement by substitution.",
+          "student_math": "t = 3*n+5; n = (t-5)/3",
+          "student_tex": "\\begin{aligned}t = 3n+5\\\\n = \\frac{t-5}{3}\\end{aligned}",
+          "answer": "Verified: n = -4",
+          "final_answer": "Verified: n = -4",
+          "final_tex": "\\text{Verified: }n = -4",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "t = 3*n+5; n = (t-5)/3",
+              "result": "t = 3*(-4)+(5); n = (t-5)/3",
+              "result_tex": "\\begin{aligned}t = 3\\left(-4\\right)+5\\\\n = \\frac{t-5}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "t = 3*(-4)+(5); n = (t-5)/3",
+              "result": "t = -7; n = (t-5)/3",
+              "result_tex": "\\begin{aligned}t = -7\\\\n = \\frac{t-5}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "t = -7; n = (t-5)/3",
+              "result": "t = -7; n = (-7-5)/3",
+              "result_tex": "\\begin{aligned}t = -7\\\\n = \\frac{-7-5}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "t = -7; n = (-7-5)/3",
+              "result": "Verified: n = -4",
+              "result_tex": "\\text{Verified: }n = -4",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 3,
+            "b": 5,
+            "given": -4
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 5), ('given', -4), ('k', 3)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V22",
+          "prompt": "For k = 3, verify this rearrangement by substitution.",
+          "student_math": "u = -4*k-7; k = -(u+7)/4",
+          "student_tex": "\\begin{aligned}u = -4k-7\\\\k = \\frac{-\\left(u+7\\right)}{4}\\end{aligned}",
+          "answer": "Verified: k = 3",
+          "final_answer": "Verified: k = 3",
+          "final_tex": "\\text{Verified: }k = 3",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "u = -4*k-7; k = -(u+7)/4",
+              "result": "u = -4*(3)+(-7); k = -(u+7)/4",
+              "result_tex": "\\begin{aligned}u = -4\\cdot 3+\\left(-7\\right)\\\\k = \\frac{-\\left(u+7\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "u = -4*(3)+(-7); k = -(u+7)/4",
+              "result": "u = -19; k = -(u+7)/4",
+              "result_tex": "\\begin{aligned}u = -19\\\\k = \\frac{-\\left(u+7\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "u = -19; k = -(u+7)/4",
+              "result": "u = -19; k = -(-19+7)/4",
+              "result_tex": "\\begin{aligned}u = -19\\\\k = \\frac{-\\left(-19+7\\right)}{4}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "u = -19; k = -(-19+7)/4",
+              "result": "Verified: k = 3",
+              "result_tex": "\\text{Verified: }k = 3",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -4,
+            "b": -7,
+            "given": 3
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -7), ('given', 3), ('k', -4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V23",
+          "prompt": "For a = -1, verify this rearrangement by substitution.",
+          "student_math": "v = 3*a-6; a = (v+6)/3",
+          "student_tex": "\\begin{aligned}v = 3a-6\\\\a = \\frac{v+6}{3}\\end{aligned}",
+          "answer": "Verified: a = -1",
+          "final_answer": "Verified: a = -1",
+          "final_tex": "\\text{Verified: }a = -1",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "v = 3*a-6; a = (v+6)/3",
+              "result": "v = 3*(-1)+(-6); a = (v+6)/3",
+              "result_tex": "\\begin{aligned}v = 3\\left(-1\\right)+\\left(-6\\right)\\\\a = \\frac{v+6}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "v = 3*(-1)+(-6); a = (v+6)/3",
+              "result": "v = -9; a = (v+6)/3",
+              "result_tex": "\\begin{aligned}v = -9\\\\a = \\frac{v+6}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "v = -9; a = (v+6)/3",
+              "result": "v = -9; a = (-9+6)/3",
+              "result_tex": "\\begin{aligned}v = -9\\\\a = \\frac{-9+6}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "v = -9; a = (-9+6)/3",
+              "result": "Verified: a = -1",
+              "result_tex": "\\text{Verified: }a = -1",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 3,
+            "b": -6,
+            "given": -1
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', -6), ('given', -1), ('k', 3)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L1-F04-V24",
+          "prompt": "For b = -2, verify this rearrangement by substitution.",
+          "student_math": "c = 3*b+7; b = (c-7)/3",
+          "student_tex": "\\begin{aligned}c = 3b+7\\\\b = \\frac{c-7}{3}\\end{aligned}",
+          "answer": "Verified: b = -2",
+          "final_answer": "Verified: b = -2",
+          "final_tex": "\\text{Verified: }b = -2",
+          "steps": [
+            {
+              "instruction": "Substitute the supplied value into the original formula.",
+              "current": "c = 3*b+7; b = (c-7)/3",
+              "result": "c = 3*(-2)+(7); b = (c-7)/3",
+              "result_tex": "\\begin{aligned}c = 3\\left(-2\\right)+7\\\\b = \\frac{c-7}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the original formula to find the corresponding output.",
+              "current": "c = 3*(-2)+(7); b = (c-7)/3",
+              "result": "c = 1; b = (c-7)/3",
+              "result_tex": "\\begin{aligned}c = 1\\\\b = \\frac{c-7}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Substitute that output into the proposed rearrangement.",
+              "current": "c = 1; b = (c-7)/3",
+              "result": "c = 1; b = (1-7)/3",
+              "result_tex": "\\begin{aligned}c = 1\\\\b = \\frac{1-7}{3}\\end{aligned}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the quotient and compare it with the supplied starting value.",
+              "current": "c = 1; b = (1-7)/3",
+              "result": "Verified: b = -2",
+              "result_tex": "\\text{Verified: }b = -2",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 3,
+            "b": 7,
+            "given": -2
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l1_verify_substitution', (('b', 7), ('given', -2), ('k', 3)))"
+        }
+      ],
+      "worked_reviews": {}
+    },
+    {
+      "id": "S27-CH03-LG34-L2-F03",
+      "name": "Factor a Repeated Target Variable",
+      "source_learning_goal": "3.4",
+      "spring_learning_goal": "3.4",
+      "original_level": "level_2",
+      "teacher_level": "level_2",
+      "kind": "lg34_l2_factor_repeated",
+      "category": "core",
+      "status": "REJECTED",
+      "assessment_eligible": false,
+      "approved_variant_ids": [],
+      "teacher_comments": "",
+      "pending_request": {
+        "decision": "reject",
+        "comment": "",
+        "source_variant_id": "S27-CH03-LG34-L2-F03-V03"
+      },
+      "source_evidence_family": "Factor a Repeated Target Variable",
+      "purpose": "Teacher review: isolate, verify, or diagnose a literal-equation rearrangement per approved assessment evidence.",
+      "layout": {
+        "cell_width_in": 4.0,
+        "page1_cell_height_in": 4.8472,
+        "page2_cell_height_in": 5.0694,
+        "graph_side_in": 2.749,
+        "css_profile": "spring-qc-revision-08"
+      },
+      "target_variant_count": 24,
+      "variants": [
+        {
+          "id": "S27-CH03-LG34-L2-F03-V01",
+          "prompt": "Factor the repeated x-terms, then isolate x.",
+          "student_math": "p = -3*x-6*x+4",
+          "student_tex": "p = -3x-6x+4",
+          "answer": "x = -(p-4)/9",
+          "final_answer": "x = -(p-4)/9",
+          "final_tex": "x = \\frac{-\\left(p-4\\right)}{9}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "p = -3*x-6*x+4",
+              "result": "p-(4) = -3*x-6*x",
+              "result_tex": "p-4 = -3x-6x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "p-(4) = -3*x-6*x",
+              "result": "p-(4) = (-3+(-6))*x",
+              "result_tex": "p-4 = \\left(-3+\\left(-6\\right)\\right)\\cdot x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "p-(4) = (-3+(-6))*x",
+              "result": "p-(4) = -9*x",
+              "result_tex": "p-4 = -9x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "p-(4) = -9*x",
+              "result": "(p-(4))/(-9) = (-9*x)/(-9)",
+              "result_tex": "\\frac{p-4}{-9} = \\frac{-9x}{-9}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(p-(4))/(-9) = (-9*x)/(-9)",
+              "result": "x = -(p-4)/9",
+              "result_tex": "x = \\frac{-\\left(p-4\\right)}{9}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -3,
+            "a": -6,
+            "b": 4
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -6), ('b', 4), ('k', -3)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V02",
+          "prompt": "Factor the repeated y-terms, then isolate y.",
+          "student_math": "q = 3*y-6*y-7",
+          "student_tex": "q = 3y-6y-7",
+          "answer": "y = -(q+7)/3",
+          "final_answer": "y = -(q+7)/3",
+          "final_tex": "y = \\frac{-\\left(q+7\\right)}{3}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "q = 3*y-6*y-7",
+              "result": "q-(-7) = 3*y-6*y",
+              "result_tex": "q-\\left(-7\\right) = 3y-6y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "q-(-7) = 3*y-6*y",
+              "result": "q-(-7) = (3+(-6))*y",
+              "result_tex": "q-\\left(-7\\right) = \\left(3+\\left(-6\\right)\\right)\\cdot y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "q-(-7) = (3+(-6))*y",
+              "result": "q-(-7) = -3*y",
+              "result_tex": "q-\\left(-7\\right) = -3y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "q-(-7) = -3*y",
+              "result": "(q-(-7))/(-3) = (-3*y)/(-3)",
+              "result_tex": "\\frac{q-\\left(-7\\right)}{-3} = \\frac{-3y}{-3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(q-(-7))/(-3) = (-3*y)/(-3)",
+              "result": "y = -(q+7)/3",
+              "result_tex": "y = \\frac{-\\left(q+7\\right)}{3}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 3,
+            "a": -6,
+            "b": -7
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -6), ('b', -7), ('k', 3)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V03",
+          "prompt": "Factor the repeated z-terms, then isolate z.",
+          "student_math": "r = 2*z-4*z+1",
+          "student_tex": "r = 2z-4z+1",
+          "answer": "z = -(r-1)/2",
+          "final_answer": "z = -(r-1)/2",
+          "final_tex": "z = \\frac{-\\left(r-1\\right)}{2}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "r = 2*z-4*z+1",
+              "result": "r-(1) = 2*z-4*z",
+              "result_tex": "r-1 = 2z-4z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "r-(1) = 2*z-4*z",
+              "result": "r-(1) = (2+(-4))*z",
+              "result_tex": "r-1 = \\left(2+\\left(-4\\right)\\right)\\cdot z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "r-(1) = (2+(-4))*z",
+              "result": "r-(1) = -2*z",
+              "result_tex": "r-1 = -2z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "r-(1) = -2*z",
+              "result": "(r-(1))/(-2) = (-2*z)/(-2)",
+              "result_tex": "\\frac{r-1}{-2} = \\frac{-2z}{-2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(r-(1))/(-2) = (-2*z)/(-2)",
+              "result": "z = -(r-1)/2",
+              "result_tex": "z = \\frac{-\\left(r-1\\right)}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "a": -4,
+            "b": 1
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -4), ('b', 1), ('k', 2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V04",
+          "prompt": "Factor the repeated m-terms, then isolate m.",
+          "student_math": "s = 4*m-2*m-1",
+          "student_tex": "s = 4m-2m-1",
+          "answer": "m = (s+1)/2",
+          "final_answer": "m = (s+1)/2",
+          "final_tex": "m = \\frac{s+1}{2}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "s = 4*m-2*m-1",
+              "result": "s-(-1) = 4*m-2*m",
+              "result_tex": "s-\\left(-1\\right) = 4m-2m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "s-(-1) = 4*m-2*m",
+              "result": "s-(-1) = (4+(-2))*m",
+              "result_tex": "s-\\left(-1\\right) = \\left(4+\\left(-2\\right)\\right)\\cdot m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "s-(-1) = (4+(-2))*m",
+              "result": "s-(-1) = 2*m",
+              "result_tex": "s-\\left(-1\\right) = 2m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "s-(-1) = 2*m",
+              "result": "(s-(-1))/(2) = (2*m)/(2)",
+              "result_tex": "\\frac{s-\\left(-1\\right)}{2} = \\frac{2m}{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(s-(-1))/(2) = (2*m)/(2)",
+              "result": "m = (s+1)/2",
+              "result_tex": "m = \\frac{s+1}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 4,
+            "a": -2,
+            "b": -1
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -2), ('b', -1), ('k', 4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V05",
+          "prompt": "Factor the repeated n-terms, then isolate n.",
+          "student_math": "t = -4*n+2*n-8",
+          "student_tex": "t = -4n+2n-8",
+          "answer": "n = -(t+8)/2",
+          "final_answer": "n = -(t+8)/2",
+          "final_tex": "n = \\frac{-\\left(t+8\\right)}{2}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "t = -4*n+2*n-8",
+              "result": "t-(-8) = -4*n+2*n",
+              "result_tex": "t-\\left(-8\\right) = -4n+2n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "t-(-8) = -4*n+2*n",
+              "result": "t-(-8) = (-4+(2))*n",
+              "result_tex": "t-\\left(-8\\right) = \\left(-4+2\\right)\\cdot n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "t-(-8) = (-4+(2))*n",
+              "result": "t-(-8) = -2*n",
+              "result_tex": "t-\\left(-8\\right) = -2n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "t-(-8) = -2*n",
+              "result": "(t-(-8))/(-2) = (-2*n)/(-2)",
+              "result_tex": "\\frac{t-\\left(-8\\right)}{-2} = \\frac{-2n}{-2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(t-(-8))/(-2) = (-2*n)/(-2)",
+              "result": "n = -(t+8)/2",
+              "result_tex": "n = \\frac{-\\left(t+8\\right)}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -4,
+            "a": 2,
+            "b": -8
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 2), ('b', -8), ('k', -4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V06",
+          "prompt": "Factor the repeated k-terms, then isolate k.",
+          "student_math": "u = -3*k-2*k-1",
+          "student_tex": "u = -3k-2k-1",
+          "answer": "k = -(u+1)/5",
+          "final_answer": "k = -(u+1)/5",
+          "final_tex": "k = \\frac{-\\left(u+1\\right)}{5}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "u = -3*k-2*k-1",
+              "result": "u-(-1) = -3*k-2*k",
+              "result_tex": "u-\\left(-1\\right) = -3k-2k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "u-(-1) = -3*k-2*k",
+              "result": "u-(-1) = (-3+(-2))*k",
+              "result_tex": "u-\\left(-1\\right) = \\left(-3+\\left(-2\\right)\\right)\\cdot k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "u-(-1) = (-3+(-2))*k",
+              "result": "u-(-1) = -5*k",
+              "result_tex": "u-\\left(-1\\right) = -5k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "u-(-1) = -5*k",
+              "result": "(u-(-1))/(-5) = (-5*k)/(-5)",
+              "result_tex": "\\frac{u-\\left(-1\\right)}{-5} = \\frac{-5k}{-5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(u-(-1))/(-5) = (-5*k)/(-5)",
+              "result": "k = -(u+1)/5",
+              "result_tex": "k = \\frac{-\\left(u+1\\right)}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -3,
+            "a": -2,
+            "b": -1
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -2), ('b', -1), ('k', -3)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V07",
+          "prompt": "Factor the repeated a-terms, then isolate a.",
+          "student_math": "v = 2*a+4*a-6",
+          "student_tex": "v = 2a+4a-6",
+          "answer": "a = (v+6)/6",
+          "final_answer": "a = (v+6)/6",
+          "final_tex": "a = \\frac{v+6}{6}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "v = 2*a+4*a-6",
+              "result": "v-(-6) = 2*a+4*a",
+              "result_tex": "v-\\left(-6\\right) = 2a+4a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "v-(-6) = 2*a+4*a",
+              "result": "v-(-6) = (2+(4))*a",
+              "result_tex": "v-\\left(-6\\right) = \\left(2+4\\right)\\cdot a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "v-(-6) = (2+(4))*a",
+              "result": "v-(-6) = 6*a",
+              "result_tex": "v-\\left(-6\\right) = 6a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "v-(-6) = 6*a",
+              "result": "(v-(-6))/(6) = (6*a)/(6)",
+              "result_tex": "\\frac{v-\\left(-6\\right)}{6} = \\frac{6a}{6}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(v-(-6))/(6) = (6*a)/(6)",
+              "result": "a = (v+6)/6",
+              "result_tex": "a = \\frac{v+6}{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "a": 4,
+            "b": -6
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 4), ('b', -6), ('k', 2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V08",
+          "prompt": "Factor the repeated b-terms, then isolate b.",
+          "student_math": "c = 2*b-4*b-7",
+          "student_tex": "c = 2b-4b-7",
+          "answer": "b = -(c+7)/2",
+          "final_answer": "b = -(c+7)/2",
+          "final_tex": "b = \\frac{-\\left(c+7\\right)}{2}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "c = 2*b-4*b-7",
+              "result": "c-(-7) = 2*b-4*b",
+              "result_tex": "c-\\left(-7\\right) = 2b-4b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "c-(-7) = 2*b-4*b",
+              "result": "c-(-7) = (2+(-4))*b",
+              "result_tex": "c-\\left(-7\\right) = \\left(2+\\left(-4\\right)\\right)\\cdot b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "c-(-7) = (2+(-4))*b",
+              "result": "c-(-7) = -2*b",
+              "result_tex": "c-\\left(-7\\right) = -2b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "c-(-7) = -2*b",
+              "result": "(c-(-7))/(-2) = (-2*b)/(-2)",
+              "result_tex": "\\frac{c-\\left(-7\\right)}{-2} = \\frac{-2b}{-2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(c-(-7))/(-2) = (-2*b)/(-2)",
+              "result": "b = -(c+7)/2",
+              "result_tex": "b = \\frac{-\\left(c+7\\right)}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "a": -4,
+            "b": -7
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -4), ('b', -7), ('k', 2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V09",
+          "prompt": "Factor the repeated x-terms, then isolate x.",
+          "student_math": "p = -5*x-4*x+6",
+          "student_tex": "p = -5x-4x+6",
+          "answer": "x = -(p-6)/9",
+          "final_answer": "x = -(p-6)/9",
+          "final_tex": "x = \\frac{-\\left(p-6\\right)}{9}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "p = -5*x-4*x+6",
+              "result": "p-(6) = -5*x-4*x",
+              "result_tex": "p-6 = -5x-4x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "p-(6) = -5*x-4*x",
+              "result": "p-(6) = (-5+(-4))*x",
+              "result_tex": "p-6 = \\left(-5+\\left(-4\\right)\\right)\\cdot x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "p-(6) = (-5+(-4))*x",
+              "result": "p-(6) = -9*x",
+              "result_tex": "p-6 = -9x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "p-(6) = -9*x",
+              "result": "(p-(6))/(-9) = (-9*x)/(-9)",
+              "result_tex": "\\frac{p-6}{-9} = \\frac{-9x}{-9}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(p-(6))/(-9) = (-9*x)/(-9)",
+              "result": "x = -(p-6)/9",
+              "result_tex": "x = \\frac{-\\left(p-6\\right)}{9}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "a": -4,
+            "b": 6
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -4), ('b', 6), ('k', -5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V10",
+          "prompt": "Factor the repeated y-terms, then isolate y.",
+          "student_math": "q = -4*y-5*y-1",
+          "student_tex": "q = -4y-5y-1",
+          "answer": "y = -(q+1)/9",
+          "final_answer": "y = -(q+1)/9",
+          "final_tex": "y = \\frac{-\\left(q+1\\right)}{9}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "q = -4*y-5*y-1",
+              "result": "q-(-1) = -4*y-5*y",
+              "result_tex": "q-\\left(-1\\right) = -4y-5y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "q-(-1) = -4*y-5*y",
+              "result": "q-(-1) = (-4+(-5))*y",
+              "result_tex": "q-\\left(-1\\right) = \\left(-4+\\left(-5\\right)\\right)\\cdot y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "q-(-1) = (-4+(-5))*y",
+              "result": "q-(-1) = -9*y",
+              "result_tex": "q-\\left(-1\\right) = -9y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "q-(-1) = -9*y",
+              "result": "(q-(-1))/(-9) = (-9*y)/(-9)",
+              "result_tex": "\\frac{q-\\left(-1\\right)}{-9} = \\frac{-9y}{-9}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(q-(-1))/(-9) = (-9*y)/(-9)",
+              "result": "y = -(q+1)/9",
+              "result_tex": "y = \\frac{-\\left(q+1\\right)}{9}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -4,
+            "a": -5,
+            "b": -1
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -5), ('b', -1), ('k', -4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V11",
+          "prompt": "Factor the repeated z-terms, then isolate z.",
+          "student_math": "r = 2*z+5*z+6",
+          "student_tex": "r = 2z+5z+6",
+          "answer": "z = (r-6)/7",
+          "final_answer": "z = (r-6)/7",
+          "final_tex": "z = \\frac{r-6}{7}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "r = 2*z+5*z+6",
+              "result": "r-(6) = 2*z+5*z",
+              "result_tex": "r-6 = 2z+5z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "r-(6) = 2*z+5*z",
+              "result": "r-(6) = (2+(5))*z",
+              "result_tex": "r-6 = \\left(2+5\\right)\\cdot z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "r-(6) = (2+(5))*z",
+              "result": "r-(6) = 7*z",
+              "result_tex": "r-6 = 7z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "r-(6) = 7*z",
+              "result": "(r-(6))/(7) = (7*z)/(7)",
+              "result_tex": "\\frac{r-6}{7} = \\frac{7z}{7}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(r-(6))/(7) = (7*z)/(7)",
+              "result": "z = (r-6)/7",
+              "result_tex": "z = \\frac{r-6}{7}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "a": 5,
+            "b": 6
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 5), ('b', 6), ('k', 2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V12",
+          "prompt": "Factor the repeated m-terms, then isolate m.",
+          "student_math": "s = 5*m+4*m+2",
+          "student_tex": "s = 5m+4m+2",
+          "answer": "m = (s-2)/9",
+          "final_answer": "m = (s-2)/9",
+          "final_tex": "m = \\frac{s-2}{9}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "s = 5*m+4*m+2",
+              "result": "s-(2) = 5*m+4*m",
+              "result_tex": "s-2 = 5m+4m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "s-(2) = 5*m+4*m",
+              "result": "s-(2) = (5+(4))*m",
+              "result_tex": "s-2 = \\left(5+4\\right)\\cdot m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "s-(2) = (5+(4))*m",
+              "result": "s-(2) = 9*m",
+              "result_tex": "s-2 = 9m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "s-(2) = 9*m",
+              "result": "(s-(2))/(9) = (9*m)/(9)",
+              "result_tex": "\\frac{s-2}{9} = \\frac{9m}{9}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(s-(2))/(9) = (9*m)/(9)",
+              "result": "m = (s-2)/9",
+              "result_tex": "m = \\frac{s-2}{9}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "a": 4,
+            "b": 2
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 4), ('b', 2), ('k', 5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V13",
+          "prompt": "Factor the repeated n-terms, then isolate n.",
+          "student_math": "t = -6*n-2*n-3",
+          "student_tex": "t = -6n-2n-3",
+          "answer": "n = -(t+3)/8",
+          "final_answer": "n = -(t+3)/8",
+          "final_tex": "n = \\frac{-\\left(t+3\\right)}{8}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "t = -6*n-2*n-3",
+              "result": "t-(-3) = -6*n-2*n",
+              "result_tex": "t-\\left(-3\\right) = -6n-2n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "t-(-3) = -6*n-2*n",
+              "result": "t-(-3) = (-6+(-2))*n",
+              "result_tex": "t-\\left(-3\\right) = \\left(-6+\\left(-2\\right)\\right)\\cdot n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "t-(-3) = (-6+(-2))*n",
+              "result": "t-(-3) = -8*n",
+              "result_tex": "t-\\left(-3\\right) = -8n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "t-(-3) = -8*n",
+              "result": "(t-(-3))/(-8) = (-8*n)/(-8)",
+              "result_tex": "\\frac{t-\\left(-3\\right)}{-8} = \\frac{-8n}{-8}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(t-(-3))/(-8) = (-8*n)/(-8)",
+              "result": "n = -(t+3)/8",
+              "result_tex": "n = \\frac{-\\left(t+3\\right)}{8}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "a": -2,
+            "b": -3
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -2), ('b', -3), ('k', -6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V14",
+          "prompt": "Factor the repeated k-terms, then isolate k.",
+          "student_math": "u = 5*k-2*k+6",
+          "student_tex": "u = 5k-2k+6",
+          "answer": "k = (u-6)/3",
+          "final_answer": "k = (u-6)/3",
+          "final_tex": "k = \\frac{u-6}{3}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "u = 5*k-2*k+6",
+              "result": "u-(6) = 5*k-2*k",
+              "result_tex": "u-6 = 5k-2k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "u-(6) = 5*k-2*k",
+              "result": "u-(6) = (5+(-2))*k",
+              "result_tex": "u-6 = \\left(5+\\left(-2\\right)\\right)\\cdot k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "u-(6) = (5+(-2))*k",
+              "result": "u-(6) = 3*k",
+              "result_tex": "u-6 = 3k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "u-(6) = 3*k",
+              "result": "(u-(6))/(3) = (3*k)/(3)",
+              "result_tex": "\\frac{u-6}{3} = \\frac{3k}{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(u-(6))/(3) = (3*k)/(3)",
+              "result": "k = (u-6)/3",
+              "result_tex": "k = \\frac{u-6}{3}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "a": -2,
+            "b": 6
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -2), ('b', 6), ('k', 5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V15",
+          "prompt": "Factor the repeated a-terms, then isolate a.",
+          "student_math": "v = -3*a-6*a+1",
+          "student_tex": "v = -3a-6a+1",
+          "answer": "a = -(v-1)/9",
+          "final_answer": "a = -(v-1)/9",
+          "final_tex": "a = \\frac{-\\left(v-1\\right)}{9}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "v = -3*a-6*a+1",
+              "result": "v-(1) = -3*a-6*a",
+              "result_tex": "v-1 = -3a-6a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "v-(1) = -3*a-6*a",
+              "result": "v-(1) = (-3+(-6))*a",
+              "result_tex": "v-1 = \\left(-3+\\left(-6\\right)\\right)\\cdot a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "v-(1) = (-3+(-6))*a",
+              "result": "v-(1) = -9*a",
+              "result_tex": "v-1 = -9a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "v-(1) = -9*a",
+              "result": "(v-(1))/(-9) = (-9*a)/(-9)",
+              "result_tex": "\\frac{v-1}{-9} = \\frac{-9a}{-9}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(v-(1))/(-9) = (-9*a)/(-9)",
+              "result": "a = -(v-1)/9",
+              "result_tex": "a = \\frac{-\\left(v-1\\right)}{9}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -3,
+            "a": -6,
+            "b": 1
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -6), ('b', 1), ('k', -3)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V16",
+          "prompt": "Factor the repeated b-terms, then isolate b.",
+          "student_math": "c = -6*b+2*b+1",
+          "student_tex": "c = -6b+2b+1",
+          "answer": "b = -(c-1)/4",
+          "final_answer": "b = -(c-1)/4",
+          "final_tex": "b = \\frac{-\\left(c-1\\right)}{4}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "c = -6*b+2*b+1",
+              "result": "c-(1) = -6*b+2*b",
+              "result_tex": "c-1 = -6b+2b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "c-(1) = -6*b+2*b",
+              "result": "c-(1) = (-6+(2))*b",
+              "result_tex": "c-1 = \\left(-6+2\\right)\\cdot b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "c-(1) = (-6+(2))*b",
+              "result": "c-(1) = -4*b",
+              "result_tex": "c-1 = -4b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "c-(1) = -4*b",
+              "result": "(c-(1))/(-4) = (-4*b)/(-4)",
+              "result_tex": "\\frac{c-1}{-4} = \\frac{-4b}{-4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(c-(1))/(-4) = (-4*b)/(-4)",
+              "result": "b = -(c-1)/4",
+              "result_tex": "b = \\frac{-\\left(c-1\\right)}{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "a": 2,
+            "b": 1
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 2), ('b', 1), ('k', -6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V17",
+          "prompt": "Factor the repeated x-terms, then isolate x.",
+          "student_math": "p = -6*x-3*x-2",
+          "student_tex": "p = -6x-3x-2",
+          "answer": "x = -(p+2)/9",
+          "final_answer": "x = -(p+2)/9",
+          "final_tex": "x = \\frac{-\\left(p+2\\right)}{9}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "p = -6*x-3*x-2",
+              "result": "p-(-2) = -6*x-3*x",
+              "result_tex": "p-\\left(-2\\right) = -6x-3x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "p-(-2) = -6*x-3*x",
+              "result": "p-(-2) = (-6+(-3))*x",
+              "result_tex": "p-\\left(-2\\right) = \\left(-6+\\left(-3\\right)\\right)\\cdot x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "p-(-2) = (-6+(-3))*x",
+              "result": "p-(-2) = -9*x",
+              "result_tex": "p-\\left(-2\\right) = -9x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "p-(-2) = -9*x",
+              "result": "(p-(-2))/(-9) = (-9*x)/(-9)",
+              "result_tex": "\\frac{p-\\left(-2\\right)}{-9} = \\frac{-9x}{-9}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(p-(-2))/(-9) = (-9*x)/(-9)",
+              "result": "x = -(p+2)/9",
+              "result_tex": "x = \\frac{-\\left(p+2\\right)}{9}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "a": -3,
+            "b": -2
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -3), ('b', -2), ('k', -6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V18",
+          "prompt": "Factor the repeated y-terms, then isolate y.",
+          "student_math": "q = -5*y-2*y-1",
+          "student_tex": "q = -5y-2y-1",
+          "answer": "y = -(q+1)/7",
+          "final_answer": "y = -(q+1)/7",
+          "final_tex": "y = \\frac{-\\left(q+1\\right)}{7}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "q = -5*y-2*y-1",
+              "result": "q-(-1) = -5*y-2*y",
+              "result_tex": "q-\\left(-1\\right) = -5y-2y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "q-(-1) = -5*y-2*y",
+              "result": "q-(-1) = (-5+(-2))*y",
+              "result_tex": "q-\\left(-1\\right) = \\left(-5+\\left(-2\\right)\\right)\\cdot y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "q-(-1) = (-5+(-2))*y",
+              "result": "q-(-1) = -7*y",
+              "result_tex": "q-\\left(-1\\right) = -7y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "q-(-1) = -7*y",
+              "result": "(q-(-1))/(-7) = (-7*y)/(-7)",
+              "result_tex": "\\frac{q-\\left(-1\\right)}{-7} = \\frac{-7y}{-7}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(q-(-1))/(-7) = (-7*y)/(-7)",
+              "result": "y = -(q+1)/7",
+              "result_tex": "y = \\frac{-\\left(q+1\\right)}{7}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "a": -2,
+            "b": -1
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -2), ('b', -1), ('k', -5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V19",
+          "prompt": "Factor the repeated z-terms, then isolate z.",
+          "student_math": "r = 4*z+3*z-5",
+          "student_tex": "r = 4z+3z-5",
+          "answer": "z = (r+5)/7",
+          "final_answer": "z = (r+5)/7",
+          "final_tex": "z = \\frac{r+5}{7}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "r = 4*z+3*z-5",
+              "result": "r-(-5) = 4*z+3*z",
+              "result_tex": "r-\\left(-5\\right) = 4z+3z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "r-(-5) = 4*z+3*z",
+              "result": "r-(-5) = (4+(3))*z",
+              "result_tex": "r-\\left(-5\\right) = \\left(4+3\\right)\\cdot z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "r-(-5) = (4+(3))*z",
+              "result": "r-(-5) = 7*z",
+              "result_tex": "r-\\left(-5\\right) = 7z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "r-(-5) = 7*z",
+              "result": "(r-(-5))/(7) = (7*z)/(7)",
+              "result_tex": "\\frac{r-\\left(-5\\right)}{7} = \\frac{7z}{7}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(r-(-5))/(7) = (7*z)/(7)",
+              "result": "z = (r+5)/7",
+              "result_tex": "z = \\frac{r+5}{7}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 4,
+            "a": 3,
+            "b": -5
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 3), ('b', -5), ('k', 4)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V20",
+          "prompt": "Factor the repeated m-terms, then isolate m.",
+          "student_math": "s = -5*m+2*m+7",
+          "student_tex": "s = -5m+2m+7",
+          "answer": "m = -(s-7)/3",
+          "final_answer": "m = -(s-7)/3",
+          "final_tex": "m = \\frac{-\\left(s-7\\right)}{3}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "s = -5*m+2*m+7",
+              "result": "s-(7) = -5*m+2*m",
+              "result_tex": "s-7 = -5m+2m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "s-(7) = -5*m+2*m",
+              "result": "s-(7) = (-5+(2))*m",
+              "result_tex": "s-7 = \\left(-5+2\\right)\\cdot m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "s-(7) = (-5+(2))*m",
+              "result": "s-(7) = -3*m",
+              "result_tex": "s-7 = -3m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "s-(7) = -3*m",
+              "result": "(s-(7))/(-3) = (-3*m)/(-3)",
+              "result_tex": "\\frac{s-7}{-3} = \\frac{-3m}{-3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(s-(7))/(-3) = (-3*m)/(-3)",
+              "result": "m = -(s-7)/3",
+              "result_tex": "m = \\frac{-\\left(s-7\\right)}{3}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "a": 2,
+            "b": 7
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 2), ('b', 7), ('k', -5)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V21",
+          "prompt": "Factor the repeated n-terms, then isolate n.",
+          "student_math": "t = -6*n+4*n+1",
+          "student_tex": "t = -6n+4n+1",
+          "answer": "n = -(t-1)/2",
+          "final_answer": "n = -(t-1)/2",
+          "final_tex": "n = \\frac{-\\left(t-1\\right)}{2}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "t = -6*n+4*n+1",
+              "result": "t-(1) = -6*n+4*n",
+              "result_tex": "t-1 = -6n+4n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "t-(1) = -6*n+4*n",
+              "result": "t-(1) = (-6+(4))*n",
+              "result_tex": "t-1 = \\left(-6+4\\right)\\cdot n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "t-(1) = (-6+(4))*n",
+              "result": "t-(1) = -2*n",
+              "result_tex": "t-1 = -2n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "t-(1) = -2*n",
+              "result": "(t-(1))/(-2) = (-2*n)/(-2)",
+              "result_tex": "\\frac{t-1}{-2} = \\frac{-2n}{-2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(t-(1))/(-2) = (-2*n)/(-2)",
+              "result": "n = -(t-1)/2",
+              "result_tex": "n = \\frac{-\\left(t-1\\right)}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "a": 4,
+            "b": 1
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 4), ('b', 1), ('k', -6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V22",
+          "prompt": "Factor the repeated k-terms, then isolate k.",
+          "student_math": "u = -2*k+6*k+1",
+          "student_tex": "u = -2k+6k+1",
+          "answer": "k = (u-1)/4",
+          "final_answer": "k = (u-1)/4",
+          "final_tex": "k = \\frac{u-1}{4}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "u = -2*k+6*k+1",
+              "result": "u-(1) = -2*k+6*k",
+              "result_tex": "u-1 = -2k+6k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "u-(1) = -2*k+6*k",
+              "result": "u-(1) = (-2+(6))*k",
+              "result_tex": "u-1 = \\left(-2+6\\right)\\cdot k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "u-(1) = (-2+(6))*k",
+              "result": "u-(1) = 4*k",
+              "result_tex": "u-1 = 4k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "u-(1) = 4*k",
+              "result": "(u-(1))/(4) = (4*k)/(4)",
+              "result_tex": "\\frac{u-1}{4} = \\frac{4k}{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(u-(1))/(4) = (4*k)/(4)",
+              "result": "k = (u-1)/4",
+              "result_tex": "k = \\frac{u-1}{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -2,
+            "a": 6,
+            "b": 1
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 6), ('b', 1), ('k', -2)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V23",
+          "prompt": "Factor the repeated a-terms, then isolate a.",
+          "student_math": "v = -6*a-2*a-1",
+          "student_tex": "v = -6a-2a-1",
+          "answer": "a = -(v+1)/8",
+          "final_answer": "a = -(v+1)/8",
+          "final_tex": "a = \\frac{-\\left(v+1\\right)}{8}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "v = -6*a-2*a-1",
+              "result": "v-(-1) = -6*a-2*a",
+              "result_tex": "v-\\left(-1\\right) = -6a-2a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "v-(-1) = -6*a-2*a",
+              "result": "v-(-1) = (-6+(-2))*a",
+              "result_tex": "v-\\left(-1\\right) = \\left(-6+\\left(-2\\right)\\right)\\cdot a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "v-(-1) = (-6+(-2))*a",
+              "result": "v-(-1) = -8*a",
+              "result_tex": "v-\\left(-1\\right) = -8a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "v-(-1) = -8*a",
+              "result": "(v-(-1))/(-8) = (-8*a)/(-8)",
+              "result_tex": "\\frac{v-\\left(-1\\right)}{-8} = \\frac{-8a}{-8}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(v-(-1))/(-8) = (-8*a)/(-8)",
+              "result": "a = -(v+1)/8",
+              "result_tex": "a = \\frac{-\\left(v+1\\right)}{8}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "a": -2,
+            "b": -1
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', -2), ('b', -1), ('k', -6)))"
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F03-V24",
+          "prompt": "Factor the repeated b-terms, then isolate b.",
+          "student_math": "c = 4*b+2*b+6",
+          "student_tex": "c = 4b+2b+6",
+          "answer": "b = (c-6)/6",
+          "final_answer": "b = (c-6)/6",
+          "final_tex": "b = \\frac{c-6}{6}",
+          "steps": [
+            {
+              "instruction": "Subtract the signed constant so both variable terms remain together.",
+              "current": "c = 4*b+2*b+6",
+              "result": "c-(6) = 4*b+2*b",
+              "result_tex": "c-6 = 4b+2b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Factor out the repeated target variable; keep the signed sum visible.",
+              "current": "c-(6) = 4*b+2*b",
+              "result": "c-(6) = (4+(2))*b",
+              "result_tex": "c-6 = \\left(4+2\\right)\\cdot b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Evaluate the signed coefficient sum.",
+              "current": "c-(6) = (4+(2))*b",
+              "result": "c-(6) = 6*b",
+              "result_tex": "c-6 = 6b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the nonzero combined coefficient.",
+              "current": "c-(6) = 6*b",
+              "result": "(c-(6))/(6) = (6*b)/(6)",
+              "result_tex": "\\frac{c-6}{6} = \\frac{6b}{6}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the repeated factor and simplify the signs.",
+              "current": "(c-(6))/(6) = (6*b)/(6)",
+              "result": "b = (c-6)/6",
+              "result_tex": "b = \\frac{c-6}{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 4,
+            "a": 2,
+            "b": 6
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l2_factor_repeated', (('a', 2), ('b', 6), ('k', 4)))"
+        }
+      ],
+      "worked_reviews": {}
+    },
+    {
+      "id": "S27-CH03-LG34-L2-F04",
+      "name": "Identify an Invalid Literal-Equation Rearrangement",
+      "source_learning_goal": "3.4",
+      "spring_learning_goal": "3.4",
+      "original_level": "level_2",
+      "teacher_level": "level_2",
+      "kind": "lg34_l2_invalid_rearrangement",
+      "category": "core",
+      "status": "REJECTED",
+      "assessment_eligible": false,
+      "approved_variant_ids": [],
+      "teacher_comments": "",
+      "pending_request": {
+        "decision": "reject",
+        "comment": "",
+        "source_variant_id": "S27-CH03-LG34-L2-F04-V01"
+      },
+      "source_evidence_family": "Identify an Invalid Literal-Equation Rearrangement",
+      "purpose": "Teacher review: isolate, verify, or diagnose a literal-equation rearrangement per approved assessment evidence.",
+      "layout": {
+        "cell_width_in": 4.0,
+        "page1_cell_height_in": 4.8472,
+        "page2_cell_height_in": 5.0694,
+        "graph_side_in": 2.749,
+        "css_profile": "spring-qc-revision-08"
+      },
+      "target_variant_count": 24,
+      "variants": [
+        {
+          "id": "S27-CH03-LG34-L2-F04-V01",
+          "prompt": "The second line is a proposed rearrangement for x. Identify the error and give the correct formula.",
+          "student_math": "p = 2*x-6; x = p/(2)-(-6)",
+          "student_tex": "\\begin{aligned}p = 2x-6\\\\x = \\frac{p}{2}-\\left(-6\\right)\\end{aligned}",
+          "answer": "Invalid: x = (p+6)/2",
+          "final_answer": "Invalid: x = (p+6)/2",
+          "final_tex": "\\text{Invalid; correct form: }x = \\frac{p+6}{2}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "p = 2*x-6; x = p/(2)-(-6)",
+              "result": "p-(-6) = 2*x",
+              "result_tex": "p-\\left(-6\\right) = 2x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "p-(-6) = 2*x",
+              "result": "(p-(-6))/(2) = (2*x)/(2)",
+              "result_tex": "\\frac{p-\\left(-6\\right)}{2} = \\frac{2x}{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(p-(-6))/(2) = (2*x)/(2)",
+              "result": "Invalid: x = (p+6)/2",
+              "result_tex": "\\text{Invalid; correct form: }x = \\frac{p+6}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "b": -6,
+            "error": 2
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -6), ('error', 2), ('k', 2)))",
+          "answer_explanation": "The proposed step divides only the output term, not the entire difference."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V02",
+          "prompt": "The second line is a proposed rearrangement for y. Identify the error and give the correct formula.",
+          "student_math": "q = 5*y-2; y = (q-2)/5",
+          "student_tex": "\\begin{aligned}q = 5y-2\\\\y = \\frac{q-2}{5}\\end{aligned}",
+          "answer": "Invalid: y = (q+2)/5",
+          "final_answer": "Invalid: y = (q+2)/5",
+          "final_tex": "\\text{Invalid; correct form: }y = \\frac{q+2}{5}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "q = 5*y-2; y = (q-2)/5",
+              "result": "q-(-2) = 5*y",
+              "result_tex": "q-\\left(-2\\right) = 5y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "q-(-2) = 5*y",
+              "result": "(q-(-2))/(5) = (5*y)/(5)",
+              "result_tex": "\\frac{q-\\left(-2\\right)}{5} = \\frac{5y}{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(q-(-2))/(5) = (5*y)/(5)",
+              "result": "Invalid: y = (q+2)/5",
+              "result_tex": "\\text{Invalid; correct form: }y = \\frac{q+2}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "b": -2,
+            "error": 1
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -2), ('error', 1), ('k', 5)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V03",
+          "prompt": "The second line is a proposed rearrangement for z. Identify the error and give the correct formula.",
+          "student_math": "r = 5*z+6; z = r/(5)-(6)",
+          "student_tex": "\\begin{aligned}r = 5z+6\\\\z = \\frac{r}{5}-6\\end{aligned}",
+          "answer": "Invalid: z = (r-6)/5",
+          "final_answer": "Invalid: z = (r-6)/5",
+          "final_tex": "\\text{Invalid; correct form: }z = \\frac{r-6}{5}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "r = 5*z+6; z = r/(5)-(6)",
+              "result": "r-(6) = 5*z",
+              "result_tex": "r-6 = 5z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "r-(6) = 5*z",
+              "result": "(r-(6))/(5) = (5*z)/(5)",
+              "result_tex": "\\frac{r-6}{5} = \\frac{5z}{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(r-(6))/(5) = (5*z)/(5)",
+              "result": "Invalid: z = (r-6)/5",
+              "result_tex": "\\text{Invalid; correct form: }z = \\frac{r-6}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "b": 6,
+            "error": 2
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 6), ('error', 2), ('k', 5)))",
+          "answer_explanation": "The proposed step divides only the output term, not the entire difference."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V04",
+          "prompt": "The second line is a proposed rearrangement for m. Identify the error and give the correct formula.",
+          "student_math": "s = 2*m+1; m = (s+1)/2",
+          "student_tex": "\\begin{aligned}s = 2m+1\\\\m = \\frac{s+1}{2}\\end{aligned}",
+          "answer": "Invalid: m = (s-1)/2",
+          "final_answer": "Invalid: m = (s-1)/2",
+          "final_tex": "\\text{Invalid; correct form: }m = \\frac{s-1}{2}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "s = 2*m+1; m = (s+1)/2",
+              "result": "s-(1) = 2*m",
+              "result_tex": "s-1 = 2m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "s-(1) = 2*m",
+              "result": "(s-(1))/(2) = (2*m)/(2)",
+              "result_tex": "\\frac{s-1}{2} = \\frac{2m}{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(s-(1))/(2) = (2*m)/(2)",
+              "result": "Invalid: m = (s-1)/2",
+              "result_tex": "\\text{Invalid; correct form: }m = \\frac{s-1}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "b": 1,
+            "error": 1
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 1), ('error', 1), ('k', 2)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V05",
+          "prompt": "The second line is a proposed rearrangement for n. Identify the error and give the correct formula.",
+          "student_math": "t = -2*n+5; n = -(t+5)/2",
+          "student_tex": "\\begin{aligned}t = -2n+5\\\\n = \\frac{-\\left(t+5\\right)}{2}\\end{aligned}",
+          "answer": "Invalid: n = -(t-5)/2",
+          "final_answer": "Invalid: n = -(t-5)/2",
+          "final_tex": "\\text{Invalid; correct form: }n = \\frac{-\\left(t-5\\right)}{2}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "t = -2*n+5; n = -(t+5)/2",
+              "result": "t-(5) = -2*n",
+              "result_tex": "t-5 = -2n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "t-(5) = -2*n",
+              "result": "(t-(5))/(-2) = (-2*n)/(-2)",
+              "result_tex": "\\frac{t-5}{-2} = \\frac{-2n}{-2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(t-(5))/(-2) = (-2*n)/(-2)",
+              "result": "Invalid: n = -(t-5)/2",
+              "result_tex": "\\text{Invalid; correct form: }n = \\frac{-\\left(t-5\\right)}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -2,
+            "b": 5,
+            "error": 1
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 5), ('error', 1), ('k', -2)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V06",
+          "prompt": "The second line is a proposed rearrangement for k. Identify the error and give the correct formula.",
+          "student_math": "u = 6*k-7; k = u/(6)-(-7)",
+          "student_tex": "\\begin{aligned}u = 6k-7\\\\k = \\frac{u}{6}-\\left(-7\\right)\\end{aligned}",
+          "answer": "Invalid: k = (u+7)/6",
+          "final_answer": "Invalid: k = (u+7)/6",
+          "final_tex": "\\text{Invalid; correct form: }k = \\frac{u+7}{6}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "u = 6*k-7; k = u/(6)-(-7)",
+              "result": "u-(-7) = 6*k",
+              "result_tex": "u-\\left(-7\\right) = 6k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "u-(-7) = 6*k",
+              "result": "(u-(-7))/(6) = (6*k)/(6)",
+              "result_tex": "\\frac{u-\\left(-7\\right)}{6} = \\frac{6k}{6}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(u-(-7))/(6) = (6*k)/(6)",
+              "result": "Invalid: k = (u+7)/6",
+              "result_tex": "\\text{Invalid; correct form: }k = \\frac{u+7}{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 6,
+            "b": -7,
+            "error": 2
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -7), ('error', 2), ('k', 6)))",
+          "answer_explanation": "The proposed step divides only the output term, not the entire difference."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V07",
+          "prompt": "The second line is a proposed rearrangement for a. Identify the error and give the correct formula.",
+          "student_math": "v = 3*a+6; a = (v-6)*3",
+          "student_tex": "\\begin{aligned}v = 3a+6\\\\a = \\left(v-6\\right)\\cdot 3\\end{aligned}",
+          "answer": "Invalid: a = (v-6)/3",
+          "final_answer": "Invalid: a = (v-6)/3",
+          "final_tex": "\\text{Invalid; correct form: }a = \\frac{v-6}{3}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "v = 3*a+6; a = (v-6)*3",
+              "result": "v-(6) = 3*a",
+              "result_tex": "v-6 = 3a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "v-(6) = 3*a",
+              "result": "(v-(6))/(3) = (3*a)/(3)",
+              "result_tex": "\\frac{v-6}{3} = \\frac{3a}{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(v-(6))/(3) = (3*a)/(3)",
+              "result": "Invalid: a = (v-6)/3",
+              "result_tex": "\\text{Invalid; correct form: }a = \\frac{v-6}{3}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 3,
+            "b": 6,
+            "error": 3
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 6), ('error', 3), ('k', 3)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V08",
+          "prompt": "The second line is a proposed rearrangement for b. Identify the error and give the correct formula.",
+          "student_math": "c = -5*b+7; b = (c-7)*-5",
+          "student_tex": "\\begin{aligned}c = -5b+7\\\\b = \\left(c-7\\right)\\left(-5\\right)\\end{aligned}",
+          "answer": "Invalid: b = -(c-7)/5",
+          "final_answer": "Invalid: b = -(c-7)/5",
+          "final_tex": "\\text{Invalid; correct form: }b = \\frac{-\\left(c-7\\right)}{5}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "c = -5*b+7; b = (c-7)*-5",
+              "result": "c-(7) = -5*b",
+              "result_tex": "c-7 = -5b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "c-(7) = -5*b",
+              "result": "(c-(7))/(-5) = (-5*b)/(-5)",
+              "result_tex": "\\frac{c-7}{-5} = \\frac{-5b}{-5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(c-(7))/(-5) = (-5*b)/(-5)",
+              "result": "Invalid: b = -(c-7)/5",
+              "result_tex": "\\text{Invalid; correct form: }b = \\frac{-\\left(c-7\\right)}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": 7,
+            "error": 3
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 7), ('error', 3), ('k', -5)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V09",
+          "prompt": "The second line is a proposed rearrangement for x. Identify the error and give the correct formula.",
+          "student_math": "p = 6*x+5; x = (p+5)/6",
+          "student_tex": "\\begin{aligned}p = 6x+5\\\\x = \\frac{p+5}{6}\\end{aligned}",
+          "answer": "Invalid: x = (p-5)/6",
+          "final_answer": "Invalid: x = (p-5)/6",
+          "final_tex": "\\text{Invalid; correct form: }x = \\frac{p-5}{6}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "p = 6*x+5; x = (p+5)/6",
+              "result": "p-(5) = 6*x",
+              "result_tex": "p-5 = 6x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "p-(5) = 6*x",
+              "result": "(p-(5))/(6) = (6*x)/(6)",
+              "result_tex": "\\frac{p-5}{6} = \\frac{6x}{6}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(p-(5))/(6) = (6*x)/(6)",
+              "result": "Invalid: x = (p-5)/6",
+              "result_tex": "\\text{Invalid; correct form: }x = \\frac{p-5}{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 6,
+            "b": 5,
+            "error": 1
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 5), ('error', 1), ('k', 6)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V10",
+          "prompt": "The second line is a proposed rearrangement for y. Identify the error and give the correct formula.",
+          "student_math": "q = -6*y-1; y = -(q-1)/6",
+          "student_tex": "\\begin{aligned}q = -6y-1\\\\y = \\frac{-\\left(q-1\\right)}{6}\\end{aligned}",
+          "answer": "Invalid: y = -(q+1)/6",
+          "final_answer": "Invalid: y = -(q+1)/6",
+          "final_tex": "\\text{Invalid; correct form: }y = \\frac{-\\left(q+1\\right)}{6}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "q = -6*y-1; y = -(q-1)/6",
+              "result": "q-(-1) = -6*y",
+              "result_tex": "q-\\left(-1\\right) = -6y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "q-(-1) = -6*y",
+              "result": "(q-(-1))/(-6) = (-6*y)/(-6)",
+              "result_tex": "\\frac{q-\\left(-1\\right)}{-6} = \\frac{-6y}{-6}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(q-(-1))/(-6) = (-6*y)/(-6)",
+              "result": "Invalid: y = -(q+1)/6",
+              "result_tex": "\\text{Invalid; correct form: }y = \\frac{-\\left(q+1\\right)}{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "b": -1,
+            "error": 1
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -1), ('error', 1), ('k', -6)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V11",
+          "prompt": "The second line is a proposed rearrangement for z. Identify the error and give the correct formula.",
+          "student_math": "r = -4*z+3; z = (r-3)*-4",
+          "student_tex": "\\begin{aligned}r = -4z+3\\\\z = \\left(r-3\\right)\\left(-4\\right)\\end{aligned}",
+          "answer": "Invalid: z = -(r-3)/4",
+          "final_answer": "Invalid: z = -(r-3)/4",
+          "final_tex": "\\text{Invalid; correct form: }z = \\frac{-\\left(r-3\\right)}{4}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "r = -4*z+3; z = (r-3)*-4",
+              "result": "r-(3) = -4*z",
+              "result_tex": "r-3 = -4z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "r-(3) = -4*z",
+              "result": "(r-(3))/(-4) = (-4*z)/(-4)",
+              "result_tex": "\\frac{r-3}{-4} = \\frac{-4z}{-4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(r-(3))/(-4) = (-4*z)/(-4)",
+              "result": "Invalid: z = -(r-3)/4",
+              "result_tex": "\\text{Invalid; correct form: }z = \\frac{-\\left(r-3\\right)}{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -4,
+            "b": 3,
+            "error": 3
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 3), ('error', 3), ('k', -4)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V12",
+          "prompt": "The second line is a proposed rearrangement for m. Identify the error and give the correct formula.",
+          "student_math": "s = 2*m-7; m = (s+7)*2",
+          "student_tex": "\\begin{aligned}s = 2m-7\\\\m = \\left(s+7\\right)\\cdot 2\\end{aligned}",
+          "answer": "Invalid: m = (s+7)/2",
+          "final_answer": "Invalid: m = (s+7)/2",
+          "final_tex": "\\text{Invalid; correct form: }m = \\frac{s+7}{2}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "s = 2*m-7; m = (s+7)*2",
+              "result": "s-(-7) = 2*m",
+              "result_tex": "s-\\left(-7\\right) = 2m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "s-(-7) = 2*m",
+              "result": "(s-(-7))/(2) = (2*m)/(2)",
+              "result_tex": "\\frac{s-\\left(-7\\right)}{2} = \\frac{2m}{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(s-(-7))/(2) = (2*m)/(2)",
+              "result": "Invalid: m = (s+7)/2",
+              "result_tex": "\\text{Invalid; correct form: }m = \\frac{s+7}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "b": -7,
+            "error": 3
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -7), ('error', 3), ('k', 2)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V13",
+          "prompt": "The second line is a proposed rearrangement for n. Identify the error and give the correct formula.",
+          "student_math": "t = -3*n-5; n = (t+5)*-3",
+          "student_tex": "\\begin{aligned}t = -3n-5\\\\n = \\left(t+5\\right)\\left(-3\\right)\\end{aligned}",
+          "answer": "Invalid: n = -(t+5)/3",
+          "final_answer": "Invalid: n = -(t+5)/3",
+          "final_tex": "\\text{Invalid; correct form: }n = \\frac{-\\left(t+5\\right)}{3}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "t = -3*n-5; n = (t+5)*-3",
+              "result": "t-(-5) = -3*n",
+              "result_tex": "t-\\left(-5\\right) = -3n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "t-(-5) = -3*n",
+              "result": "(t-(-5))/(-3) = (-3*n)/(-3)",
+              "result_tex": "\\frac{t-\\left(-5\\right)}{-3} = \\frac{-3n}{-3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(t-(-5))/(-3) = (-3*n)/(-3)",
+              "result": "Invalid: n = -(t+5)/3",
+              "result_tex": "\\text{Invalid; correct form: }n = \\frac{-\\left(t+5\\right)}{3}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -3,
+            "b": -5,
+            "error": 3
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -5), ('error', 3), ('k', -3)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V14",
+          "prompt": "The second line is a proposed rearrangement for k. Identify the error and give the correct formula.",
+          "student_math": "u = -4*k-2; k = (u+2)*-4",
+          "student_tex": "\\begin{aligned}u = -4k-2\\\\k = \\left(u+2\\right)\\left(-4\\right)\\end{aligned}",
+          "answer": "Invalid: k = -(u+2)/4",
+          "final_answer": "Invalid: k = -(u+2)/4",
+          "final_tex": "\\text{Invalid; correct form: }k = \\frac{-\\left(u+2\\right)}{4}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "u = -4*k-2; k = (u+2)*-4",
+              "result": "u-(-2) = -4*k",
+              "result_tex": "u-\\left(-2\\right) = -4k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "u-(-2) = -4*k",
+              "result": "(u-(-2))/(-4) = (-4*k)/(-4)",
+              "result_tex": "\\frac{u-\\left(-2\\right)}{-4} = \\frac{-4k}{-4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(u-(-2))/(-4) = (-4*k)/(-4)",
+              "result": "Invalid: k = -(u+2)/4",
+              "result_tex": "\\text{Invalid; correct form: }k = \\frac{-\\left(u+2\\right)}{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -4,
+            "b": -2,
+            "error": 3
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -2), ('error', 3), ('k', -4)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V15",
+          "prompt": "The second line is a proposed rearrangement for a. Identify the error and give the correct formula.",
+          "student_math": "v = -6*a-7; a = v/(-6)-(-7)",
+          "student_tex": "\\begin{aligned}v = -6a-7\\\\a = \\frac{v}{-6}-\\left(-7\\right)\\end{aligned}",
+          "answer": "Invalid: a = -(v+7)/6",
+          "final_answer": "Invalid: a = -(v+7)/6",
+          "final_tex": "\\text{Invalid; correct form: }a = \\frac{-\\left(v+7\\right)}{6}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "v = -6*a-7; a = v/(-6)-(-7)",
+              "result": "v-(-7) = -6*a",
+              "result_tex": "v-\\left(-7\\right) = -6a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "v-(-7) = -6*a",
+              "result": "(v-(-7))/(-6) = (-6*a)/(-6)",
+              "result_tex": "\\frac{v-\\left(-7\\right)}{-6} = \\frac{-6a}{-6}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(v-(-7))/(-6) = (-6*a)/(-6)",
+              "result": "Invalid: a = -(v+7)/6",
+              "result_tex": "\\text{Invalid; correct form: }a = \\frac{-\\left(v+7\\right)}{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -6,
+            "b": -7,
+            "error": 2
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -7), ('error', 2), ('k', -6)))",
+          "answer_explanation": "The proposed step divides only the output term, not the entire difference."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V16",
+          "prompt": "The second line is a proposed rearrangement for b. Identify the error and give the correct formula.",
+          "student_math": "c = 4*b-5; b = c/(4)-(-5)",
+          "student_tex": "\\begin{aligned}c = 4b-5\\\\b = \\frac{c}{4}-\\left(-5\\right)\\end{aligned}",
+          "answer": "Invalid: b = (c+5)/4",
+          "final_answer": "Invalid: b = (c+5)/4",
+          "final_tex": "\\text{Invalid; correct form: }b = \\frac{c+5}{4}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "c = 4*b-5; b = c/(4)-(-5)",
+              "result": "c-(-5) = 4*b",
+              "result_tex": "c-\\left(-5\\right) = 4b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "c-(-5) = 4*b",
+              "result": "(c-(-5))/(4) = (4*b)/(4)",
+              "result_tex": "\\frac{c-\\left(-5\\right)}{4} = \\frac{4b}{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(c-(-5))/(4) = (4*b)/(4)",
+              "result": "Invalid: b = (c+5)/4",
+              "result_tex": "\\text{Invalid; correct form: }b = \\frac{c+5}{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 4,
+            "b": -5,
+            "error": 2
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -5), ('error', 2), ('k', 4)))",
+          "answer_explanation": "The proposed step divides only the output term, not the entire difference."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V17",
+          "prompt": "The second line is a proposed rearrangement for x. Identify the error and give the correct formula.",
+          "student_math": "p = 2*x+6; x = (p-6)*2",
+          "student_tex": "\\begin{aligned}p = 2x+6\\\\x = \\left(p-6\\right)\\cdot 2\\end{aligned}",
+          "answer": "Invalid: x = (p-6)/2",
+          "final_answer": "Invalid: x = (p-6)/2",
+          "final_tex": "\\text{Invalid; correct form: }x = \\frac{p-6}{2}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "p = 2*x+6; x = (p-6)*2",
+              "result": "p-(6) = 2*x",
+              "result_tex": "p-6 = 2x",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "p-(6) = 2*x",
+              "result": "(p-(6))/(2) = (2*x)/(2)",
+              "result_tex": "\\frac{p-6}{2} = \\frac{2x}{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(p-(6))/(2) = (2*x)/(2)",
+              "result": "Invalid: x = (p-6)/2",
+              "result_tex": "\\text{Invalid; correct form: }x = \\frac{p-6}{2}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 2,
+            "b": 6,
+            "error": 3
+          },
+          "symbols": [
+            "p",
+            "x"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 6), ('error', 3), ('k', 2)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V18",
+          "prompt": "The second line is a proposed rearrangement for y. Identify the error and give the correct formula.",
+          "student_math": "q = 5*y+2; y = (q+2)/5",
+          "student_tex": "\\begin{aligned}q = 5y+2\\\\y = \\frac{q+2}{5}\\end{aligned}",
+          "answer": "Invalid: y = (q-2)/5",
+          "final_answer": "Invalid: y = (q-2)/5",
+          "final_tex": "\\text{Invalid; correct form: }y = \\frac{q-2}{5}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "q = 5*y+2; y = (q+2)/5",
+              "result": "q-(2) = 5*y",
+              "result_tex": "q-2 = 5y",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "q-(2) = 5*y",
+              "result": "(q-(2))/(5) = (5*y)/(5)",
+              "result_tex": "\\frac{q-2}{5} = \\frac{5y}{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(q-(2))/(5) = (5*y)/(5)",
+              "result": "Invalid: y = (q-2)/5",
+              "result_tex": "\\text{Invalid; correct form: }y = \\frac{q-2}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 5,
+            "b": 2,
+            "error": 1
+          },
+          "symbols": [
+            "q",
+            "y"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 2), ('error', 1), ('k', 5)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V19",
+          "prompt": "The second line is a proposed rearrangement for z. Identify the error and give the correct formula.",
+          "student_math": "r = -3*z+6; z = -(r+6)/3",
+          "student_tex": "\\begin{aligned}r = -3z+6\\\\z = \\frac{-\\left(r+6\\right)}{3}\\end{aligned}",
+          "answer": "Invalid: z = -(r-6)/3",
+          "final_answer": "Invalid: z = -(r-6)/3",
+          "final_tex": "\\text{Invalid; correct form: }z = \\frac{-\\left(r-6\\right)}{3}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "r = -3*z+6; z = -(r+6)/3",
+              "result": "r-(6) = -3*z",
+              "result_tex": "r-6 = -3z",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "r-(6) = -3*z",
+              "result": "(r-(6))/(-3) = (-3*z)/(-3)",
+              "result_tex": "\\frac{r-6}{-3} = \\frac{-3z}{-3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(r-(6))/(-3) = (-3*z)/(-3)",
+              "result": "Invalid: z = -(r-6)/3",
+              "result_tex": "\\text{Invalid; correct form: }z = \\frac{-\\left(r-6\\right)}{3}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -3,
+            "b": 6,
+            "error": 1
+          },
+          "symbols": [
+            "r",
+            "z"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 6), ('error', 1), ('k', -3)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V20",
+          "prompt": "The second line is a proposed rearrangement for m. Identify the error and give the correct formula.",
+          "student_math": "s = 6*m+4; m = s/(6)-(4)",
+          "student_tex": "\\begin{aligned}s = 6m+4\\\\m = \\frac{s}{6}-4\\end{aligned}",
+          "answer": "Invalid: m = (s-4)/6",
+          "final_answer": "Invalid: m = (s-4)/6",
+          "final_tex": "\\text{Invalid; correct form: }m = \\frac{s-4}{6}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "s = 6*m+4; m = s/(6)-(4)",
+              "result": "s-(4) = 6*m",
+              "result_tex": "s-4 = 6m",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "s-(4) = 6*m",
+              "result": "(s-(4))/(6) = (6*m)/(6)",
+              "result_tex": "\\frac{s-4}{6} = \\frac{6m}{6}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(s-(4))/(6) = (6*m)/(6)",
+              "result": "Invalid: m = (s-4)/6",
+              "result_tex": "\\text{Invalid; correct form: }m = \\frac{s-4}{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 6,
+            "b": 4,
+            "error": 2
+          },
+          "symbols": [
+            "s",
+            "m"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 4), ('error', 2), ('k', 6)))",
+          "answer_explanation": "The proposed step divides only the output term, not the entire difference."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V21",
+          "prompt": "The second line is a proposed rearrangement for n. Identify the error and give the correct formula.",
+          "student_math": "t = -5*n+7; n = -(t+7)/5",
+          "student_tex": "\\begin{aligned}t = -5n+7\\\\n = \\frac{-\\left(t+7\\right)}{5}\\end{aligned}",
+          "answer": "Invalid: n = -(t-7)/5",
+          "final_answer": "Invalid: n = -(t-7)/5",
+          "final_tex": "\\text{Invalid; correct form: }n = \\frac{-\\left(t-7\\right)}{5}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "t = -5*n+7; n = -(t+7)/5",
+              "result": "t-(7) = -5*n",
+              "result_tex": "t-7 = -5n",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "t-(7) = -5*n",
+              "result": "(t-(7))/(-5) = (-5*n)/(-5)",
+              "result_tex": "\\frac{t-7}{-5} = \\frac{-5n}{-5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(t-(7))/(-5) = (-5*n)/(-5)",
+              "result": "Invalid: n = -(t-7)/5",
+              "result_tex": "\\text{Invalid; correct form: }n = \\frac{-\\left(t-7\\right)}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": 7,
+            "error": 1
+          },
+          "symbols": [
+            "t",
+            "n"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 7), ('error', 1), ('k', -5)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V22",
+          "prompt": "The second line is a proposed rearrangement for k. Identify the error and give the correct formula.",
+          "student_math": "u = -5*k+6; k = -(u+6)/5",
+          "student_tex": "\\begin{aligned}u = -5k+6\\\\k = \\frac{-\\left(u+6\\right)}{5}\\end{aligned}",
+          "answer": "Invalid: k = -(u-6)/5",
+          "final_answer": "Invalid: k = -(u-6)/5",
+          "final_tex": "\\text{Invalid; correct form: }k = \\frac{-\\left(u-6\\right)}{5}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "u = -5*k+6; k = -(u+6)/5",
+              "result": "u-(6) = -5*k",
+              "result_tex": "u-6 = -5k",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "u-(6) = -5*k",
+              "result": "(u-(6))/(-5) = (-5*k)/(-5)",
+              "result_tex": "\\frac{u-6}{-5} = \\frac{-5k}{-5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(u-(6))/(-5) = (-5*k)/(-5)",
+              "result": "Invalid: k = -(u-6)/5",
+              "result_tex": "\\text{Invalid; correct form: }k = \\frac{-\\left(u-6\\right)}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": 6,
+            "error": 1
+          },
+          "symbols": [
+            "u",
+            "k"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', 6), ('error', 1), ('k', -5)))",
+          "answer_explanation": "The proposed step adds, rather than subtracts, the original constant."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V23",
+          "prompt": "The second line is a proposed rearrangement for a. Identify the error and give the correct formula.",
+          "student_math": "v = -5*a-1; a = (v+1)*-5",
+          "student_tex": "\\begin{aligned}v = -5a-1\\\\a = \\left(v+1\\right)\\left(-5\\right)\\end{aligned}",
+          "answer": "Invalid: a = -(v+1)/5",
+          "final_answer": "Invalid: a = -(v+1)/5",
+          "final_tex": "\\text{Invalid; correct form: }a = \\frac{-\\left(v+1\\right)}{5}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "v = -5*a-1; a = (v+1)*-5",
+              "result": "v-(-1) = -5*a",
+              "result_tex": "v-\\left(-1\\right) = -5a",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "v-(-1) = -5*a",
+              "result": "(v-(-1))/(-5) = (-5*a)/(-5)",
+              "result_tex": "\\frac{v-\\left(-1\\right)}{-5} = \\frac{-5a}{-5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(v-(-1))/(-5) = (-5*a)/(-5)",
+              "result": "Invalid: a = -(v+1)/5",
+              "result_tex": "\\text{Invalid; correct form: }a = \\frac{-\\left(v+1\\right)}{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": -5,
+            "b": -1,
+            "error": 3
+          },
+          "symbols": [
+            "v",
+            "a"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -1), ('error', 3), ('k', -5)))",
+          "answer_explanation": "The proposed step multiplies instead of dividing by the coefficient."
+        },
+        {
+          "id": "S27-CH03-LG34-L2-F04-V24",
+          "prompt": "The second line is a proposed rearrangement for b. Identify the error and give the correct formula.",
+          "student_math": "c = 4*b-1; b = c/(4)-(-1)",
+          "student_tex": "\\begin{aligned}c = 4b-1\\\\b = \\frac{c}{4}-\\left(-1\\right)\\end{aligned}",
+          "answer": "Invalid: b = (c+1)/4",
+          "final_answer": "Invalid: b = (c+1)/4",
+          "final_tex": "\\text{Invalid; correct form: }b = \\frac{c+1}{4}",
+          "steps": [
+            {
+              "instruction": "Return to the original formula and subtract its signed constant.",
+              "current": "c = 4*b-1; b = c/(4)-(-1)",
+              "result": "c-(-1) = 4*b",
+              "result_tex": "c-\\left(-1\\right) = 4b",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Divide both sides by the signed coefficient before simplifying.",
+              "current": "c-(-1) = 4*b",
+              "result": "(c-(-1))/(4) = (4*b)/(4)",
+              "result_tex": "\\frac{c-\\left(-1\\right)}{4} = \\frac{4b}{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Cancel the common factor and write the corrected rearrangement.",
+              "current": "(c-(-1))/(4) = (4*b)/(4)",
+              "result": "Invalid: b = (c+1)/4",
+              "result_tex": "\\text{Invalid; correct form: }b = \\frac{c+1}{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "k": 4,
+            "b": -1,
+            "error": 2
+          },
+          "symbols": [
+            "c",
+            "b"
+          ],
+          "normalized_signature": "('lg34_l2_invalid_rearrangement', (('b', -1), ('error', 2), ('k', 4)))",
+          "answer_explanation": "The proposed step divides only the output term, not the entire difference."
+        }
+      ],
+      "worked_reviews": {}
+    }
+  ],
+  "original_decision_log": [
+    {
+      "decision": "reject",
+      "target": "S27-CH03-LG34-L1-F04",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T21:15:18.054829+00:00"
+    },
+    {
+      "decision": "reject",
+      "target": "S27-CH03-LG34-L2-F03",
+      "level": "level_2",
+      "timestamp_utc": "2026-12-24T21:19:49.875965+00:00"
+    },
+    {
+      "decision": "reject",
+      "target": "S27-CH03-LG34-L2-F04",
+      "level": "level_2",
+      "timestamp_utc": "2026-12-24T21:19:57.793035+00:00"
+    }
+  ]
+}
