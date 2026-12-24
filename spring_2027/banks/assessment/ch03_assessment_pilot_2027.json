@@ -3167,35 +3167,10 @@
       "teacher_level": "level_1",
       "kind": "lg31_power_product",
       "category": "core",
-      "status": "APPROVED",
-      "assessment_eligible": true,
-      "approved_variant_ids": [
-        "S27-CH03-LG31-L1-F04-V01",
-        "S27-CH03-LG31-L1-F04-V02",
-        "S27-CH03-LG31-L1-F04-V03",
-        "S27-CH03-LG31-L1-F04-V04",
-        "S27-CH03-LG31-L1-F04-V05",
-        "S27-CH03-LG31-L1-F04-V06",
-        "S27-CH03-LG31-L1-F04-V07",
-        "S27-CH03-LG31-L1-F04-V08",
-        "S27-CH03-LG31-L1-F04-V09",
-        "S27-CH03-LG31-L1-F04-V10",
-        "S27-CH03-LG31-L1-F04-V11",
-        "S27-CH03-LG31-L1-F04-V12",
-        "S27-CH03-LG31-L1-F04-V13",
-        "S27-CH03-LG31-L1-F04-V14",
-        "S27-CH03-LG31-L1-F04-V15",
-        "S27-CH03-LG31-L1-F04-V16",
-        "S27-CH03-LG31-L1-F04-V17",
-        "S27-CH03-LG31-L1-F04-V18",
-        "S27-CH03-LG31-L1-F04-V19",
-        "S27-CH03-LG31-L1-F04-V20",
-        "S27-CH03-LG31-L1-F04-V21",
-        "S27-CH03-LG31-L1-F04-V22",
-        "S27-CH03-LG31-L1-F04-V23",
-        "S27-CH03-LG31-L1-F04-V24"
-      ],
-      "teacher_comments": "",
+      "status": "NEEDS_APPROVAL",
+      "assessment_eligible": false,
+      "approved_variant_ids": [],
+      "teacher_comments": "outer power is always 2",
       "pending_request": null,
       "source_evidence_family": "Power of a Product — One Variable Symbol",
       "purpose": "Teacher review: evidence of power product; independently checked exponent properties.",
@@ -3213,15 +3188,22 @@
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
           "student_math": "(x^2*x^1)^2",
           "student_tex": "\\left(x^{2}\\cdot x\\right)^{2}",
-          "answer": "(x^2)^2*(x^1)^2",
-          "final_answer": "(x^2)^2*(x^1)^2",
-          "final_tex": "\\left(x^{2}\\right)^{2}\\cdot\\left(x\\right)^{2}",
+          "answer": "x^4*x^2",
+          "final_answer": "x^4*x^2",
+          "final_tex": "x^{4}\\cdot x^{2}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
+              "instruction": "Distribute the outside power to both factors.",
               "current": "(x^2*x^1)^2",
               "result": "(x^2)^2*(x^1)^2",
               "result_tex": "\\left(x^{2}\\right)^{2}\\cdot\\left(x\\right)^{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(x^2)^2*(x^1)^2",
+              "result": "x^4*x^2",
+              "result_tex": "x^{4}\\cdot x^{2}",
               "representation": "algebra"
             }
           ],
@@ -3242,15 +3224,22 @@
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
           "student_math": "(a^3*a^1)^2",
           "student_tex": "\\left(a^{3}\\cdot a\\right)^{2}",
-          "answer": "(a^3)^2*(a^1)^2",
-          "final_answer": "(a^3)^2*(a^1)^2",
-          "final_tex": "\\left(a^{3}\\right)^{2}\\cdot\\left(a\\right)^{2}",
+          "answer": "a^6*a^2",
+          "final_answer": "a^6*a^2",
+          "final_tex": "a^{6}\\cdot a^{2}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
+              "instruction": "Distribute the outside power to both factors.",
               "current": "(a^3*a^1)^2",
               "result": "(a^3)^2*(a^1)^2",
               "result_tex": "\\left(a^{3}\\right)^{2}\\cdot\\left(a\\right)^{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(a^3)^2*(a^1)^2",
+              "result": "a^6*a^2",
+              "result_tex": "a^{6}\\cdot a^{2}",
               "representation": "algebra"
             }
           ],
@@ -3269,516 +3258,66 @@
         {
           "id": "S27-CH03-LG31-L1-F04-V03",
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(k^4*k^1)^2",
-          "student_tex": "\\left(k^{4}\\cdot k\\right)^{2}",
-          "answer": "(k^4)^2*(k^1)^2",
-          "final_answer": "(k^4)^2*(k^1)^2",
-          "final_tex": "\\left(k^{4}\\right)^{2}\\cdot\\left(k\\right)^{2}",
+          "student_math": "(k^4*k^2)^2",
+          "student_tex": "\\left(k^{4}\\cdot k^{2}\\right)^{2}",
+          "answer": "k^8*k^4",
+          "final_answer": "k^8*k^4",
+          "final_tex": "k^{8}\\cdot k^{4}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(k^4*k^1)^2",
-              "result": "(k^4)^2*(k^1)^2",
-              "result_tex": "\\left(k^{4}\\right)^{2}\\cdot\\left(k\\right)^{2}",
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(k^4*k^2)^2",
+              "result": "(k^4)^2*(k^2)^2",
+              "result_tex": "\\left(k^{4}\\right)^{2}\\cdot\\left(k^{2}\\right)^{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(k^4)^2*(k^2)^2",
+              "result": "k^8*k^4",
+              "result_tex": "k^{8}\\cdot k^{4}",
               "representation": "algebra"
             }
           ],
           "parameters": {
             "p": 4,
-            "q": 1,
+            "q": 2,
             "n": 2
           },
           "symbols": [
             "k"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 1, 4)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V04",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(p^5*p^1)^2",
-          "student_tex": "\\left(p^{5}\\cdot p\\right)^{2}",
-          "answer": "(p^5)^2*(p^1)^2",
-          "final_answer": "(p^5)^2*(p^1)^2",
-          "final_tex": "\\left(p^{5}\\right)^{2}\\cdot\\left(p\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(p^5*p^1)^2",
-              "result": "(p^5)^2*(p^1)^2",
-              "result_tex": "\\left(p^{5}\\right)^{2}\\cdot\\left(p\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 5,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "p"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 1, 5)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V05",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(r^6*r^1)^2",
-          "student_tex": "\\left(r^{6}\\cdot r\\right)^{2}",
-          "answer": "(r^6)^2*(r^1)^2",
-          "final_answer": "(r^6)^2*(r^1)^2",
-          "final_tex": "\\left(r^{6}\\right)^{2}\\cdot\\left(r\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(r^6*r^1)^2",
-              "result": "(r^6)^2*(r^1)^2",
-              "result_tex": "\\left(r^{6}\\right)^{2}\\cdot\\left(r\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 6,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "r"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 1, 6)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V06",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(t^7*t^1)^2",
-          "student_tex": "\\left(t^{7}\\cdot t\\right)^{2}",
-          "answer": "(t^7)^2*(t^1)^2",
-          "final_answer": "(t^7)^2*(t^1)^2",
-          "final_tex": "\\left(t^{7}\\right)^{2}\\cdot\\left(t\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(t^7*t^1)^2",
-              "result": "(t^7)^2*(t^1)^2",
-              "result_tex": "\\left(t^{7}\\right)^{2}\\cdot\\left(t\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 7,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "t"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 1, 7)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V07",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(y^8*y^1)^2",
-          "student_tex": "\\left(y^{8}\\cdot y\\right)^{2}",
-          "answer": "(y^8)^2*(y^1)^2",
-          "final_answer": "(y^8)^2*(y^1)^2",
-          "final_tex": "\\left(y^{8}\\right)^{2}\\cdot\\left(y\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(y^8*y^1)^2",
-              "result": "(y^8)^2*(y^1)^2",
-              "result_tex": "\\left(y^{8}\\right)^{2}\\cdot\\left(y\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 8,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "y"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 1, 8)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V08",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(b^2*b^2)^2",
-          "student_tex": "\\left(b^{2}\\cdot b^{2}\\right)^{2}",
-          "answer": "(b^2)^2*(b^2)^2",
-          "final_answer": "(b^2)^2*(b^2)^2",
-          "final_tex": "\\left(b^{2}\\right)^{2}\\cdot\\left(b^{2}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(b^2*b^2)^2",
-              "result": "(b^2)^2*(b^2)^2",
-              "result_tex": "\\left(b^{2}\\right)^{2}\\cdot\\left(b^{2}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 2,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "b"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 2, 2)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V09",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(m^3*m^2)^2",
-          "student_tex": "\\left(m^{3}\\cdot m^{2}\\right)^{2}",
-          "answer": "(m^3)^2*(m^2)^2",
-          "final_answer": "(m^3)^2*(m^2)^2",
-          "final_tex": "\\left(m^{3}\\right)^{2}\\cdot\\left(m^{2}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(m^3*m^2)^2",
-              "result": "(m^3)^2*(m^2)^2",
-              "result_tex": "\\left(m^{3}\\right)^{2}\\cdot\\left(m^{2}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 3,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "m"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 2, 3)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V10",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(q^4*q^2)^2",
-          "student_tex": "\\left(q^{4}\\cdot q^{2}\\right)^{2}",
-          "answer": "(q^4)^2*(q^2)^2",
-          "final_answer": "(q^4)^2*(q^2)^2",
-          "final_tex": "\\left(q^{4}\\right)^{2}\\cdot\\left(q^{2}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(q^4*q^2)^2",
-              "result": "(q^4)^2*(q^2)^2",
-              "result_tex": "\\left(q^{4}\\right)^{2}\\cdot\\left(q^{2}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 4,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "q"
           ],
           "nonzero_symbols": [],
           "operation_count": 1,
           "normalized_signature": "(2, 2, 4)"
         },
         {
-          "id": "S27-CH03-LG31-L1-F04-V11",
+          "id": "S27-CH03-LG31-L1-F04-V04",
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(s^5*s^2)^2",
-          "student_tex": "\\left(s^{5}\\cdot s^{2}\\right)^{2}",
-          "answer": "(s^5)^2*(s^2)^2",
-          "final_answer": "(s^5)^2*(s^2)^2",
-          "final_tex": "\\left(s^{5}\\right)^{2}\\cdot\\left(s^{2}\\right)^{2}",
+          "student_math": "(p^5*p^2)^2",
+          "student_tex": "\\left(p^{5}\\cdot p^{2}\\right)^{2}",
+          "answer": "p^10*p^4",
+          "final_answer": "p^10*p^4",
+          "final_tex": "p^{10}\\cdot p^{4}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(s^5*s^2)^2",
-              "result": "(s^5)^2*(s^2)^2",
-              "result_tex": "\\left(s^{5}\\right)^{2}\\cdot\\left(s^{2}\\right)^{2}",
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(p^5*p^2)^2",
+              "result": "(p^5)^2*(p^2)^2",
+              "result_tex": "\\left(p^{5}\\right)^{2}\\cdot\\left(p^{2}\\right)^{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(p^5)^2*(p^2)^2",
+              "result": "p^10*p^4",
+              "result_tex": "p^{10}\\cdot p^{4}",
               "representation": "algebra"
             }
           ],
           "parameters": {
             "p": 5,
             "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "s"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 2, 5)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V12",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(u^6*u^2)^2",
-          "student_tex": "\\left(u^{6}\\cdot u^{2}\\right)^{2}",
-          "answer": "(u^6)^2*(u^2)^2",
-          "final_answer": "(u^6)^2*(u^2)^2",
-          "final_tex": "\\left(u^{6}\\right)^{2}\\cdot\\left(u^{2}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(u^6*u^2)^2",
-              "result": "(u^6)^2*(u^2)^2",
-              "result_tex": "\\left(u^{6}\\right)^{2}\\cdot\\left(u^{2}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 6,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "u"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 2, 6)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V13",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(z^7*z^2)^2",
-          "student_tex": "\\left(z^{7}\\cdot z^{2}\\right)^{2}",
-          "answer": "(z^7)^2*(z^2)^2",
-          "final_answer": "(z^7)^2*(z^2)^2",
-          "final_tex": "\\left(z^{7}\\right)^{2}\\cdot\\left(z^{2}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(z^7*z^2)^2",
-              "result": "(z^7)^2*(z^2)^2",
-              "result_tex": "\\left(z^{7}\\right)^{2}\\cdot\\left(z^{2}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 7,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "z"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 2, 7)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V14",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(c^8*c^2)^2",
-          "student_tex": "\\left(c^{8}\\cdot c^{2}\\right)^{2}",
-          "answer": "(c^8)^2*(c^2)^2",
-          "final_answer": "(c^8)^2*(c^2)^2",
-          "final_tex": "\\left(c^{8}\\right)^{2}\\cdot\\left(c^{2}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(c^8*c^2)^2",
-              "result": "(c^8)^2*(c^2)^2",
-              "result_tex": "\\left(c^{8}\\right)^{2}\\cdot\\left(c^{2}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 8,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "c"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 2, 8)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V15",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(n^3*n^3)^2",
-          "student_tex": "\\left(n^{3}\\cdot n^{3}\\right)^{2}",
-          "answer": "(n^3)^2*(n^3)^2",
-          "final_answer": "(n^3)^2*(n^3)^2",
-          "final_tex": "\\left(n^{3}\\right)^{2}\\cdot\\left(n^{3}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(n^3*n^3)^2",
-              "result": "(n^3)^2*(n^3)^2",
-              "result_tex": "\\left(n^{3}\\right)^{2}\\cdot\\left(n^{3}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 3,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "n"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 3, 3)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V16",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(v^4*v^3)^2",
-          "student_tex": "\\left(v^{4}\\cdot v^{3}\\right)^{2}",
-          "answer": "(v^4)^2*(v^3)^2",
-          "final_answer": "(v^4)^2*(v^3)^2",
-          "final_tex": "\\left(v^{4}\\right)^{2}\\cdot\\left(v^{3}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(v^4*v^3)^2",
-              "result": "(v^4)^2*(v^3)^2",
-              "result_tex": "\\left(v^{4}\\right)^{2}\\cdot\\left(v^{3}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 4,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "v"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 3, 4)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V17",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(x^5*x^3)^2",
-          "student_tex": "\\left(x^{5}\\cdot x^{3}\\right)^{2}",
-          "answer": "(x^5)^2*(x^3)^2",
-          "final_answer": "(x^5)^2*(x^3)^2",
-          "final_tex": "\\left(x^{5}\\right)^{2}\\cdot\\left(x^{3}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(x^5*x^3)^2",
-              "result": "(x^5)^2*(x^3)^2",
-              "result_tex": "\\left(x^{5}\\right)^{2}\\cdot\\left(x^{3}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 5,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "x"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 3, 5)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V18",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(a^6*a^3)^2",
-          "student_tex": "\\left(a^{6}\\cdot a^{3}\\right)^{2}",
-          "answer": "(a^6)^2*(a^3)^2",
-          "final_answer": "(a^6)^2*(a^3)^2",
-          "final_tex": "\\left(a^{6}\\right)^{2}\\cdot\\left(a^{3}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(a^6*a^3)^2",
-              "result": "(a^6)^2*(a^3)^2",
-              "result_tex": "\\left(a^{6}\\right)^{2}\\cdot\\left(a^{3}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 6,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "a"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 3, 6)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V19",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(k^7*k^3)^2",
-          "student_tex": "\\left(k^{7}\\cdot k^{3}\\right)^{2}",
-          "answer": "(k^7)^2*(k^3)^2",
-          "final_answer": "(k^7)^2*(k^3)^2",
-          "final_tex": "\\left(k^{7}\\right)^{2}\\cdot\\left(k^{3}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(k^7*k^3)^2",
-              "result": "(k^7)^2*(k^3)^2",
-              "result_tex": "\\left(k^{7}\\right)^{2}\\cdot\\left(k^{3}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 7,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "k"
-          ],
-          "nonzero_symbols": [],
-          "operation_count": 1,
-          "normalized_signature": "(2, 3, 7)"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F04-V20",
-          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(p^8*p^3)^2",
-          "student_tex": "\\left(p^{8}\\cdot p^{3}\\right)^{2}",
-          "answer": "(p^8)^2*(p^3)^2",
-          "final_answer": "(p^8)^2*(p^3)^2",
-          "final_tex": "\\left(p^{8}\\right)^{2}\\cdot\\left(p^{3}\\right)^{2}",
-          "steps": [
-            {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(p^8*p^3)^2",
-              "result": "(p^8)^2*(p^3)^2",
-              "result_tex": "\\left(p^{8}\\right)^{2}\\cdot\\left(p^{3}\\right)^{2}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 8,
-            "q": 3,
             "n": 2
           },
           "symbols": [
@@ -3786,28 +3325,35 @@
           ],
           "nonzero_symbols": [],
           "operation_count": 1,
-          "normalized_signature": "(2, 3, 8)"
+          "normalized_signature": "(2, 2, 5)"
         },
         {
-          "id": "S27-CH03-LG31-L1-F04-V21",
+          "id": "S27-CH03-LG31-L1-F04-V05",
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(r^4*r^4)^2",
-          "student_tex": "\\left(r^{4}\\cdot r^{4}\\right)^{2}",
-          "answer": "(r^4)^2*(r^4)^2",
-          "final_answer": "(r^4)^2*(r^4)^2",
-          "final_tex": "\\left(r^{4}\\right)^{2}\\cdot\\left(r^{4}\\right)^{2}",
+          "student_math": "(r^6*r^3)^2",
+          "student_tex": "\\left(r^{6}\\cdot r^{3}\\right)^{2}",
+          "answer": "r^12*r^6",
+          "final_answer": "r^12*r^6",
+          "final_tex": "r^{12}\\cdot r^{6}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(r^4*r^4)^2",
-              "result": "(r^4)^2*(r^4)^2",
-              "result_tex": "\\left(r^{4}\\right)^{2}\\cdot\\left(r^{4}\\right)^{2}",
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(r^6*r^3)^2",
+              "result": "(r^6)^2*(r^3)^2",
+              "result_tex": "\\left(r^{6}\\right)^{2}\\cdot\\left(r^{3}\\right)^{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(r^6)^2*(r^3)^2",
+              "result": "r^12*r^6",
+              "result_tex": "r^{12}\\cdot r^{6}",
               "representation": "algebra"
             }
           ],
           "parameters": {
-            "p": 4,
-            "q": 4,
+            "p": 6,
+            "q": 3,
             "n": 2
           },
           "symbols": [
@@ -3815,27 +3361,34 @@
           ],
           "nonzero_symbols": [],
           "operation_count": 1,
-          "normalized_signature": "(2, 4, 4)"
+          "normalized_signature": "(2, 3, 6)"
         },
         {
-          "id": "S27-CH03-LG31-L1-F04-V22",
+          "id": "S27-CH03-LG31-L1-F04-V06",
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(t^5*t^4)^2",
-          "student_tex": "\\left(t^{5}\\cdot t^{4}\\right)^{2}",
-          "answer": "(t^5)^2*(t^4)^2",
-          "final_answer": "(t^5)^2*(t^4)^2",
-          "final_tex": "\\left(t^{5}\\right)^{2}\\cdot\\left(t^{4}\\right)^{2}",
+          "student_math": "(t^7*t^4)^2",
+          "student_tex": "\\left(t^{7}\\cdot t^{4}\\right)^{2}",
+          "answer": "t^14*t^8",
+          "final_answer": "t^14*t^8",
+          "final_tex": "t^{14}\\cdot t^{8}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(t^5*t^4)^2",
-              "result": "(t^5)^2*(t^4)^2",
-              "result_tex": "\\left(t^{5}\\right)^{2}\\cdot\\left(t^{4}\\right)^{2}",
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(t^7*t^4)^2",
+              "result": "(t^7)^2*(t^4)^2",
+              "result_tex": "\\left(t^{7}\\right)^{2}\\cdot\\left(t^{4}\\right)^{2}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(t^7)^2*(t^4)^2",
+              "result": "t^14*t^8",
+              "result_tex": "t^{14}\\cdot t^{8}",
               "representation": "algebra"
             }
           ],
           "parameters": {
-            "p": 5,
+            "p": 7,
             "q": 4,
             "n": 2
           },
@@ -3844,73 +3397,856 @@
           ],
           "nonzero_symbols": [],
           "operation_count": 1,
-          "normalized_signature": "(2, 4, 5)"
+          "normalized_signature": "(2, 4, 7)"
         },
         {
-          "id": "S27-CH03-LG31-L1-F04-V23",
+          "id": "S27-CH03-LG31-L1-F04-V07",
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(y^6*y^4)^2",
-          "student_tex": "\\left(y^{6}\\cdot y^{4}\\right)^{2}",
-          "answer": "(y^6)^2*(y^4)^2",
-          "final_answer": "(y^6)^2*(y^4)^2",
-          "final_tex": "\\left(y^{6}\\right)^{2}\\cdot\\left(y^{4}\\right)^{2}",
+          "student_math": "(y^2*y^1)^3",
+          "student_tex": "\\left(y^{2}\\cdot y\\right)^{3}",
+          "answer": "y^6*y^3",
+          "final_answer": "y^6*y^3",
+          "final_tex": "y^{6}\\cdot y^{3}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(y^6*y^4)^2",
-              "result": "(y^6)^2*(y^4)^2",
-              "result_tex": "\\left(y^{6}\\right)^{2}\\cdot\\left(y^{4}\\right)^{2}",
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(y^2*y^1)^3",
+              "result": "(y^2)^3*(y^1)^3",
+              "result_tex": "\\left(y^{2}\\right)^{3}\\cdot\\left(y\\right)^{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(y^2)^3*(y^1)^3",
+              "result": "y^6*y^3",
+              "result_tex": "y^{6}\\cdot y^{3}",
               "representation": "algebra"
             }
           ],
           "parameters": {
-            "p": 6,
-            "q": 4,
-            "n": 2
+            "p": 2,
+            "q": 1,
+            "n": 3
           },
           "symbols": [
             "y"
           ],
           "nonzero_symbols": [],
           "operation_count": 1,
-          "normalized_signature": "(2, 4, 6)"
+          "normalized_signature": "(3, 1, 2)"
         },
         {
-          "id": "S27-CH03-LG31-L1-F04-V24",
+          "id": "S27-CH03-LG31-L1-F04-V08",
           "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
-          "student_math": "(b^7*b^4)^2",
-          "student_tex": "\\left(b^{7}\\cdot b^{4}\\right)^{2}",
-          "answer": "(b^7)^2*(b^4)^2",
-          "final_answer": "(b^7)^2*(b^4)^2",
-          "final_tex": "\\left(b^{7}\\right)^{2}\\cdot\\left(b^{4}\\right)^{2}",
+          "student_math": "(b^3*b^1)^3",
+          "student_tex": "\\left(b^{3}\\cdot b\\right)^{3}",
+          "answer": "b^9*b^3",
+          "final_answer": "b^9*b^3",
+          "final_tex": "b^{9}\\cdot b^{3}",
           "steps": [
             {
-              "instruction": "Raise each factor to the outside power.",
-              "current": "(b^7*b^4)^2",
-              "result": "(b^7)^2*(b^4)^2",
-              "result_tex": "\\left(b^{7}\\right)^{2}\\cdot\\left(b^{4}\\right)^{2}",
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(b^3*b^1)^3",
+              "result": "(b^3)^3*(b^1)^3",
+              "result_tex": "\\left(b^{3}\\right)^{3}\\cdot\\left(b\\right)^{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(b^3)^3*(b^1)^3",
+              "result": "b^9*b^3",
+              "result_tex": "b^{9}\\cdot b^{3}",
               "representation": "algebra"
             }
           ],
           "parameters": {
-            "p": 7,
-            "q": 4,
-            "n": 2
+            "p": 3,
+            "q": 1,
+            "n": 3
           },
           "symbols": [
             "b"
           ],
           "nonzero_symbols": [],
           "operation_count": 1,
-          "normalized_signature": "(2, 4, 7)"
+          "normalized_signature": "(3, 1, 3)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V09",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(m^4*m^2)^3",
+          "student_tex": "\\left(m^{4}\\cdot m^{2}\\right)^{3}",
+          "answer": "m^12*m^6",
+          "final_answer": "m^12*m^6",
+          "final_tex": "m^{12}\\cdot m^{6}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(m^4*m^2)^3",
+              "result": "(m^4)^3*(m^2)^3",
+              "result_tex": "\\left(m^{4}\\right)^{3}\\cdot\\left(m^{2}\\right)^{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(m^4)^3*(m^2)^3",
+              "result": "m^12*m^6",
+              "result_tex": "m^{12}\\cdot m^{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 4,
+            "q": 2,
+            "n": 3
+          },
+          "symbols": [
+            "m"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(3, 2, 4)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V10",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(q^5*q^2)^3",
+          "student_tex": "\\left(q^{5}\\cdot q^{2}\\right)^{3}",
+          "answer": "q^15*q^6",
+          "final_answer": "q^15*q^6",
+          "final_tex": "q^{15}\\cdot q^{6}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(q^5*q^2)^3",
+              "result": "(q^5)^3*(q^2)^3",
+              "result_tex": "\\left(q^{5}\\right)^{3}\\cdot\\left(q^{2}\\right)^{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(q^5)^3*(q^2)^3",
+              "result": "q^15*q^6",
+              "result_tex": "q^{15}\\cdot q^{6}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 5,
+            "q": 2,
+            "n": 3
+          },
+          "symbols": [
+            "q"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(3, 2, 5)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V11",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(s^6*s^3)^3",
+          "student_tex": "\\left(s^{6}\\cdot s^{3}\\right)^{3}",
+          "answer": "s^18*s^9",
+          "final_answer": "s^18*s^9",
+          "final_tex": "s^{18}\\cdot s^{9}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(s^6*s^3)^3",
+              "result": "(s^6)^3*(s^3)^3",
+              "result_tex": "\\left(s^{6}\\right)^{3}\\cdot\\left(s^{3}\\right)^{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(s^6)^3*(s^3)^3",
+              "result": "s^18*s^9",
+              "result_tex": "s^{18}\\cdot s^{9}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 6,
+            "q": 3,
+            "n": 3
+          },
+          "symbols": [
+            "s"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(3, 3, 6)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V12",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(u^7*u^4)^3",
+          "student_tex": "\\left(u^{7}\\cdot u^{4}\\right)^{3}",
+          "answer": "u^21*u^12",
+          "final_answer": "u^21*u^12",
+          "final_tex": "u^{21}\\cdot u^{12}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(u^7*u^4)^3",
+              "result": "(u^7)^3*(u^4)^3",
+              "result_tex": "\\left(u^{7}\\right)^{3}\\cdot\\left(u^{4}\\right)^{3}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(u^7)^3*(u^4)^3",
+              "result": "u^21*u^12",
+              "result_tex": "u^{21}\\cdot u^{12}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 7,
+            "q": 4,
+            "n": 3
+          },
+          "symbols": [
+            "u"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(3, 4, 7)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V13",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(z^2*z^1)^4",
+          "student_tex": "\\left(z^{2}\\cdot z\\right)^{4}",
+          "answer": "z^8*z^4",
+          "final_answer": "z^8*z^4",
+          "final_tex": "z^{8}\\cdot z^{4}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(z^2*z^1)^4",
+              "result": "(z^2)^4*(z^1)^4",
+              "result_tex": "\\left(z^{2}\\right)^{4}\\cdot\\left(z\\right)^{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(z^2)^4*(z^1)^4",
+              "result": "z^8*z^4",
+              "result_tex": "z^{8}\\cdot z^{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 2,
+            "q": 1,
+            "n": 4
+          },
+          "symbols": [
+            "z"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(4, 1, 2)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V14",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(c^3*c^1)^4",
+          "student_tex": "\\left(c^{3}\\cdot c\\right)^{4}",
+          "answer": "c^12*c^4",
+          "final_answer": "c^12*c^4",
+          "final_tex": "c^{12}\\cdot c^{4}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(c^3*c^1)^4",
+              "result": "(c^3)^4*(c^1)^4",
+              "result_tex": "\\left(c^{3}\\right)^{4}\\cdot\\left(c\\right)^{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(c^3)^4*(c^1)^4",
+              "result": "c^12*c^4",
+              "result_tex": "c^{12}\\cdot c^{4}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 3,
+            "q": 1,
+            "n": 4
+          },
+          "symbols": [
+            "c"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(4, 1, 3)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V15",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(n^4*n^2)^4",
+          "student_tex": "\\left(n^{4}\\cdot n^{2}\\right)^{4}",
+          "answer": "n^16*n^8",
+          "final_answer": "n^16*n^8",
+          "final_tex": "n^{16}\\cdot n^{8}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(n^4*n^2)^4",
+              "result": "(n^4)^4*(n^2)^4",
+              "result_tex": "\\left(n^{4}\\right)^{4}\\cdot\\left(n^{2}\\right)^{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(n^4)^4*(n^2)^4",
+              "result": "n^16*n^8",
+              "result_tex": "n^{16}\\cdot n^{8}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 4,
+            "q": 2,
+            "n": 4
+          },
+          "symbols": [
+            "n"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(4, 2, 4)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V16",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(v^5*v^2)^4",
+          "student_tex": "\\left(v^{5}\\cdot v^{2}\\right)^{4}",
+          "answer": "v^20*v^8",
+          "final_answer": "v^20*v^8",
+          "final_tex": "v^{20}\\cdot v^{8}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(v^5*v^2)^4",
+              "result": "(v^5)^4*(v^2)^4",
+              "result_tex": "\\left(v^{5}\\right)^{4}\\cdot\\left(v^{2}\\right)^{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(v^5)^4*(v^2)^4",
+              "result": "v^20*v^8",
+              "result_tex": "v^{20}\\cdot v^{8}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 5,
+            "q": 2,
+            "n": 4
+          },
+          "symbols": [
+            "v"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(4, 2, 5)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V17",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(x^6*x^3)^4",
+          "student_tex": "\\left(x^{6}\\cdot x^{3}\\right)^{4}",
+          "answer": "x^24*x^12",
+          "final_answer": "x^24*x^12",
+          "final_tex": "x^{24}\\cdot x^{12}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(x^6*x^3)^4",
+              "result": "(x^6)^4*(x^3)^4",
+              "result_tex": "\\left(x^{6}\\right)^{4}\\cdot\\left(x^{3}\\right)^{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(x^6)^4*(x^3)^4",
+              "result": "x^24*x^12",
+              "result_tex": "x^{24}\\cdot x^{12}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 6,
+            "q": 3,
+            "n": 4
+          },
+          "symbols": [
+            "x"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(4, 3, 6)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V18",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(a^7*a^4)^4",
+          "student_tex": "\\left(a^{7}\\cdot a^{4}\\right)^{4}",
+          "answer": "a^28*a^16",
+          "final_answer": "a^28*a^16",
+          "final_tex": "a^{28}\\cdot a^{16}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(a^7*a^4)^4",
+              "result": "(a^7)^4*(a^4)^4",
+              "result_tex": "\\left(a^{7}\\right)^{4}\\cdot\\left(a^{4}\\right)^{4}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(a^7)^4*(a^4)^4",
+              "result": "a^28*a^16",
+              "result_tex": "a^{28}\\cdot a^{16}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 7,
+            "q": 4,
+            "n": 4
+          },
+          "symbols": [
+            "a"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(4, 4, 7)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V19",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(k^2*k^1)^5",
+          "student_tex": "\\left(k^{2}\\cdot k\\right)^{5}",
+          "answer": "k^10*k^5",
+          "final_answer": "k^10*k^5",
+          "final_tex": "k^{10}\\cdot k^{5}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(k^2*k^1)^5",
+              "result": "(k^2)^5*(k^1)^5",
+              "result_tex": "\\left(k^{2}\\right)^{5}\\cdot\\left(k\\right)^{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(k^2)^5*(k^1)^5",
+              "result": "k^10*k^5",
+              "result_tex": "k^{10}\\cdot k^{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 2,
+            "q": 1,
+            "n": 5
+          },
+          "symbols": [
+            "k"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(5, 1, 2)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V20",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(p^3*p^1)^5",
+          "student_tex": "\\left(p^{3}\\cdot p\\right)^{5}",
+          "answer": "p^15*p^5",
+          "final_answer": "p^15*p^5",
+          "final_tex": "p^{15}\\cdot p^{5}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(p^3*p^1)^5",
+              "result": "(p^3)^5*(p^1)^5",
+              "result_tex": "\\left(p^{3}\\right)^{5}\\cdot\\left(p\\right)^{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(p^3)^5*(p^1)^5",
+              "result": "p^15*p^5",
+              "result_tex": "p^{15}\\cdot p^{5}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 3,
+            "q": 1,
+            "n": 5
+          },
+          "symbols": [
+            "p"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(5, 1, 3)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V21",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(r^4*r^2)^5",
+          "student_tex": "\\left(r^{4}\\cdot r^{2}\\right)^{5}",
+          "answer": "r^20*r^10",
+          "final_answer": "r^20*r^10",
+          "final_tex": "r^{20}\\cdot r^{10}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(r^4*r^2)^5",
+              "result": "(r^4)^5*(r^2)^5",
+              "result_tex": "\\left(r^{4}\\right)^{5}\\cdot\\left(r^{2}\\right)^{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(r^4)^5*(r^2)^5",
+              "result": "r^20*r^10",
+              "result_tex": "r^{20}\\cdot r^{10}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 4,
+            "q": 2,
+            "n": 5
+          },
+          "symbols": [
+            "r"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(5, 2, 4)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V22",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(t^5*t^2)^5",
+          "student_tex": "\\left(t^{5}\\cdot t^{2}\\right)^{5}",
+          "answer": "t^25*t^10",
+          "final_answer": "t^25*t^10",
+          "final_tex": "t^{25}\\cdot t^{10}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(t^5*t^2)^5",
+              "result": "(t^5)^5*(t^2)^5",
+              "result_tex": "\\left(t^{5}\\right)^{5}\\cdot\\left(t^{2}\\right)^{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(t^5)^5*(t^2)^5",
+              "result": "t^25*t^10",
+              "result_tex": "t^{25}\\cdot t^{10}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 5,
+            "q": 2,
+            "n": 5
+          },
+          "symbols": [
+            "t"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(5, 2, 5)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V23",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(y^6*y^3)^5",
+          "student_tex": "\\left(y^{6}\\cdot y^{3}\\right)^{5}",
+          "answer": "y^30*y^15",
+          "final_answer": "y^30*y^15",
+          "final_tex": "y^{30}\\cdot y^{15}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(y^6*y^3)^5",
+              "result": "(y^6)^5*(y^3)^5",
+              "result_tex": "\\left(y^{6}\\right)^{5}\\cdot\\left(y^{3}\\right)^{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(y^6)^5*(y^3)^5",
+              "result": "y^30*y^15",
+              "result_tex": "y^{30}\\cdot y^{15}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 6,
+            "q": 3,
+            "n": 5
+          },
+          "symbols": [
+            "y"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(5, 3, 6)"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F04-V24",
+          "prompt": "Rewrite using the power-of-a-product rule. Leave the answer as a product of powers.",
+          "student_math": "(b^7*b^4)^5",
+          "student_tex": "\\left(b^{7}\\cdot b^{4}\\right)^{5}",
+          "answer": "b^35*b^20",
+          "final_answer": "b^35*b^20",
+          "final_tex": "b^{35}\\cdot b^{20}",
+          "steps": [
+            {
+              "instruction": "Distribute the outside power to both factors.",
+              "current": "(b^7*b^4)^5",
+              "result": "(b^7)^5*(b^4)^5",
+              "result_tex": "\\left(b^{7}\\right)^{5}\\cdot\\left(b^{4}\\right)^{5}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents for each factor; leave the result as a product.",
+              "current": "(b^7)^5*(b^4)^5",
+              "result": "b^35*b^20",
+              "result_tex": "b^{35}\\cdot b^{20}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 7,
+            "q": 4,
+            "n": 5
+          },
+          "symbols": [
+            "b"
+          ],
+          "nonzero_symbols": [],
+          "operation_count": 1,
+          "normalized_signature": "(5, 4, 7)"
         }
       ],
       "worked_reviews": {
         "S27-CH03-LG31-L1-F04-V24": {
-          "status": "NEEDS_CHANGES",
+          "status": "NEEDS_APPROVAL",
           "comment": "your final answer is actually jsut the answer to step 1.",
-          "reviewed_content_sha256": "8b84a74dcc9e0c9f34815b94e21c53a694617087bd11fcd5ca46d74aa0548137",
-          "reviewed_utc": "2026-12-24T17:05:34.718161+00:00"
+          "previous_reviewed_utc": "2026-12-24T17:05:34.718161+00:00"
+        },
+        "S27-CH03-LG31-L1-F04-V01": {
+          "status": "NEEDS_APPROVAL",
+          "comment": "final answer is actually answer to step 1",
+          "previous_reviewed_utc": "2026-12-24T17:43:28.959309+00:00"
+        }
+      },
+      "review_resolution": {
+        "question": {
+          "status": "FIXED_AWAITING_REVIEW",
+          "source_bank_sha256": "2e0fd4b18e2f911eaf23dd47cc276741f81c954d97c47275cb80f52c048d3477",
+          "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+          "teacher_feedback": "outer power is always 2",
+          "qa": "24 structural question rewrites independently revalidated"
+        },
+        "worked": {
+          "S27-CH03-LG31-L1-F04-V01": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "92407f44db778cf40dd88f133106581ef1104e51a7cf47e81c514c2ffc1a6265",
+            "prior_review": {
+              "status": "NEEDS_CHANGES",
+              "comment": "final answer is actually answer to step 1",
+              "reviewed_content_sha256": "ad6bcb5a329419a33346c17a6732380f8ba4a5e59d9225e01d671f8d82b672d5",
+              "reviewed_utc": "2026-12-24T17:43:28.959309+00:00"
+            },
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V02": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "9f903848b2ceed2ec08b38fd7eba1b2c0286fdb68d4c22ed7e3b4bcad26a8235",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V03": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "fab0ae6d8d325fdb64961bd4aafc9ab405561385937582c5cb3a3ced9f2ac91f",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V04": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "e00369e05a2887d54c50f0dac31e9dc7eec7211a578b55a19f27f2b67ad28362",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V05": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "3d3964888037122a025beeb3238c713c13c0d9f860f4f86612da9e8a5e8b0080",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V06": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "29aadb5abb2deab9e853233a49b1a90030f71502fde282e308313a274d05e580",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V07": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "60e817ae8bf0da0c378287989aaaad95351c8703418d8016fdcf12924578ad65",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V08": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "7f989ef4286349399cfc75a5e4ac13f2bed90f1430d422c4fa6fb3766bfc0a81",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V09": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "9ce31da6fea0d4c1de64433d80106b9361e7ce7b6e98b3fa8c14b34571930993",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V10": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "a2298f56461f4388cfac1b80ecade71b963aaa69f3c9a54d8315b4a471af2aa5",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V11": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "ca4d4e4f6c864d19cc3968f34cc4bd9d8af6093434a8ffe5bff0a9ffcb3858de",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V12": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "d685276e1b1fcfeb9a665ee743145a07abf9f51265e444ef07096a40587d501d",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V13": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "9aff994e629332694568272d4bf0db2e50696408c3218b635505babe7604b67d",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V14": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "9c580011d55f2f241f3b2cff1c1f8cee80e0db93e7c70a367bf02e8dc00b9175",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V15": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "544305e946aa6bdd257ef7fd85d13fcb893d41c6d0dcf121f3d75ea7a0676f49",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V16": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "d64ebde6f474b7a0d6c6eb7f5534afa0e5ce7f3ad0b23c6d9f110dd0cade8e2e",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V17": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "a72567ae49ef563ae4ad490b352031a4c546f7cdaa32590ff756b92817698d6d",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V18": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "0e45852df5cb7cc034c83389079f5aeeaa5a236de5e0e83ba0bceb9125319aaa",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V19": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "03396972526d30e81efdd700bdec5f1d5913c16f0ae96dd71cec5453613dbcbe",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V20": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "b267e13df1ff0864ea4bff558c38aae21222d2786dc5189a44b5ea30c4d9aac6",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V21": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "39c34a83c9823302dafa56ab0bb5a4ae65700b60e73f0b4f5572166eb7e31095",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V22": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "7421873385ba9cd149bf6459a12e1277b04aa0c17320a83dc68872540f00a7fd",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V23": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "073ce7c7f4cf2036d2c3222a96b61db9ce0f0fc0c340131718d2ad93aeaa4b14",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F04-V24": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "696a0e88aa5f34668f2b238ed921d889da96fcc330d4446ff2517ac6e3c36d87",
+            "prior_review": {
+              "status": "NEEDS_CHANGES",
+              "comment": "your final answer is actually jsut the answer to step 1.",
+              "reviewed_content_sha256": "8b84a74dcc9e0c9f34815b94e21c53a694617087bd11fcd5ca46d74aa0548137",
+              "reviewed_utc": "2026-12-24T17:05:34.718161+00:00"
+            },
+            "qa": "Question and worked steps reauthored; independently checked"
+          }
         }
       }
     },
@@ -3923,15 +4259,11 @@
       "teacher_level": "level_1",
       "kind": "lg31_power_quotient",
       "category": "core",
-      "status": "NEEDS_CHANGES",
+      "status": "NEEDS_APPROVAL",
       "assessment_eligible": false,
       "approved_variant_ids": [],
       "teacher_comments": "all outer exponents are 2",
-      "pending_request": {
-        "decision": "needs_changes",
-        "comment": "all outer exponents are 2",
-        "source_variant_id": "S27-CH03-LG31-L1-F05-V24"
-      },
+      "pending_request": null,
       "source_evidence_family": "Power of a Quotient — One Variable Symbol",
       "purpose": "Teacher review: evidence of power quotient; independently checked exponent properties.",
       "layout": {
@@ -3948,15 +4280,22 @@
           "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume x is nonzero.",
           "student_math": "(x^2/x^1)^2",
           "student_tex": "\\left(\\frac{x^{2}}{x}\\right)^{2}",
-          "answer": "(x^2)^2/(x^1)^2",
-          "final_answer": "(x^2)^2/(x^1)^2",
-          "final_tex": "\\frac{\\left(x^{2}\\right)^{2}}{\\left(x\\right)^{2}}",
+          "answer": "x^4/x^2",
+          "final_answer": "x^4/x^2",
+          "final_tex": "\\frac{x^{4}}{x^{2}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
+              "instruction": "Apply the outside power to the numerator and denominator.",
               "current": "(x^2/x^1)^2",
               "result": "(x^2)^2/(x^1)^2",
               "result_tex": "\\frac{\\left(x^{2}\\right)^{2}}{\\left(x\\right)^{2}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(x^2)^2/(x^1)^2",
+              "result": "x^4/x^2",
+              "result_tex": "\\frac{x^{4}}{x^{2}}",
               "representation": "algebra"
             }
           ],
@@ -3979,15 +4318,22 @@
           "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume a is nonzero.",
           "student_math": "(a^3/a^1)^2",
           "student_tex": "\\left(\\frac{a^{3}}{a}\\right)^{2}",
-          "answer": "(a^3)^2/(a^1)^2",
-          "final_answer": "(a^3)^2/(a^1)^2",
-          "final_tex": "\\frac{\\left(a^{3}\\right)^{2}}{\\left(a\\right)^{2}}",
+          "answer": "a^6/a^2",
+          "final_answer": "a^6/a^2",
+          "final_tex": "\\frac{a^{6}}{a^{2}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
+              "instruction": "Apply the outside power to the numerator and denominator.",
               "current": "(a^3/a^1)^2",
               "result": "(a^3)^2/(a^1)^2",
               "result_tex": "\\frac{\\left(a^{3}\\right)^{2}}{\\left(a\\right)^{2}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(a^3)^2/(a^1)^2",
+              "result": "a^6/a^2",
+              "result_tex": "\\frac{a^{6}}{a^{2}}",
               "representation": "algebra"
             }
           ],
@@ -4008,234 +4354,24 @@
         {
           "id": "S27-CH03-LG31-L1-F05-V03",
           "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume k is nonzero.",
-          "student_math": "(k^4/k^1)^2",
-          "student_tex": "\\left(\\frac{k^{4}}{k}\\right)^{2}",
-          "answer": "(k^4)^2/(k^1)^2",
-          "final_answer": "(k^4)^2/(k^1)^2",
-          "final_tex": "\\frac{\\left(k^{4}\\right)^{2}}{\\left(k\\right)^{2}}",
+          "student_math": "(k^4/k^2)^2",
+          "student_tex": "\\left(\\frac{k^{4}}{k^{2}}\\right)^{2}",
+          "answer": "k^8/k^4",
+          "final_answer": "k^8/k^4",
+          "final_tex": "\\frac{k^{8}}{k^{4}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(k^4/k^1)^2",
-              "result": "(k^4)^2/(k^1)^2",
-              "result_tex": "\\frac{\\left(k^{4}\\right)^{2}}{\\left(k\\right)^{2}}",
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(k^4/k^2)^2",
+              "result": "(k^4)^2/(k^2)^2",
+              "result_tex": "\\frac{\\left(k^{4}\\right)^{2}}{\\left(k^{2}\\right)^{2}}",
               "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 4,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "k"
-          ],
-          "nonzero_symbols": [
-            "k"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 4), ('q', 1))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V04",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume p is nonzero.",
-          "student_math": "(p^5/p^1)^2",
-          "student_tex": "\\left(\\frac{p^{5}}{p}\\right)^{2}",
-          "answer": "(p^5)^2/(p^1)^2",
-          "final_answer": "(p^5)^2/(p^1)^2",
-          "final_tex": "\\frac{\\left(p^{5}\\right)^{2}}{\\left(p\\right)^{2}}",
-          "steps": [
+            },
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(p^5/p^1)^2",
-              "result": "(p^5)^2/(p^1)^2",
-              "result_tex": "\\frac{\\left(p^{5}\\right)^{2}}{\\left(p\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 5,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "p"
-          ],
-          "nonzero_symbols": [
-            "p"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 5), ('q', 1))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V05",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume r is nonzero.",
-          "student_math": "(r^6/r^1)^2",
-          "student_tex": "\\left(\\frac{r^{6}}{r}\\right)^{2}",
-          "answer": "(r^6)^2/(r^1)^2",
-          "final_answer": "(r^6)^2/(r^1)^2",
-          "final_tex": "\\frac{\\left(r^{6}\\right)^{2}}{\\left(r\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(r^6/r^1)^2",
-              "result": "(r^6)^2/(r^1)^2",
-              "result_tex": "\\frac{\\left(r^{6}\\right)^{2}}{\\left(r\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 6,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "r"
-          ],
-          "nonzero_symbols": [
-            "r"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 6), ('q', 1))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V06",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume t is nonzero.",
-          "student_math": "(t^7/t^1)^2",
-          "student_tex": "\\left(\\frac{t^{7}}{t}\\right)^{2}",
-          "answer": "(t^7)^2/(t^1)^2",
-          "final_answer": "(t^7)^2/(t^1)^2",
-          "final_tex": "\\frac{\\left(t^{7}\\right)^{2}}{\\left(t\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(t^7/t^1)^2",
-              "result": "(t^7)^2/(t^1)^2",
-              "result_tex": "\\frac{\\left(t^{7}\\right)^{2}}{\\left(t\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 7,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "t"
-          ],
-          "nonzero_symbols": [
-            "t"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 7), ('q', 1))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V07",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume y is nonzero.",
-          "student_math": "(y^8/y^1)^2",
-          "student_tex": "\\left(\\frac{y^{8}}{y}\\right)^{2}",
-          "answer": "(y^8)^2/(y^1)^2",
-          "final_answer": "(y^8)^2/(y^1)^2",
-          "final_tex": "\\frac{\\left(y^{8}\\right)^{2}}{\\left(y\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(y^8/y^1)^2",
-              "result": "(y^8)^2/(y^1)^2",
-              "result_tex": "\\frac{\\left(y^{8}\\right)^{2}}{\\left(y\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 8,
-            "q": 1,
-            "n": 2
-          },
-          "symbols": [
-            "y"
-          ],
-          "nonzero_symbols": [
-            "y"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 8), ('q', 1))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V08",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume b is nonzero.",
-          "student_math": "(b^2/b^2)^2",
-          "student_tex": "\\left(\\frac{b^{2}}{b^{2}}\\right)^{2}",
-          "answer": "(b^2)^2/(b^2)^2",
-          "final_answer": "(b^2)^2/(b^2)^2",
-          "final_tex": "\\frac{\\left(b^{2}\\right)^{2}}{\\left(b^{2}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(b^2/b^2)^2",
-              "result": "(b^2)^2/(b^2)^2",
-              "result_tex": "\\frac{\\left(b^{2}\\right)^{2}}{\\left(b^{2}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 2,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "b"
-          ],
-          "nonzero_symbols": [
-            "b"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 2), ('q', 2))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V09",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume m is nonzero.",
-          "student_math": "(m^3/m^2)^2",
-          "student_tex": "\\left(\\frac{m^{3}}{m^{2}}\\right)^{2}",
-          "answer": "(m^3)^2/(m^2)^2",
-          "final_answer": "(m^3)^2/(m^2)^2",
-          "final_tex": "\\frac{\\left(m^{3}\\right)^{2}}{\\left(m^{2}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(m^3/m^2)^2",
-              "result": "(m^3)^2/(m^2)^2",
-              "result_tex": "\\frac{\\left(m^{3}\\right)^{2}}{\\left(m^{2}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 3,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "m"
-          ],
-          "nonzero_symbols": [
-            "m"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 3), ('q', 2))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V10",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume q is nonzero.",
-          "student_math": "(q^4/q^2)^2",
-          "student_tex": "\\left(\\frac{q^{4}}{q^{2}}\\right)^{2}",
-          "answer": "(q^4)^2/(q^2)^2",
-          "final_answer": "(q^4)^2/(q^2)^2",
-          "final_tex": "\\frac{\\left(q^{4}\\right)^{2}}{\\left(q^{2}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(q^4/q^2)^2",
-              "result": "(q^4)^2/(q^2)^2",
-              "result_tex": "\\frac{\\left(q^{4}\\right)^{2}}{\\left(q^{2}\\right)^{2}}",
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(k^4)^2/(k^2)^2",
+              "result": "k^8/k^4",
+              "result_tex": "\\frac{k^{8}}{k^{4}}",
               "representation": "algebra"
             }
           ],
@@ -4245,28 +4381,35 @@
             "n": 2
           },
           "symbols": [
-            "q"
+            "k"
           ],
           "nonzero_symbols": [
-            "q"
+            "k"
           ],
           "operation_count": 1,
           "normalized_signature": "(('n', 2), ('p', 4), ('q', 2))"
         },
         {
-          "id": "S27-CH03-LG31-L1-F05-V11",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume s is nonzero.",
-          "student_math": "(s^5/s^2)^2",
-          "student_tex": "\\left(\\frac{s^{5}}{s^{2}}\\right)^{2}",
-          "answer": "(s^5)^2/(s^2)^2",
-          "final_answer": "(s^5)^2/(s^2)^2",
-          "final_tex": "\\frac{\\left(s^{5}\\right)^{2}}{\\left(s^{2}\\right)^{2}}",
+          "id": "S27-CH03-LG31-L1-F05-V04",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume p is nonzero.",
+          "student_math": "(p^5/p^2)^2",
+          "student_tex": "\\left(\\frac{p^{5}}{p^{2}}\\right)^{2}",
+          "answer": "p^10/p^4",
+          "final_answer": "p^10/p^4",
+          "final_tex": "\\frac{p^{10}}{p^{4}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(s^5/s^2)^2",
-              "result": "(s^5)^2/(s^2)^2",
-              "result_tex": "\\frac{\\left(s^{5}\\right)^{2}}{\\left(s^{2}\\right)^{2}}",
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(p^5/p^2)^2",
+              "result": "(p^5)^2/(p^2)^2",
+              "result_tex": "\\frac{\\left(p^{5}\\right)^{2}}{\\left(p^{2}\\right)^{2}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(p^5)^2/(p^2)^2",
+              "result": "p^10/p^4",
+              "result_tex": "\\frac{p^{10}}{p^{4}}",
               "representation": "algebra"
             }
           ],
@@ -4276,245 +4419,35 @@
             "n": 2
           },
           "symbols": [
-            "s"
+            "p"
           ],
           "nonzero_symbols": [
-            "s"
+            "p"
           ],
           "operation_count": 1,
           "normalized_signature": "(('n', 2), ('p', 5), ('q', 2))"
         },
         {
-          "id": "S27-CH03-LG31-L1-F05-V12",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume u is nonzero.",
-          "student_math": "(u^6/u^2)^2",
-          "student_tex": "\\left(\\frac{u^{6}}{u^{2}}\\right)^{2}",
-          "answer": "(u^6)^2/(u^2)^2",
-          "final_answer": "(u^6)^2/(u^2)^2",
-          "final_tex": "\\frac{\\left(u^{6}\\right)^{2}}{\\left(u^{2}\\right)^{2}}",
+          "id": "S27-CH03-LG31-L1-F05-V05",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume r is nonzero.",
+          "student_math": "(r^6/r^3)^2",
+          "student_tex": "\\left(\\frac{r^{6}}{r^{3}}\\right)^{2}",
+          "answer": "r^12/r^6",
+          "final_answer": "r^12/r^6",
+          "final_tex": "\\frac{r^{12}}{r^{6}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(u^6/u^2)^2",
-              "result": "(u^6)^2/(u^2)^2",
-              "result_tex": "\\frac{\\left(u^{6}\\right)^{2}}{\\left(u^{2}\\right)^{2}}",
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(r^6/r^3)^2",
+              "result": "(r^6)^2/(r^3)^2",
+              "result_tex": "\\frac{\\left(r^{6}\\right)^{2}}{\\left(r^{3}\\right)^{2}}",
               "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 6,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "u"
-          ],
-          "nonzero_symbols": [
-            "u"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 6), ('q', 2))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V13",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume z is nonzero.",
-          "student_math": "(z^7/z^2)^2",
-          "student_tex": "\\left(\\frac{z^{7}}{z^{2}}\\right)^{2}",
-          "answer": "(z^7)^2/(z^2)^2",
-          "final_answer": "(z^7)^2/(z^2)^2",
-          "final_tex": "\\frac{\\left(z^{7}\\right)^{2}}{\\left(z^{2}\\right)^{2}}",
-          "steps": [
+            },
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(z^7/z^2)^2",
-              "result": "(z^7)^2/(z^2)^2",
-              "result_tex": "\\frac{\\left(z^{7}\\right)^{2}}{\\left(z^{2}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 7,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "z"
-          ],
-          "nonzero_symbols": [
-            "z"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 7), ('q', 2))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V14",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume c is nonzero.",
-          "student_math": "(c^8/c^2)^2",
-          "student_tex": "\\left(\\frac{c^{8}}{c^{2}}\\right)^{2}",
-          "answer": "(c^8)^2/(c^2)^2",
-          "final_answer": "(c^8)^2/(c^2)^2",
-          "final_tex": "\\frac{\\left(c^{8}\\right)^{2}}{\\left(c^{2}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(c^8/c^2)^2",
-              "result": "(c^8)^2/(c^2)^2",
-              "result_tex": "\\frac{\\left(c^{8}\\right)^{2}}{\\left(c^{2}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 8,
-            "q": 2,
-            "n": 2
-          },
-          "symbols": [
-            "c"
-          ],
-          "nonzero_symbols": [
-            "c"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 8), ('q', 2))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V15",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume n is nonzero.",
-          "student_math": "(n^2/n^3)^2",
-          "student_tex": "\\left(\\frac{n^{2}}{n^{3}}\\right)^{2}",
-          "answer": "(n^2)^2/(n^3)^2",
-          "final_answer": "(n^2)^2/(n^3)^2",
-          "final_tex": "\\frac{\\left(n^{2}\\right)^{2}}{\\left(n^{3}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(n^2/n^3)^2",
-              "result": "(n^2)^2/(n^3)^2",
-              "result_tex": "\\frac{\\left(n^{2}\\right)^{2}}{\\left(n^{3}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 2,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "n"
-          ],
-          "nonzero_symbols": [
-            "n"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 2), ('q', 3))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V16",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume v is nonzero.",
-          "student_math": "(v^3/v^3)^2",
-          "student_tex": "\\left(\\frac{v^{3}}{v^{3}}\\right)^{2}",
-          "answer": "(v^3)^2/(v^3)^2",
-          "final_answer": "(v^3)^2/(v^3)^2",
-          "final_tex": "\\frac{\\left(v^{3}\\right)^{2}}{\\left(v^{3}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(v^3/v^3)^2",
-              "result": "(v^3)^2/(v^3)^2",
-              "result_tex": "\\frac{\\left(v^{3}\\right)^{2}}{\\left(v^{3}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 3,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "v"
-          ],
-          "nonzero_symbols": [
-            "v"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 3), ('q', 3))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V17",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume x is nonzero.",
-          "student_math": "(x^4/x^3)^2",
-          "student_tex": "\\left(\\frac{x^{4}}{x^{3}}\\right)^{2}",
-          "answer": "(x^4)^2/(x^3)^2",
-          "final_answer": "(x^4)^2/(x^3)^2",
-          "final_tex": "\\frac{\\left(x^{4}\\right)^{2}}{\\left(x^{3}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(x^4/x^3)^2",
-              "result": "(x^4)^2/(x^3)^2",
-              "result_tex": "\\frac{\\left(x^{4}\\right)^{2}}{\\left(x^{3}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 4,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "x"
-          ],
-          "nonzero_symbols": [
-            "x"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 4), ('q', 3))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V18",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume a is nonzero.",
-          "student_math": "(a^5/a^3)^2",
-          "student_tex": "\\left(\\frac{a^{5}}{a^{3}}\\right)^{2}",
-          "answer": "(a^5)^2/(a^3)^2",
-          "final_answer": "(a^5)^2/(a^3)^2",
-          "final_tex": "\\frac{\\left(a^{5}\\right)^{2}}{\\left(a^{3}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(a^5/a^3)^2",
-              "result": "(a^5)^2/(a^3)^2",
-              "result_tex": "\\frac{\\left(a^{5}\\right)^{2}}{\\left(a^{3}\\right)^{2}}",
-              "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 5,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "a"
-          ],
-          "nonzero_symbols": [
-            "a"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 5), ('q', 3))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V19",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume k is nonzero.",
-          "student_math": "(k^6/k^3)^2",
-          "student_tex": "\\left(\\frac{k^{6}}{k^{3}}\\right)^{2}",
-          "answer": "(k^6)^2/(k^3)^2",
-          "final_answer": "(k^6)^2/(k^3)^2",
-          "final_tex": "\\frac{\\left(k^{6}\\right)^{2}}{\\left(k^{3}\\right)^{2}}",
-          "steps": [
-            {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(k^6/k^3)^2",
-              "result": "(k^6)^2/(k^3)^2",
-              "result_tex": "\\frac{\\left(k^{6}\\right)^{2}}{\\left(k^{3}\\right)^{2}}",
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(r^6)^2/(r^3)^2",
+              "result": "r^12/r^6",
+              "result_tex": "\\frac{r^{12}}{r^{6}}",
               "representation": "algebra"
             }
           ],
@@ -4524,159 +4457,726 @@
             "n": 2
           },
           "symbols": [
-            "k"
+            "r"
           ],
           "nonzero_symbols": [
-            "k"
+            "r"
           ],
           "operation_count": 1,
           "normalized_signature": "(('n', 2), ('p', 6), ('q', 3))"
         },
         {
-          "id": "S27-CH03-LG31-L1-F05-V20",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume p is nonzero.",
-          "student_math": "(p^7/p^3)^2",
-          "student_tex": "\\left(\\frac{p^{7}}{p^{3}}\\right)^{2}",
-          "answer": "(p^7)^2/(p^3)^2",
-          "final_answer": "(p^7)^2/(p^3)^2",
-          "final_tex": "\\frac{\\left(p^{7}\\right)^{2}}{\\left(p^{3}\\right)^{2}}",
+          "id": "S27-CH03-LG31-L1-F05-V06",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume t is nonzero.",
+          "student_math": "(t^7/t^4)^2",
+          "student_tex": "\\left(\\frac{t^{7}}{t^{4}}\\right)^{2}",
+          "answer": "t^14/t^8",
+          "final_answer": "t^14/t^8",
+          "final_tex": "\\frac{t^{14}}{t^{8}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(p^7/p^3)^2",
-              "result": "(p^7)^2/(p^3)^2",
-              "result_tex": "\\frac{\\left(p^{7}\\right)^{2}}{\\left(p^{3}\\right)^{2}}",
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(t^7/t^4)^2",
+              "result": "(t^7)^2/(t^4)^2",
+              "result_tex": "\\frac{\\left(t^{7}\\right)^{2}}{\\left(t^{4}\\right)^{2}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(t^7)^2/(t^4)^2",
+              "result": "t^14/t^8",
+              "result_tex": "\\frac{t^{14}}{t^{8}}",
               "representation": "algebra"
             }
           ],
           "parameters": {
             "p": 7,
-            "q": 3,
+            "q": 4,
             "n": 2
           },
           "symbols": [
-            "p"
+            "t"
           ],
           "nonzero_symbols": [
-            "p"
+            "t"
           ],
           "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 7), ('q', 3))"
+          "normalized_signature": "(('n', 2), ('p', 7), ('q', 4))"
         },
         {
-          "id": "S27-CH03-LG31-L1-F05-V21",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume r is nonzero.",
-          "student_math": "(r^8/r^3)^2",
-          "student_tex": "\\left(\\frac{r^{8}}{r^{3}}\\right)^{2}",
-          "answer": "(r^8)^2/(r^3)^2",
-          "final_answer": "(r^8)^2/(r^3)^2",
-          "final_tex": "\\frac{\\left(r^{8}\\right)^{2}}{\\left(r^{3}\\right)^{2}}",
+          "id": "S27-CH03-LG31-L1-F05-V07",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume y is nonzero.",
+          "student_math": "(y^2/y^1)^3",
+          "student_tex": "\\left(\\frac{y^{2}}{y}\\right)^{3}",
+          "answer": "y^6/y^3",
+          "final_answer": "y^6/y^3",
+          "final_tex": "\\frac{y^{6}}{y^{3}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(r^8/r^3)^2",
-              "result": "(r^8)^2/(r^3)^2",
-              "result_tex": "\\frac{\\left(r^{8}\\right)^{2}}{\\left(r^{3}\\right)^{2}}",
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(y^2/y^1)^3",
+              "result": "(y^2)^3/(y^1)^3",
+              "result_tex": "\\frac{\\left(y^{2}\\right)^{3}}{\\left(y\\right)^{3}}",
               "representation": "algebra"
-            }
-          ],
-          "parameters": {
-            "p": 8,
-            "q": 3,
-            "n": 2
-          },
-          "symbols": [
-            "r"
-          ],
-          "nonzero_symbols": [
-            "r"
-          ],
-          "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 8), ('q', 3))"
-        },
-        {
-          "id": "S27-CH03-LG31-L1-F05-V22",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume t is nonzero.",
-          "student_math": "(t^2/t^4)^2",
-          "student_tex": "\\left(\\frac{t^{2}}{t^{4}}\\right)^{2}",
-          "answer": "(t^2)^2/(t^4)^2",
-          "final_answer": "(t^2)^2/(t^4)^2",
-          "final_tex": "\\frac{\\left(t^{2}\\right)^{2}}{\\left(t^{4}\\right)^{2}}",
-          "steps": [
+            },
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(t^2/t^4)^2",
-              "result": "(t^2)^2/(t^4)^2",
-              "result_tex": "\\frac{\\left(t^{2}\\right)^{2}}{\\left(t^{4}\\right)^{2}}",
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(y^2)^3/(y^1)^3",
+              "result": "y^6/y^3",
+              "result_tex": "\\frac{y^{6}}{y^{3}}",
               "representation": "algebra"
             }
           ],
           "parameters": {
             "p": 2,
-            "q": 4,
-            "n": 2
+            "q": 1,
+            "n": 3
           },
           "symbols": [
-            "t"
+            "y"
           ],
           "nonzero_symbols": [
-            "t"
+            "y"
           ],
           "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 2), ('q', 4))"
+          "normalized_signature": "(('n', 3), ('p', 2), ('q', 1))"
         },
         {
-          "id": "S27-CH03-LG31-L1-F05-V23",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume y is nonzero.",
-          "student_math": "(y^3/y^4)^2",
-          "student_tex": "\\left(\\frac{y^{3}}{y^{4}}\\right)^{2}",
-          "answer": "(y^3)^2/(y^4)^2",
-          "final_answer": "(y^3)^2/(y^4)^2",
-          "final_tex": "\\frac{\\left(y^{3}\\right)^{2}}{\\left(y^{4}\\right)^{2}}",
+          "id": "S27-CH03-LG31-L1-F05-V08",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume b is nonzero.",
+          "student_math": "(b^3/b^1)^3",
+          "student_tex": "\\left(\\frac{b^{3}}{b}\\right)^{3}",
+          "answer": "b^9/b^3",
+          "final_answer": "b^9/b^3",
+          "final_tex": "\\frac{b^{9}}{b^{3}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(y^3/y^4)^2",
-              "result": "(y^3)^2/(y^4)^2",
-              "result_tex": "\\frac{\\left(y^{3}\\right)^{2}}{\\left(y^{4}\\right)^{2}}",
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(b^3/b^1)^3",
+              "result": "(b^3)^3/(b^1)^3",
+              "result_tex": "\\frac{\\left(b^{3}\\right)^{3}}{\\left(b\\right)^{3}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(b^3)^3/(b^1)^3",
+              "result": "b^9/b^3",
+              "result_tex": "\\frac{b^{9}}{b^{3}}",
               "representation": "algebra"
             }
           ],
           "parameters": {
             "p": 3,
-            "q": 4,
-            "n": 2
+            "q": 1,
+            "n": 3
           },
           "symbols": [
-            "y"
+            "b"
           ],
           "nonzero_symbols": [
-            "y"
+            "b"
           ],
           "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 3), ('q', 4))"
+          "normalized_signature": "(('n', 3), ('p', 3), ('q', 1))"
         },
         {
-          "id": "S27-CH03-LG31-L1-F05-V24",
-          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume b is nonzero.",
-          "student_math": "(b^4/b^4)^2",
-          "student_tex": "\\left(\\frac{b^{4}}{b^{4}}\\right)^{2}",
-          "answer": "(b^4)^2/(b^4)^2",
-          "final_answer": "(b^4)^2/(b^4)^2",
-          "final_tex": "\\frac{\\left(b^{4}\\right)^{2}}{\\left(b^{4}\\right)^{2}}",
+          "id": "S27-CH03-LG31-L1-F05-V09",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume m is nonzero.",
+          "student_math": "(m^4/m^2)^3",
+          "student_tex": "\\left(\\frac{m^{4}}{m^{2}}\\right)^{3}",
+          "answer": "m^12/m^6",
+          "final_answer": "m^12/m^6",
+          "final_tex": "\\frac{m^{12}}{m^{6}}",
           "steps": [
             {
-              "instruction": "Raise the numerator and denominator to the outside power.",
-              "current": "(b^4/b^4)^2",
-              "result": "(b^4)^2/(b^4)^2",
-              "result_tex": "\\frac{\\left(b^{4}\\right)^{2}}{\\left(b^{4}\\right)^{2}}",
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(m^4/m^2)^3",
+              "result": "(m^4)^3/(m^2)^3",
+              "result_tex": "\\frac{\\left(m^{4}\\right)^{3}}{\\left(m^{2}\\right)^{3}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(m^4)^3/(m^2)^3",
+              "result": "m^12/m^6",
+              "result_tex": "\\frac{m^{12}}{m^{6}}",
               "representation": "algebra"
             }
           ],
           "parameters": {
             "p": 4,
+            "q": 2,
+            "n": 3
+          },
+          "symbols": [
+            "m"
+          ],
+          "nonzero_symbols": [
+            "m"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 3), ('p', 4), ('q', 2))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V10",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume q is nonzero.",
+          "student_math": "(q^5/q^2)^3",
+          "student_tex": "\\left(\\frac{q^{5}}{q^{2}}\\right)^{3}",
+          "answer": "q^15/q^6",
+          "final_answer": "q^15/q^6",
+          "final_tex": "\\frac{q^{15}}{q^{6}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(q^5/q^2)^3",
+              "result": "(q^5)^3/(q^2)^3",
+              "result_tex": "\\frac{\\left(q^{5}\\right)^{3}}{\\left(q^{2}\\right)^{3}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(q^5)^3/(q^2)^3",
+              "result": "q^15/q^6",
+              "result_tex": "\\frac{q^{15}}{q^{6}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 5,
+            "q": 2,
+            "n": 3
+          },
+          "symbols": [
+            "q"
+          ],
+          "nonzero_symbols": [
+            "q"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 3), ('p', 5), ('q', 2))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V11",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume s is nonzero.",
+          "student_math": "(s^6/s^3)^3",
+          "student_tex": "\\left(\\frac{s^{6}}{s^{3}}\\right)^{3}",
+          "answer": "s^18/s^9",
+          "final_answer": "s^18/s^9",
+          "final_tex": "\\frac{s^{18}}{s^{9}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(s^6/s^3)^3",
+              "result": "(s^6)^3/(s^3)^3",
+              "result_tex": "\\frac{\\left(s^{6}\\right)^{3}}{\\left(s^{3}\\right)^{3}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(s^6)^3/(s^3)^3",
+              "result": "s^18/s^9",
+              "result_tex": "\\frac{s^{18}}{s^{9}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 6,
+            "q": 3,
+            "n": 3
+          },
+          "symbols": [
+            "s"
+          ],
+          "nonzero_symbols": [
+            "s"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 3), ('p', 6), ('q', 3))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V12",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume u is nonzero.",
+          "student_math": "(u^7/u^4)^3",
+          "student_tex": "\\left(\\frac{u^{7}}{u^{4}}\\right)^{3}",
+          "answer": "u^21/u^12",
+          "final_answer": "u^21/u^12",
+          "final_tex": "\\frac{u^{21}}{u^{12}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(u^7/u^4)^3",
+              "result": "(u^7)^3/(u^4)^3",
+              "result_tex": "\\frac{\\left(u^{7}\\right)^{3}}{\\left(u^{4}\\right)^{3}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(u^7)^3/(u^4)^3",
+              "result": "u^21/u^12",
+              "result_tex": "\\frac{u^{21}}{u^{12}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 7,
             "q": 4,
-            "n": 2
+            "n": 3
+          },
+          "symbols": [
+            "u"
+          ],
+          "nonzero_symbols": [
+            "u"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 3), ('p', 7), ('q', 4))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V13",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume z is nonzero.",
+          "student_math": "(z^2/z^1)^4",
+          "student_tex": "\\left(\\frac{z^{2}}{z}\\right)^{4}",
+          "answer": "z^8/z^4",
+          "final_answer": "z^8/z^4",
+          "final_tex": "\\frac{z^{8}}{z^{4}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(z^2/z^1)^4",
+              "result": "(z^2)^4/(z^1)^4",
+              "result_tex": "\\frac{\\left(z^{2}\\right)^{4}}{\\left(z\\right)^{4}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(z^2)^4/(z^1)^4",
+              "result": "z^8/z^4",
+              "result_tex": "\\frac{z^{8}}{z^{4}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 2,
+            "q": 1,
+            "n": 4
+          },
+          "symbols": [
+            "z"
+          ],
+          "nonzero_symbols": [
+            "z"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 4), ('p', 2), ('q', 1))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V14",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume c is nonzero.",
+          "student_math": "(c^3/c^1)^4",
+          "student_tex": "\\left(\\frac{c^{3}}{c}\\right)^{4}",
+          "answer": "c^12/c^4",
+          "final_answer": "c^12/c^4",
+          "final_tex": "\\frac{c^{12}}{c^{4}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(c^3/c^1)^4",
+              "result": "(c^3)^4/(c^1)^4",
+              "result_tex": "\\frac{\\left(c^{3}\\right)^{4}}{\\left(c\\right)^{4}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(c^3)^4/(c^1)^4",
+              "result": "c^12/c^4",
+              "result_tex": "\\frac{c^{12}}{c^{4}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 3,
+            "q": 1,
+            "n": 4
+          },
+          "symbols": [
+            "c"
+          ],
+          "nonzero_symbols": [
+            "c"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 4), ('p', 3), ('q', 1))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V15",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume n is nonzero.",
+          "student_math": "(n^4/n^2)^4",
+          "student_tex": "\\left(\\frac{n^{4}}{n^{2}}\\right)^{4}",
+          "answer": "n^16/n^8",
+          "final_answer": "n^16/n^8",
+          "final_tex": "\\frac{n^{16}}{n^{8}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(n^4/n^2)^4",
+              "result": "(n^4)^4/(n^2)^4",
+              "result_tex": "\\frac{\\left(n^{4}\\right)^{4}}{\\left(n^{2}\\right)^{4}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(n^4)^4/(n^2)^4",
+              "result": "n^16/n^8",
+              "result_tex": "\\frac{n^{16}}{n^{8}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 4,
+            "q": 2,
+            "n": 4
+          },
+          "symbols": [
+            "n"
+          ],
+          "nonzero_symbols": [
+            "n"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 4), ('p', 4), ('q', 2))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V16",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume v is nonzero.",
+          "student_math": "(v^5/v^2)^4",
+          "student_tex": "\\left(\\frac{v^{5}}{v^{2}}\\right)^{4}",
+          "answer": "v^20/v^8",
+          "final_answer": "v^20/v^8",
+          "final_tex": "\\frac{v^{20}}{v^{8}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(v^5/v^2)^4",
+              "result": "(v^5)^4/(v^2)^4",
+              "result_tex": "\\frac{\\left(v^{5}\\right)^{4}}{\\left(v^{2}\\right)^{4}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(v^5)^4/(v^2)^4",
+              "result": "v^20/v^8",
+              "result_tex": "\\frac{v^{20}}{v^{8}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 5,
+            "q": 2,
+            "n": 4
+          },
+          "symbols": [
+            "v"
+          ],
+          "nonzero_symbols": [
+            "v"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 4), ('p', 5), ('q', 2))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V17",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume x is nonzero.",
+          "student_math": "(x^6/x^3)^4",
+          "student_tex": "\\left(\\frac{x^{6}}{x^{3}}\\right)^{4}",
+          "answer": "x^24/x^12",
+          "final_answer": "x^24/x^12",
+          "final_tex": "\\frac{x^{24}}{x^{12}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(x^6/x^3)^4",
+              "result": "(x^6)^4/(x^3)^4",
+              "result_tex": "\\frac{\\left(x^{6}\\right)^{4}}{\\left(x^{3}\\right)^{4}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(x^6)^4/(x^3)^4",
+              "result": "x^24/x^12",
+              "result_tex": "\\frac{x^{24}}{x^{12}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 6,
+            "q": 3,
+            "n": 4
+          },
+          "symbols": [
+            "x"
+          ],
+          "nonzero_symbols": [
+            "x"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 4), ('p', 6), ('q', 3))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V18",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume a is nonzero.",
+          "student_math": "(a^7/a^4)^4",
+          "student_tex": "\\left(\\frac{a^{7}}{a^{4}}\\right)^{4}",
+          "answer": "a^28/a^16",
+          "final_answer": "a^28/a^16",
+          "final_tex": "\\frac{a^{28}}{a^{16}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(a^7/a^4)^4",
+              "result": "(a^7)^4/(a^4)^4",
+              "result_tex": "\\frac{\\left(a^{7}\\right)^{4}}{\\left(a^{4}\\right)^{4}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(a^7)^4/(a^4)^4",
+              "result": "a^28/a^16",
+              "result_tex": "\\frac{a^{28}}{a^{16}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 7,
+            "q": 4,
+            "n": 4
+          },
+          "symbols": [
+            "a"
+          ],
+          "nonzero_symbols": [
+            "a"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 4), ('p', 7), ('q', 4))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V19",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume k is nonzero.",
+          "student_math": "(k^2/k^1)^5",
+          "student_tex": "\\left(\\frac{k^{2}}{k}\\right)^{5}",
+          "answer": "k^10/k^5",
+          "final_answer": "k^10/k^5",
+          "final_tex": "\\frac{k^{10}}{k^{5}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(k^2/k^1)^5",
+              "result": "(k^2)^5/(k^1)^5",
+              "result_tex": "\\frac{\\left(k^{2}\\right)^{5}}{\\left(k\\right)^{5}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(k^2)^5/(k^1)^5",
+              "result": "k^10/k^5",
+              "result_tex": "\\frac{k^{10}}{k^{5}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 2,
+            "q": 1,
+            "n": 5
+          },
+          "symbols": [
+            "k"
+          ],
+          "nonzero_symbols": [
+            "k"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 5), ('p', 2), ('q', 1))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V20",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume p is nonzero.",
+          "student_math": "(p^3/p^1)^5",
+          "student_tex": "\\left(\\frac{p^{3}}{p}\\right)^{5}",
+          "answer": "p^15/p^5",
+          "final_answer": "p^15/p^5",
+          "final_tex": "\\frac{p^{15}}{p^{5}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(p^3/p^1)^5",
+              "result": "(p^3)^5/(p^1)^5",
+              "result_tex": "\\frac{\\left(p^{3}\\right)^{5}}{\\left(p\\right)^{5}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(p^3)^5/(p^1)^5",
+              "result": "p^15/p^5",
+              "result_tex": "\\frac{p^{15}}{p^{5}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 3,
+            "q": 1,
+            "n": 5
+          },
+          "symbols": [
+            "p"
+          ],
+          "nonzero_symbols": [
+            "p"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 5), ('p', 3), ('q', 1))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V21",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume r is nonzero.",
+          "student_math": "(r^4/r^2)^5",
+          "student_tex": "\\left(\\frac{r^{4}}{r^{2}}\\right)^{5}",
+          "answer": "r^20/r^10",
+          "final_answer": "r^20/r^10",
+          "final_tex": "\\frac{r^{20}}{r^{10}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(r^4/r^2)^5",
+              "result": "(r^4)^5/(r^2)^5",
+              "result_tex": "\\frac{\\left(r^{4}\\right)^{5}}{\\left(r^{2}\\right)^{5}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(r^4)^5/(r^2)^5",
+              "result": "r^20/r^10",
+              "result_tex": "\\frac{r^{20}}{r^{10}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 4,
+            "q": 2,
+            "n": 5
+          },
+          "symbols": [
+            "r"
+          ],
+          "nonzero_symbols": [
+            "r"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 5), ('p', 4), ('q', 2))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V22",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume t is nonzero.",
+          "student_math": "(t^5/t^2)^5",
+          "student_tex": "\\left(\\frac{t^{5}}{t^{2}}\\right)^{5}",
+          "answer": "t^25/t^10",
+          "final_answer": "t^25/t^10",
+          "final_tex": "\\frac{t^{25}}{t^{10}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(t^5/t^2)^5",
+              "result": "(t^5)^5/(t^2)^5",
+              "result_tex": "\\frac{\\left(t^{5}\\right)^{5}}{\\left(t^{2}\\right)^{5}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(t^5)^5/(t^2)^5",
+              "result": "t^25/t^10",
+              "result_tex": "\\frac{t^{25}}{t^{10}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 5,
+            "q": 2,
+            "n": 5
+          },
+          "symbols": [
+            "t"
+          ],
+          "nonzero_symbols": [
+            "t"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 5), ('p', 5), ('q', 2))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V23",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume y is nonzero.",
+          "student_math": "(y^6/y^3)^5",
+          "student_tex": "\\left(\\frac{y^{6}}{y^{3}}\\right)^{5}",
+          "answer": "y^30/y^15",
+          "final_answer": "y^30/y^15",
+          "final_tex": "\\frac{y^{30}}{y^{15}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(y^6/y^3)^5",
+              "result": "(y^6)^5/(y^3)^5",
+              "result_tex": "\\frac{\\left(y^{6}\\right)^{5}}{\\left(y^{3}\\right)^{5}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(y^6)^5/(y^3)^5",
+              "result": "y^30/y^15",
+              "result_tex": "\\frac{y^{30}}{y^{15}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 6,
+            "q": 3,
+            "n": 5
+          },
+          "symbols": [
+            "y"
+          ],
+          "nonzero_symbols": [
+            "y"
+          ],
+          "operation_count": 1,
+          "normalized_signature": "(('n', 5), ('p', 6), ('q', 3))"
+        },
+        {
+          "id": "S27-CH03-LG31-L1-F05-V24",
+          "prompt": "Rewrite using the power-of-a-quotient rule. Leave the answer as a quotient of powers. Assume b is nonzero.",
+          "student_math": "(b^7/b^4)^5",
+          "student_tex": "\\left(\\frac{b^{7}}{b^{4}}\\right)^{5}",
+          "answer": "b^35/b^20",
+          "final_answer": "b^35/b^20",
+          "final_tex": "\\frac{b^{35}}{b^{20}}",
+          "steps": [
+            {
+              "instruction": "Apply the outside power to the numerator and denominator.",
+              "current": "(b^7/b^4)^5",
+              "result": "(b^7)^5/(b^4)^5",
+              "result_tex": "\\frac{\\left(b^{7}\\right)^{5}}{\\left(b^{4}\\right)^{5}}",
+              "representation": "algebra"
+            },
+            {
+              "instruction": "Multiply the inner and outside exponents separately; leave the result as a quotient.",
+              "current": "(b^7)^5/(b^4)^5",
+              "result": "b^35/b^20",
+              "result_tex": "\\frac{b^{35}}{b^{20}}",
+              "representation": "algebra"
+            }
+          ],
+          "parameters": {
+            "p": 7,
+            "q": 4,
+            "n": 5
           },
           "symbols": [
             "b"
@@ -4685,15 +5185,208 @@
             "b"
           ],
           "operation_count": 1,
-          "normalized_signature": "(('n', 2), ('p', 4), ('q', 4))"
+          "normalized_signature": "(('n', 5), ('p', 7), ('q', 4))"
         }
       ],
       "worked_reviews": {
         "S27-CH03-LG31-L1-F05-V24": {
-          "status": "NEEDS_CHANGES",
+          "status": "NEEDS_APPROVAL",
           "comment": "same as last one answer is answer to step 1 not final",
-          "reviewed_content_sha256": "1c0371286978953bec358fac870c453e9305a3e900b0d9d8ec835421da0dad91",
-          "reviewed_utc": "2026-12-24T17:08:20.435349+00:00"
+          "previous_reviewed_utc": "2026-12-24T17:08:20.435349+00:00"
+        },
+        "S27-CH03-LG31-L1-F05-V01": {
+          "status": "NEEDS_APPROVAL",
+          "comment": "final answer is answer to step 1",
+          "previous_reviewed_utc": "2026-12-24T17:43:58.612796+00:00"
+        }
+      },
+      "review_resolution": {
+        "question": {
+          "status": "FIXED_AWAITING_REVIEW",
+          "source_bank_sha256": "2e0fd4b18e2f911eaf23dd47cc276741f81c954d97c47275cb80f52c048d3477",
+          "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+          "teacher_feedback": "all outer exponents are 2",
+          "qa": "24 structural question rewrites independently revalidated"
+        },
+        "worked": {
+          "S27-CH03-LG31-L1-F05-V01": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "73585d696691d9cb1019aa05005be1791e92f82fd2458e879c0a94edcae5791d",
+            "prior_review": {
+              "status": "NEEDS_CHANGES",
+              "comment": "final answer is answer to step 1",
+              "reviewed_content_sha256": "71e3c77cc7de2870dc5f92789f43b1b9595868a25f0213b265f9adb1f749d6b0",
+              "reviewed_utc": "2026-12-24T17:43:58.612796+00:00"
+            },
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V02": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "667ac37905114f1fb84092b6af3bf4ee969c19f620c510d3ae01381b0a389c6b",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V03": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "d53bf726b120c6a104491093f50566fbd734ab4a144d748fd9c4b65f47432552",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V04": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "7c8f16a025d991301acbbd80794a00c909d489c808a12c7a20e56fe132039b76",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V05": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "a8b32ce032f63d5a697027b6679d768271b21715a799c74b2bdead958c1d78f9",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V06": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "5aad6b79c4898891034700b49b8851e0bff438ce92c5f6cb976e263237a8dff4",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V07": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "21addad25988aa5f78b3f8a900ae068f7a62716040c27e5a2e002f2a21d37a3d",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V08": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "cb4517ec36809c9f9b38d5941be4d864e3ed607fb282c0db4f6ccf1f46ee1224",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V09": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "4d4c575da4d0ecdce586c08b1eef54a12afbe3ee0277dbb3724e4647ea990c0e",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V10": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "4adc6cd76b8a0871cdb0fcfdf04d11fd85edb5a2b80aeb93601dc8dce4df48b8",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V11": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "24173eb75e997d217c68670a03138fc76140d927042a8c0bec2ab7f3412bbdc0",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V12": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "2f6f0192f2b7e942df2247e738b7abfb6539296acd16eaa7945ea8188c950663",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V13": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "2dcd3bacfc66a3eea109ff8ed59d31d359a52bad0aa0561009389d396d2e78c4",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V14": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "35856a02fa0b8b9e012be5f487c2d691abea6a957686b6ed91add5c16c48d3a7",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V15": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "fe9713c0135de4a06f310f8a03f01ef2ebf4b4f23a56decf3cce84f6f021f71f",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V16": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "edbe28ed324bcd8595a110f0b433de47a5e626111df3950bcb187764f30e53fb",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V17": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "d198cbf2000c047e98aac9317f6babae1059af3e099887f81497dd167e989468",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V18": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "3be89c53f562aa8ce8b7615e950ad8876a4df9df88e898f4d48d141df2866968",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V19": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "f4791e03a76ab50daf8c240c866ccd7cd4fa1571bfac88d352ec99f48a4808de",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V20": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "3703e869555c88532445320743ef32fa312ba44460c4710e7e80e0d9f35a1382",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V21": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "218c901f0d66de96314fee20b4b03a26db96d2dd61bbc3673a4f60e99e7c5b92",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V22": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "725af34f409c9ce045e701f3ec84bc0b3f1f2326ec81c49c937f047282589f80",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V23": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "287f258f9892419466c1279fe87e869984c9d67cf5e3eafc89d34079cb409338",
+            "prior_review": null,
+            "qa": "Question and worked steps reauthored; independently checked"
+          },
+          "S27-CH03-LG31-L1-F05-V24": {
+            "status": "FIXED_AWAITING_REVIEW",
+            "fixed_utc": "2026-12-24T17:50:22.004461+00:00",
+            "source_variant_sha256": "0cd162389835e63f1bd0e1006916fa377a77a3fd65329ef66542b04cb447a175",
+            "prior_review": {
+              "status": "NEEDS_CHANGES",
+              "comment": "same as last one answer is answer to step 1 not final",
+              "reviewed_content_sha256": "1c0371286978953bec358fac870c453e9305a3e900b0d9d8ec835421da0dad91",
+              "reviewed_utc": "2026-12-24T17:08:20.435349+00:00"
+            },
+            "qa": "Question and worked steps reauthored; independently checked"
+          }
         }
       }
     },
@@ -4706,9 +5399,34 @@
       "teacher_level": "level_1",
       "kind": "lg31_zero",
       "category": "core",
-      "status": "NEEDS_APPROVAL",
-      "assessment_eligible": false,
-      "approved_variant_ids": [],
+      "status": "APPROVED",
+      "assessment_eligible": true,
+      "approved_variant_ids": [
+        "S27-CH03-LG31-L1-F06-V01",
+        "S27-CH03-LG31-L1-F06-V02",
+        "S27-CH03-LG31-L1-F06-V03",
+        "S27-CH03-LG31-L1-F06-V04",
+        "S27-CH03-LG31-L1-F06-V05",
+        "S27-CH03-LG31-L1-F06-V06",
+        "S27-CH03-LG31-L1-F06-V07",
+        "S27-CH03-LG31-L1-F06-V08",
+        "S27-CH03-LG31-L1-F06-V09",
+        "S27-CH03-LG31-L1-F06-V10",
+        "S27-CH03-LG31-L1-F06-V11",
+        "S27-CH03-LG31-L1-F06-V12",
+        "S27-CH03-LG31-L1-F06-V13",
+        "S27-CH03-LG31-L1-F06-V14",
+        "S27-CH03-LG31-L1-F06-V15",
+        "S27-CH03-LG31-L1-F06-V16",
+        "S27-CH03-LG31-L1-F06-V17",
+        "S27-CH03-LG31-L1-F06-V18",
+        "S27-CH03-LG31-L1-F06-V19",
+        "S27-CH03-LG31-L1-F06-V20",
+        "S27-CH03-LG31-L1-F06-V21",
+        "S27-CH03-LG31-L1-F06-V22",
+        "S27-CH03-LG31-L1-F06-V23",
+        "S27-CH03-LG31-L1-F06-V24"
+      ],
       "teacher_comments": "",
       "pending_request": null,
       "source_evidence_family": "Zero Exponent — One Variable",
@@ -5466,7 +6184,153 @@
           "operation_count": 1,
           "normalized_signature": "(('form', 2), ('p', 9), ('q', 1))"
         }
-      ]
+      ],
+      "worked_reviews": {
+        "S27-CH03-LG31-L1-F06-V24": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "06155bc333d8f2807dffc34309f42624b3540893598d1d724326ded9d3a00dc1",
+          "reviewed_utc": "2026-12-24T17:45:29.412911+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V01": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "e91ccb9c74f78653ff93bba035ca40186c8433936a82cf09a6b43240bf86d81d",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V02": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "97b885c2afb56bf741194e4e54abf175e8e4e13c4ced58518068915cf47115d6",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V03": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "89df1df7625bc9cef5f50b4aa44eeb91e073ebb215dc21ae3310a61930c9a26e",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V04": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "33cb635cc69a74fc4e33a072c1aefd5e22273574f2f0197051140a394ff28031",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V05": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "cc2be8c63aa012a86546a6a8a896dfd02ebe9ea69f270370f4fe210a0741ba46",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V06": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "f43720cb406c16b80f4845900ddb3da82aa09ba2a01c5d2a6a61efefa8de0bb7",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V07": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "59342405d364ff07d55f10544172fb532bdaf7d8b5bcfa742adfe3205e853a61",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V08": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "f928b3f160031df0aec4a75e49336650c501fe075226fa3f335173e9c39c984f",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V09": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "3fc60dc768ea2567a256d592a69381f67aa37198332249e34bf78a041f5e8383",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V10": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "6c2c41b943a17092db4bc1276db58d22b59f7eef4cdcc3a1791cc38bee6d0e2e",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V11": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "f8a91bfd379bbd2ad90ccdcbfdf9066555f4bfd5562b718fce27a2b3a73e0f86",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V12": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "c35d83f274f0b98971eef48526b7c8189b8bd1c44f6d34237194253c5d537807",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V13": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "bb5aba829cce52e3d528d6d24efbbab1b193897360e6912436cb682346811a5b",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V14": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "211274ff6a3a2e7b9d737a9a962811b306cd783731cd53d73f11108952a36df1",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V15": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "bd3d397676f1ddb56ab32793e641a4a14d65adf882739f57056c6663f18f467d",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V16": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "fb4fae3acef6ec3e6b684de25cc95d7fea90d211fbf67a5c91fc62e6124f02e9",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V17": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "574b929baf7fadcb515411065ecf4590cc7e7ace398d2ddb16a97235b04d1862",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V18": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "f0ea85affcaeedf3f3b79319d1e94303f34ae23114bf3a652dca65432a094baf",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V19": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "cb05a0b3da10cc910060dcc4fcf6fafa0294a04359e9f694fd89b71b91dfee7c",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V20": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "9b59765cd1305e77a460e7dad35eccb517e1e9cc61de263c03a97ffafa2171bb",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V21": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "bc6a3f2874fa5e2659958342a9bf8628df38a53904062866d749a9d52724b9c9",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V22": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "fc5eb89881499a9caf0b01d6c8c4aced019b0e64b225a0fd61c972fda2e3dfb2",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        },
+        "S27-CH03-LG31-L1-F06-V23": {
+          "status": "APPROVED",
+          "comment": "",
+          "reviewed_content_sha256": "32aa28d3b7b7d4832582a241f9781735a9b731be57c5c808ba2d428a386456e7",
+          "reviewed_utc": "2026-12-24T17:46:45.573852+00:00"
+        }
+      }
     },
     {
       "id": "S27-CH03-LG31-L1-F07",
@@ -13712,6 +14576,54 @@
       "target": "S27-CH03-LG31-L1-F05",
       "level": "level_1",
       "timestamp_utc": "2026-12-24T17:08:20.435410+00:00"
+    },
+    {
+      "decision": "needs_changes",
+      "target": "S27-CH03-LG31-L1-F04",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:34:37.675235+00:00"
+    },
+    {
+      "decision": "needs_changes",
+      "target": "S27-CH03-LG31-L1-F04",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:34:41.421228+00:00"
+    },
+    {
+      "decision": "needs_changes",
+      "target": "S27-CH03-LG31-L1-F04",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:34:45.753586+00:00"
+    },
+    {
+      "decision": "worked_needs_changes",
+      "target": "S27-CH03-LG31-L1-F04",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:43:28.959381+00:00"
+    },
+    {
+      "decision": "worked_needs_changes",
+      "target": "S27-CH03-LG31-L1-F05",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:43:58.612850+00:00"
+    },
+    {
+      "decision": "approve",
+      "target": "S27-CH03-LG31-L1-F06",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:45:13.892831+00:00"
+    },
+    {
+      "decision": "worked_approve",
+      "target": "S27-CH03-LG31-L1-F06",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:45:29.412980+00:00"
+    },
+    {
+      "decision": "worked_approve_family",
+      "target": "S27-CH03-LG31-L1-F06",
+      "level": "level_1",
+      "timestamp_utc": "2026-12-24T17:46:45.574332+00:00"
     }
   ]
 }
